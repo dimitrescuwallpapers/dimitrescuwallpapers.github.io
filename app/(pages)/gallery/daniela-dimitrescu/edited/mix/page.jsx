@@ -11,7 +11,7 @@ const Lightboxandmasonary = dynamic(
   { ssr: false }
 );
 
-const githubRepoUrl = `https://api.github.com/repos/dimitrescuwallpapers/Bela-Portraits/contents/Edited/Mix`;
+const githubRepoUrl = `https://api.github.com/repos/dimitrescuwallpapers/Daniela-Portraits/contents/Edited/Mix`;
 const personalAccessToken = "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";
 
 const fetchImages = async () => {

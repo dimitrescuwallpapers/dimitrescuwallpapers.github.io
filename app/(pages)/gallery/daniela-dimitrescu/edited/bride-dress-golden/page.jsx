@@ -11,7 +11,7 @@ const Lightboxandmasonary = dynamic(
   { ssr: false }
 );
 
-const githubRepoUrl = `https://api.github.com/repos/dimitrescuwallpapers/Bela-Portraits/contents/Edited/Bride-Dress-Golden`;
+const githubRepoUrl = `https://api.github.com/repos/dimitrescuwallpapers/Daniela-Portraits/contents/Edited/Bride-Dress-Golden`;
 const personalAccessToken = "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";
 
 const fetchImages = async () => {
