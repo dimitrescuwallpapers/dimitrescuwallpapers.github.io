@@ -78,7 +78,7 @@ const Preloader = ({ images = [] }) => {
     return () => {
       window.removeEventListener("load", handleHidePreloader);
     };
-  }, [images]);
+  }, [images, checkPageComplete]);
 
   return (
     <>

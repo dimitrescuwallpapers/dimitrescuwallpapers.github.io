@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 
 const Video = () => {
-  const videoIds = ["9pH-PFES6gA", "4yxzATRjn-Y"];
+  const videoIds = useMemo(() => ["9pH-PFES6gA", "4yxzATRjn-Y"], []);
 
   useEffect(() => {
     const initializeYouTubePlayers = () => {
@@ -24,7 +24,7 @@ const Video = () => {
       } else {
         console.error("YouTube API not loaded.");
       }
-    }
+    };
 
     const loadYouTubeAPI = () => {
       const scriptTag = document.createElement("script");
@@ -33,7 +33,7 @@ const Video = () => {
       firstScriptTag.parentNode.insertBefore(scriptTag, firstScriptTag);
 
       window.onYouTubeIframeAPIReady = initializeYouTubePlayers;
-    }
+    };
 
     loadYouTubeAPI();
 
@@ -56,6 +56,6 @@ const Video = () => {
       ))}
     </section>
   );
-}
+};
 
 export default Video;

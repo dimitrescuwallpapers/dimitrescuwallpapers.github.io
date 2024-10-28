@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 
 const Video = () => {
-  const videoIds = ["sCv1_4ijWwA", "5JW2yno-eew"];
+  const videoIds = useMemo(() => ["sCv1_4ijWwA", "5JW2yno-eew"], []);
 
   useEffect(() => {
     const initializeYouTubePlayers = () => {

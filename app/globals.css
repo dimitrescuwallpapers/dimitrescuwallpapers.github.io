@@ -787,6 +787,24 @@ a:hover {
   border-radius: 10px !important
 }
 
+@media (min-width: 289px) and (max-width:419px) {
+  .silver-dress {
+    margin-bottom: 2.2rem;
+  }
+}
+
+@media (max-width:281px) {
+  .silver-dress {
+    margin-bottom: 2.2rem;
+  }
+}
+
+@media (max-width:307px) {
+  .mix {
+    margin-bottom: 2.2rem;
+  }
+}
+
 @media (max-width: 1920px) {
   .model-viewer {
     height: 520px !important

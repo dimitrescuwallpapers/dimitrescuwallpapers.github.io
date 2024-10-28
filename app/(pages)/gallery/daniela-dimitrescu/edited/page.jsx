@@ -187,7 +187,7 @@ const DanielaDimitrescuEdited = () => {
               </div>
               {/* End Gallery Item */}
               <div className="col-xl-3 col-lg-4 col-md-6 col-6">
-                <h3 className="text-center gallery-heading">Mix</h3>
+                <h3 className="text-center gallery-heading mix">Mix</h3>
                 <div className="featured-item">
                   <Image
                     src={DanielaMix}
@@ -227,7 +227,7 @@ const DanielaDimitrescuEdited = () => {
               </div>
               {/* End Gallery Item */}
               <div className="col-xl-3 col-lg-4 col-md-6 col-6">
-                <h3 className="text-center gallery-heading">Silver Dress</h3>
+                <h3 className="text-center gallery-heading silver-dress">Silver Dress</h3>
                 <div className="featured-item">
                   <Image
                     src={DanielaSilver}

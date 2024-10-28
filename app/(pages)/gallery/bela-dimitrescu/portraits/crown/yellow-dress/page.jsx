@@ -11,7 +11,7 @@ const Lightboxandmasonary = dynamic(
   { ssr: false }
 );
 
-const githubRepoUrl = `https://api.github.com/repos/dimitrescuwallpapers/Bela-Portraits/contents/Portraits/Crown/Blue-Dress`;
+const githubRepoUrl = `https://api.github.com/repos/dimitrescuwallpapers/Bela-Portraits/contents/Portraits/Crown/Yellow-Dress`;
 const personalAccessToken = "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";
 
 const fetchImages = async () => {
