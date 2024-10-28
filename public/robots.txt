@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dimitrescuwallpapers.vercel.app/sitemap.xml

@@ -1,0 +1,23 @@
+// CSS
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap-icons/font/bootstrap-icons.css';
+import 'aos/dist/aos.css';
+import "./globals.css";
+
+// Components
+import AOSInitializer from "@/components/aos_and_bootstrap_initializer";
+import AutoScrollToTop from "@/components/auto_scroll_to_top";
+import { GoogleAnalytics } from '@next/third-parties/google'
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <AOSInitializer /> 
+        <AutoScrollToTop />
+        {children}
+        <GoogleAnalytics gaId="G-ID" />
+      </body>
+    </html>
+  );
+}
