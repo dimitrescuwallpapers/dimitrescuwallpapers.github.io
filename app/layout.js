@@ -16,7 +16,7 @@ export default function RootLayout({ children }) {
         <AOSInitializer /> 
         <AutoScrollToTop />
         {children}
-        <GoogleAnalytics gaId="G-ID" />
+        <GoogleAnalytics gaId="G-9MXVMCW59Z" />
       </body>
     </html>
   );
