@@ -11,7 +11,7 @@ const Lightboxandmasonary = dynamic(
   { ssr: false }
 );
 
-const githubRepoUrl = `https://api.github.com/repos/dimitrescuwallpapers/Daniela-Landscapes/contents/Long-Hairs/Red-Dress`;
+const githubRepoUrl = `https://api.github.com/repos/dimitrescuwallpapers/Daniela-Landscapes/contents/Long-Hairs/Yellow-Dress`;
 const personalAccessToken = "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";
 
 const fetchImages = async () => {
