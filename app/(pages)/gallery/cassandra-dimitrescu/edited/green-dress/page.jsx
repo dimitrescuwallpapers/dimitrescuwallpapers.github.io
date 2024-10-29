@@ -12,7 +12,7 @@ const Lightboxandmasonary = dynamic(
 );
 
 const githubRepoUrl = `https://api.github.com/repos/dimitrescuwallpapers/Cassandra-Portraits/contents/Edited/Green-Dress`;
-const personalAccessToken = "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";
+const personalAccessToken = process.env.NEXT_PUBLIC_GITHUB_TOKEN;
 
 const fetchImages = async () => {
   try {
