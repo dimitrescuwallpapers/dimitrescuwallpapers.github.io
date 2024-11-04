@@ -30,7 +30,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/gallery/daniela-dimitrescu/portraits",
-      siteName: "Daniela Dimitrescu - Wallpapers Categories",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

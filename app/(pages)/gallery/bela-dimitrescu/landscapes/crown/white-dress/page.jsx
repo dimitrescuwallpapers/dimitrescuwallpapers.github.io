@@ -68,7 +68,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/gallery/bela-dimitrescu/landscapes/crown/white-dress",
-      siteName: "Bela Dimitrescu - White Dress Crown - Landscapes",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

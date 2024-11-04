@@ -19,21 +19,21 @@ export const generateMetadata = () => {
   return {
     title: "Daniela Dimitrescu - Hoody Model Viewer",
     description:
-      "Thousands of Unique Daniela Dimitrescu Landscape Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Daniela Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+      "Thousands of Unique Daniela Dimitrescu SCPs from Resident Evil Village. Immerse yourself in the extraordinary world of Daniela Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
     keywords:
-      "Daniela Dimitrescu Wallpapers, Dimitrescu Daughters Wallpapers, Daniela Dimitrescu Fan Art, Daniela Dimitrescu Pictures, Daniela Dimitrescu New Pictures, Daniela Dimitrescu Pics, Daniela Dimitrescu New Pics, Daniela Dimitrescu New Wallpaper, Daniela Dimitrescu New Wallpapers, Resident Evil Village Daughters Wallpaper, Lady Dimitrescu's Daughters Wallpapers, Resident Evil 8 Daughters Images, Dimitrescu Family Wallpapers, Resident Evil Village Daughters Art, High Quality Dimitrescu Daughters Wallpapers, HD Dimitrescu Daughters Wallpapers, RE8 Daughters Wallpapers",
+      "Daniela Dimitrescu Model Viewer SCPs, Dimitrescu Daughters Model Viewer SCPs, Daniela Dimitrescu Fan Art, Daniela Dimitrescu Pictures, Daniela Dimitrescu New Pictures, Daniela Dimitrescu Pics, Daniela Dimitrescu New Pics, Daniela Dimitrescu New Wallpaper, Daniela Dimitrescu New Model Viewer SCPs, Resident Evil Village Daughters Wallpaper, Lady Dimitrescu's Daughters Model Viewer SCPs, Resident Evil 8 Daughters Images, Dimitrescu Family Model Viewer SCPs, Resident Evil Village Daughters Art, High Quality Dimitrescu Daughters Model Viewer SCPs, HD Dimitrescu Daughters Model Viewer SCPs, RE8 Daughters Model Viewer SCPs",
     openGraph: {
       title: "Daniela Dimitrescu - Hoody Model Viewer",
       description:
-        "Thousands of Unique Daniela Dimitrescu Landscape Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Daniela Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+        "Thousands of Unique Daniela Dimitrescu SCPs from Resident Evil Village. Immerse yourself in the extraordinary world of Daniela Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
       images: [
         {
           url: twittercardimg,
-          alt: "Dimitrescu Wallpapers",
+          alt: "Dimitrescu Model Viewer SCPs",
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/model-viewer/daniela-dimitrescu/hoody",
-      siteName: "Daniela Dimitrescu - Hoody Model Viewer",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {
@@ -41,7 +41,7 @@ export const generateMetadata = () => {
       site: "@DimitrescuWallpapers",
       title: "Daniela Dimitrescu - Hoody Model Viewer",
       description:
-        "Thousands of Unique Daniela Dimitrescu Landscape Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Daniela Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+        "Thousands of Unique Daniela Dimitrescu SCPs from Resident Evil Village. Immerse yourself in the extraordinary world of Daniela Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
       images: [twittercardimg],
     },
     robots: {
@@ -67,14 +67,14 @@ const DanielaDimitrescuModelViewerHoody = () => {
     name: "Daniela Dimitrescu - Hoody Model Viewer",
     url: "https://dimitrescuwallpapers.vercel.app/model-viewer/daniela-dimitrescu/hoody",
     description:
-      "Thousands of Unique Daniela Dimitrescu Landscape Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Daniela Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+      "Thousands of Unique Daniela Dimitrescu SCPs from Resident Evil Village. Immerse yourself in the extraordinary world of Daniela Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
     image: twittercardimg,
     author: {
       "@type": "Person",
       name: "DEXBTHO",
     },
     keywords:
-      "Daniela Dimitrescu Wallpapers, Dimitrescu Daughters Wallpapers, Daniela Dimitrescu Fan Art, Daniela Dimitrescu Pictures, Daniela Dimitrescu New Pictures, Daniela Dimitrescu Pics, Daniela Dimitrescu New Pics, Daniela Dimitrescu New Wallpaper, Daniela Dimitrescu New Wallpapers, Resident Evil Village Daughters Wallpaper, Lady Dimitrescu's Daughters Wallpapers, Resident Evil 8 Daughters Images, Dimitrescu Family Wallpapers, Resident Evil Village Daughters Art, High Quality Dimitrescu Daughters Wallpapers, HD Dimitrescu Daughters Wallpapers, RE8 Daughters Wallpapers",
+      "Daniela Dimitrescu Model Viewer SCPs, Dimitrescu Daughters Model Viewer SCPs, Daniela Dimitrescu Fan Art, Daniela Dimitrescu Pictures, Daniela Dimitrescu New Pictures, Daniela Dimitrescu Pics, Daniela Dimitrescu New Pics, Daniela Dimitrescu New Wallpaper, Daniela Dimitrescu New Model Viewer SCPs, Resident Evil Village Daughters Wallpaper, Lady Dimitrescu's Daughters Model Viewer SCPs, Resident Evil 8 Daughters Images, Dimitrescu Family Model Viewer SCPs, Resident Evil Village Daughters Art, High Quality Dimitrescu Daughters Model Viewer SCPs, HD Dimitrescu Daughters Model Viewer SCPs, RE8 Daughters Model Viewer SCPs",
   };
 
   return (

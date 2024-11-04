@@ -28,8 +28,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/model-viewer/bela-dimitrescu/long-hairs/original-brunette",
-      siteName:
-        "Bela Dimitrescu - Original Dress Brunette Long Hairs - Model Viewer",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

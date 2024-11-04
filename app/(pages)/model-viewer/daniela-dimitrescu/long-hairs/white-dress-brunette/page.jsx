@@ -28,8 +28,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/model-viewer/daniela-dimitrescu/long-hairs/white-dress-brunette",
-      siteName:
-        "Daniela Dimitrescu - White Dress Brunette Long Hairs - Model Viewer",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

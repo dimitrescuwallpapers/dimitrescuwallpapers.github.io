@@ -68,7 +68,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/gallery/daniela-dimitrescu/landscapes/crown/purple-dress",
-      siteName: "Daniela Dimitrescu - Purple Dress Crown - Landscapes",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

@@ -68,7 +68,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/gallery/daniela-dimitrescu/portraits/crown/yellow-dress",
-      siteName: "Daniela Dimitrescu - Yellow Dress Crown - Portraits",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

@@ -68,7 +68,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/gallery/daniela-dimitrescu/portraits/hoody/mix",
-      siteName: "Daniela Dimitrescu - Mix Dress Hoody - Portraits",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

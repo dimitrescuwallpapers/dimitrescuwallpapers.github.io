@@ -68,7 +68,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/gallery/daniela-dimitrescu/edited/silver-dress",
-      siteName: "Daniela Dimitrescu - Silver Dress Edited - Portraits",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

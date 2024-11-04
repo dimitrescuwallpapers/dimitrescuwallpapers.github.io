@@ -35,7 +35,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/gallery/bela-dimitrescu/portraits/crown",
-      siteName: "Bela Dimitrescu - Crown Portraits",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

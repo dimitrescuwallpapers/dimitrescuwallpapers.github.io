@@ -68,7 +68,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/gallery/daniela-dimitrescu/landscapes/hoody/black-dress",
-      siteName: "Daniela Dimitrescu - Black Dress Hoody - Landscapes",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

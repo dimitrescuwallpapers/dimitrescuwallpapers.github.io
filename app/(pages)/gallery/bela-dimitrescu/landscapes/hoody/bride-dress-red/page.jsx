@@ -68,7 +68,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/gallery/bela-dimitrescu/landscapes/hoody/bride-dress-red",
-      siteName: "Bela Dimitrescu - Bride Dress Red - Landscapes",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

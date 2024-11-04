@@ -68,7 +68,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/gallery/bela-dimitrescu/edited/red-dress",
-      siteName: "Bela Dimitrescu - Red Dress Edited",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

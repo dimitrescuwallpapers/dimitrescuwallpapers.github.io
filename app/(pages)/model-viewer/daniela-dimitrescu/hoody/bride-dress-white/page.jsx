@@ -26,7 +26,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/model-viewer/daniela-dimitrescu/hoody/bride-dress-white",
-      siteName: "Daniela Dimitrescu - Bride Dress White - Model Viewer",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

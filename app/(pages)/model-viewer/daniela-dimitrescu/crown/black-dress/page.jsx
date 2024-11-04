@@ -26,7 +26,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/model-viewer/daniela-dimitrescu/crown/black-dress",
-      siteName: "Daniela Dimitrescu - Black Dress Crown - Model Viewer",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

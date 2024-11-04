@@ -26,7 +26,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/model-viewer/bela-dimitrescu/long-hairs/green-dress",
-      siteName: "Bela Dimitrescu - Green Dress Long Hairs - Model Viewer",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

@@ -27,8 +27,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/model-viewer/daniela-dimitrescu/long-hairs/black-dress-blonde",
-      siteName:
-        "Daniela Dimitrescu - Black Dress Blonde Long Hairs - Model Viewer",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

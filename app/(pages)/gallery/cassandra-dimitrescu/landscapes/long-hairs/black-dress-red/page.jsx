@@ -68,8 +68,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/gallery/cassandra-dimitrescu/landscapes/long-hairs/black-dress-red",
-      siteName:
-        "Cassandra Dimitrescu - Black Dress Red Long Hairs - Landscapes",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

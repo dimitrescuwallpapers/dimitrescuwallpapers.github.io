@@ -68,8 +68,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/gallery/cassandra-dimitrescu/portraits/long-hairs/white-dress-blonde",
-      siteName:
-        "Cassandra Dimitrescu - White Dress Blonde Long Hairs - Portraits",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

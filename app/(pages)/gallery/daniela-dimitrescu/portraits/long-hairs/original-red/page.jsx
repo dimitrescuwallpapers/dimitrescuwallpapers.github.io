@@ -68,8 +68,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/gallery/daniela-dimitrescu/portraits/long-hairs/original-red",
-      siteName:
-        "Daniela Dimitrescu - Original Dress Red Long Hairs - Portraits",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

@@ -68,7 +68,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/gallery/cassandra-dimitrescu/landscapes/long-hairs/green-dress",
-      siteName: "Cassandra Dimitrescu - Green Dress Long Hairs - Landscapes",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

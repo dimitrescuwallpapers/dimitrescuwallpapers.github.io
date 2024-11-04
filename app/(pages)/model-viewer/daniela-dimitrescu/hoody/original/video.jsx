@@ -6,8 +6,10 @@ const Video = () => {
   const videoIds = useMemo(
     () => [
       "n3GrbwKzEQc",
+      "OITjbdrxxkc",
       "6X2uUGoUmfo",
       "Fj24dDy8Lus",
+      "JSYtHrIpDFM",
       "hYQl6wFpAvE",
       "l-cN_VN3jyA",
       "1LDWLhKWhww",

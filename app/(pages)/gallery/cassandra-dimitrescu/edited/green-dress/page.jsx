@@ -68,7 +68,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/gallery/cassandra-dimitrescu/edited/green-dress",
-      siteName: "Cassandra Dimitrescu - Green Dress Edited",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

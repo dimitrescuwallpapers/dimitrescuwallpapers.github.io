@@ -28,8 +28,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/model-viewer/cassandra-dimitrescu/long-hairs/black-dress-blonde",
-      siteName:
-        "Cassandra Dimitrescu - Black Dress Blonde Long Hairs - Model Viewer",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

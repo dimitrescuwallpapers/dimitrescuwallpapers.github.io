@@ -68,7 +68,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/gallery/daniela-dimitrescu/edited/bride-dress-golden",
-      siteName: "Daniela Dimitrescu - Bride Dress Golden Edited",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

@@ -14,31 +14,31 @@ const twittercardimg = `https://dimitrescuwallpapers.vercel.app${CassandraMain.s
 
 export const generateMetadata = () => {
   return {
-    title: "Cassandra Dimitrescu - Wallpapers Categories",
+    title: "Cassandra Dimitrescu - Model Viewer SCPs Categories",
     description:
-      "Thousands of Unique Cassandra Dimitrescu Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Cassandra Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+      "Thousands of Unique Cassandra Dimitrescu Model Viewer SCPs from Resident Evil Village. Immerse yourself in the extraordinary world of Cassandra Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
     keywords:
-      "Cassandra Dimitrescu Wallpapers, Dimitrescu Daughters Wallpapers, Cassandra Dimitrescu Fan Art, Cassandra Dimitrescu Pictures, Cassandra Dimitrescu New Pictures, Cassandra Dimitrescu Pics, Cassandra Dimitrescu New Pics, Cassandra Dimitrescu New Wallpaper, Cassandra Dimitrescu New Wallpapers, Resident Evil Village Daughters Wallpaper, Lady Dimitrescu's Daughters Wallpapers, Resident Evil 8 Daughters Images, Dimitrescu Family Wallpapers, Resident Evil Village Daughters Art, High Quality Dimitrescu Daughters Wallpapers, HD Dimitrescu Daughters Wallpapers, RE8 Daughters Wallpapers",
+      "Cassandra Dimitrescu Model Viewer SCPs, Dimitrescu Daughters Model Viewer SCPs, Cassandra Dimitrescu Fan Art, Cassandra Dimitrescu Pictures, Cassandra Dimitrescu New Pictures, Cassandra Dimitrescu Pics, Cassandra Dimitrescu New Pics, Cassandra Dimitrescu New Wallpaper, Cassandra Dimitrescu New Model Viewer SCPs, Resident Evil Village Daughters Wallpaper, Lady Dimitrescu's Daughters Model Viewer SCPs, Resident Evil 8 Daughters Images, Dimitrescu Family Model Viewer SCPs, Resident Evil Village Daughters Art, High Quality Dimitrescu Daughters Model Viewer SCPs, HD Dimitrescu Daughters Model Viewer SCPs, RE8 Daughters Model Viewer SCPs",
     openGraph: {
-      title: "Cassandra Dimitrescu - Wallpapers Categories",
+      title: "Cassandra Dimitrescu - Model Viewer SCPs Categories",
       description:
-        "Thousands of Unique Cassandra Dimitrescu Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Cassandra Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+        "Thousands of Unique Cassandra Dimitrescu Model Viewer SCPs from Resident Evil Village. Immerse yourself in the extraordinary world of Cassandra Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
       images: [
         {
           url: twittercardimg,
-          alt: "Dimitrescu Wallpapers",
+          alt: "Dimitrescu Model Viewer SCPs",
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/gallery/cassandra-dimitrescu/model-viewer",
-      siteName: "Cassandra Dimitrescu - Wallpapers Categories",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {
       card: twittercardimg,
       site: "@DimitrescuWallpapers",
-      title: "Cassandra Dimitrescu - Wallpapers Categories",
+      title: "Cassandra Dimitrescu - Model Viewer SCPs Categories",
       description:
-        "Thousands of Unique Cassandra Dimitrescu Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Cassandra Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+        "Thousands of Unique Cassandra Dimitrescu Model Viewer SCPs from Resident Evil Village. Immerse yourself in the extraordinary world of Cassandra Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
       images: [twittercardimg],
     },
     robots: {
@@ -61,17 +61,17 @@ const CassandraDimitrescu = () => {
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Cassandra Dimitrescu - Wallpapers Categories",
+    name: "Cassandra Dimitrescu - Model Viewer SCPs Categories",
     url: "https://dimitrescuwallpapers.vercel.app/gallery/cassandra-dimitrescu/model-viewer",
     description:
-      "Thousands of Unique Cassandra Dimitrescu Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Cassandra Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+      "Thousands of Unique Cassandra Dimitrescu Model Viewer SCPs from Resident Evil Village. Immerse yourself in the extraordinary world of Cassandra Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
     image: twittercardimg,
     author: {
       "@type": "Person",
       name: "DEXBTHO",
     },
     keywords:
-      "Cassandra Dimitrescu Wallpapers, Dimitrescu Daughters Wallpapers, Cassandra Dimitrescu Fan Art, Cassandra Dimitrescu Pictures, Cassandra Dimitrescu New Pictures, Cassandra Dimitrescu Pics, Cassandra Dimitrescu New Pics, Cassandra Dimitrescu New Wallpaper, Cassandra Dimitrescu New Wallpapers, Resident Evil Village Daughters Wallpaper, Lady Dimitrescu's Daughters Wallpapers, Resident Evil 8 Daughters Images, Dimitrescu Family Wallpapers, Resident Evil Village Daughters Art, High Quality Dimitrescu Daughters Wallpapers, HD Dimitrescu Daughters Wallpapers, RE8 Daughters Wallpapers",
+      "Cassandra Dimitrescu Model Viewer SCPs, Dimitrescu Daughters Model Viewer SCPs, Cassandra Dimitrescu Fan Art, Cassandra Dimitrescu Pictures, Cassandra Dimitrescu New Pictures, Cassandra Dimitrescu Pics, Cassandra Dimitrescu New Pics, Cassandra Dimitrescu New Wallpaper, Cassandra Dimitrescu New Model Viewer SCPs, Resident Evil Village Daughters Wallpaper, Lady Dimitrescu's Daughters Model Viewer SCPs, Resident Evil 8 Daughters Images, Dimitrescu Family Model Viewer SCPs, Resident Evil Village Daughters Art, High Quality Dimitrescu Daughters Model Viewer SCPs, HD Dimitrescu Daughters Model Viewer SCPs, RE8 Daughters Model Viewer SCPs",
   };
 
   return (
@@ -103,14 +103,14 @@ const CassandraDimitrescu = () => {
                   <Image
                     src={CassandraHoody}
                     className="img-fluid"
-                    alt="Cassandra Portrait"
+                    alt="Cassandra Hoody"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
                     <Link href="/model-viewer/cassandra-dimitrescu/hoody">
                       <Image
                         src={CassandraHoody}
                         className="img-fluid"
-                        alt="Cassandra Portrait"
+                        alt="Cassandra Hoody"
                       />
                     </Link>
                   </div>
@@ -123,14 +123,14 @@ const CassandraDimitrescu = () => {
                   <Image
                     src={CassandraCrown}
                     className="img-fluid"
-                    alt="Cassandra Landscape"
+                    alt="Cassandra Crown"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
                     <Link href="/model-viewer/cassandra-dimitrescu/crown">
                       <Image
                         src={CassandraCrown}
                         className="img-fluid"
-                        alt="Cassandra Landscape"
+                        alt="Cassandra Crown"
                       />
                     </Link>
                   </div>
@@ -143,14 +143,14 @@ const CassandraDimitrescu = () => {
                   <Image
                     src={CassandraLongHairs}
                     className="img-fluid"
-                    alt="Cassandra Edited"
+                    alt="Cassandra Long Hairs"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
                     <Link href="/model-viewer/cassandra-dimitrescu/long-hairs">
                       <Image
                         src={CassandraLongHairs}
                         className="img-fluid"
-                        alt="Cassandra Edited"
+                        alt="Cassandra Long Hairs"
                       />
                     </Link>
                   </div>

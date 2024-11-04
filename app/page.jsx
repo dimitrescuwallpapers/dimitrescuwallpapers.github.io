@@ -6,7 +6,7 @@ import Preloader from "@/components/preloader";
 import ScrollToTopButton from "@/components/scroll_to_top";
 import HomeNavbar from "@/components/home_navbar";
 import Carousel from "@/components/carousel";
-import ModsPreview from "@/components/mods_preview";
+import Videos from "@/components/videos";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Daniela-Main.jpg";
 import Bela1 from "@/img/gallery/Bela-Dimitrescu/Featured/Bela-1.webp";
 import Bela2 from "@/img/gallery/Bela-Dimitrescu/Featured/Bela-2.webp";
@@ -1008,14 +1008,9 @@ const HomePage = () => {
           </div>
         </section>
         {/* End Mods Section */}
-        {/* Mods Preview Section */}
-        <div className="container-fluid">
-          <h2 className="text-center featured-heading mb-5 mt-5">
-            Mods Preview
-          </h2>
-        </div>
-        <ModsPreview />
-        {/* End Mods Preview Section */}
+        {/* Videos Section */}
+        <Videos />
+        {/* End Videos Section */}
       </main>
       {/* End #main */}
       <Footer />

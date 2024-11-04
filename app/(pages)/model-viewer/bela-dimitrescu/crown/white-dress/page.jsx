@@ -26,7 +26,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/model-viewer/bela-dimitrescu/crown/white-dress",
-      siteName: "Bela Dimitrescu - White Dress Crown - Model Viewer",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

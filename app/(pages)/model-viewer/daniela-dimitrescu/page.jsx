@@ -14,31 +14,31 @@ const twittercardimg = `https://dimitrescuwallpapers.vercel.app${DanielaMain.src
 
 export const generateMetadata = () => {
   return {
-    title: "Daniela Dimitrescu - Wallpapers Categories",
+    title: "Daniela Dimitrescu - Model Viewer SCPs Categories",
     description:
-      "Thousands of Unique Daniela Dimitrescu Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Daniela Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+      "Thousands of Unique Daniela Dimitrescu Model Viewer SCPs from Resident Evil Village. Immerse yourself in the extraordinary world of Daniela Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
     keywords:
-      "Daniela Dimitrescu Wallpapers, Dimitrescu Daughters Wallpapers, Daniela Dimitrescu Fan Art, Daniela Dimitrescu Pictures, Daniela Dimitrescu New Pictures, Daniela Dimitrescu Pics, Daniela Dimitrescu New Pics, Daniela Dimitrescu New Wallpaper, Daniela Dimitrescu New Wallpapers, Resident Evil Village Daughters Wallpaper, Lady Dimitrescu's Daughters Wallpapers, Resident Evil 8 Daughters Images, Dimitrescu Family Wallpapers, Resident Evil Village Daughters Art, High Quality Dimitrescu Daughters Wallpapers, HD Dimitrescu Daughters Wallpapers, RE8 Daughters Wallpapers",
+      "Daniela Dimitrescu Model Viewer SCPs, Dimitrescu Daughters Model Viewer SCPs, Daniela Dimitrescu Fan Art, Daniela Dimitrescu Pictures, Daniela Dimitrescu New Pictures, Daniela Dimitrescu Pics, Daniela Dimitrescu New Pics, Daniela Dimitrescu New Wallpaper, Daniela Dimitrescu New Model Viewer SCPs, Resident Evil Village Daughters Wallpaper, Lady Dimitrescu's Daughters Model Viewer SCPs, Resident Evil 8 Daughters Images, Dimitrescu Family Model Viewer SCPs, Resident Evil Village Daughters Art, High Quality Dimitrescu Daughters Model Viewer SCPs, HD Dimitrescu Daughters Model Viewer SCPs, RE8 Daughters Model Viewer SCPs",
     openGraph: {
-      title: "Daniela Dimitrescu - Wallpapers Categories",
+      title: "Daniela Dimitrescu - Model Viewer SCPs Categories",
       description:
-        "Thousands of Unique Daniela Dimitrescu Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Daniela Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+        "Thousands of Unique Daniela Dimitrescu Model Viewer SCPs from Resident Evil Village. Immerse yourself in the extraordinary world of Daniela Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
       images: [
         {
           url: twittercardimg,
-          alt: "Dimitrescu Wallpapers",
+          alt: "Dimitrescu Model Viewer SCPs",
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/gallery/daniela-dimitrescu/model-viewer",
-      siteName: "Daniela Dimitrescu - Wallpapers Categories",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {
       card: twittercardimg,
       site: "@DimitrescuWallpapers",
-      title: "Daniela Dimitrescu - Wallpapers Categories",
+      title: "Daniela Dimitrescu - Model Viewer SCPs Categories",
       description:
-        "Thousands of Unique Daniela Dimitrescu Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Daniela Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+        "Thousands of Unique Daniela Dimitrescu Model Viewer SCPs from Resident Evil Village. Immerse yourself in the extraordinary world of Daniela Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
       images: [twittercardimg],
     },
     robots: {
@@ -61,17 +61,17 @@ const DanielaDimitrescu = () => {
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Daniela Dimitrescu - Wallpapers Categories",
+    name: "Daniela Dimitrescu - Model Viewer SCPs Categories",
     url: "https://dimitrescuwallpapers.vercel.app/gallery/daniela-dimitrescu/model-viewer",
     description:
-      "Thousands of Unique Daniela Dimitrescu Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Daniela Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+      "Thousands of Unique Daniela Dimitrescu Model Viewer SCPs from Resident Evil Village. Immerse yourself in the extraordinary world of Daniela Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
     image: twittercardimg,
     author: {
       "@type": "Person",
       name: "DEXBTHO",
     },
     keywords:
-      "Daniela Dimitrescu Wallpapers, Dimitrescu Daughters Wallpapers, Daniela Dimitrescu Fan Art, Daniela Dimitrescu Pictures, Daniela Dimitrescu New Pictures, Daniela Dimitrescu Pics, Daniela Dimitrescu New Pics, Daniela Dimitrescu New Wallpaper, Daniela Dimitrescu New Wallpapers, Resident Evil Village Daughters Wallpaper, Lady Dimitrescu's Daughters Wallpapers, Resident Evil 8 Daughters Images, Dimitrescu Family Wallpapers, Resident Evil Village Daughters Art, High Quality Dimitrescu Daughters Wallpapers, HD Dimitrescu Daughters Wallpapers, RE8 Daughters Wallpapers",
+      "Daniela Dimitrescu Model Viewer SCPs, Dimitrescu Daughters Model Viewer SCPs, Daniela Dimitrescu Fan Art, Daniela Dimitrescu Pictures, Daniela Dimitrescu New Pictures, Daniela Dimitrescu Pics, Daniela Dimitrescu New Pics, Daniela Dimitrescu New Wallpaper, Daniela Dimitrescu New Model Viewer SCPs, Resident Evil Village Daughters Wallpaper, Lady Dimitrescu's Daughters Model Viewer SCPs, Resident Evil 8 Daughters Images, Dimitrescu Family Model Viewer SCPs, Resident Evil Village Daughters Art, High Quality Dimitrescu Daughters Model Viewer SCPs, HD Dimitrescu Daughters Model Viewer SCPs, RE8 Daughters Model Viewer SCPs",
   };
 
   return (
@@ -103,14 +103,14 @@ const DanielaDimitrescu = () => {
                   <Image
                     src={DanielaHoody}
                     className="img-fluid"
-                    alt="Daniela Portrait"
+                    alt="Daniela Hoody"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
                     <Link href="/model-viewer/daniela-dimitrescu/hoody">
                       <Image
                         src={DanielaHoody}
                         className="img-fluid"
-                        alt="Daniela Portrait"
+                        alt="Daniela Hoody"
                       />
                     </Link>
                   </div>
@@ -123,14 +123,14 @@ const DanielaDimitrescu = () => {
                   <Image
                     src={DanielaCrown}
                     className="img-fluid"
-                    alt="Daniela Landscape"
+                    alt="Daniela Crown"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
                     <Link href="/model-viewer/daniela-dimitrescu/crown">
                       <Image
                         src={DanielaCrown}
                         className="img-fluid"
-                        alt="Daniela Landscape"
+                        alt="Daniela Crown"
                       />
                     </Link>
                   </div>
@@ -143,14 +143,14 @@ const DanielaDimitrescu = () => {
                   <Image
                     src={DanielaLongHairs}
                     className="img-fluid"
-                    alt="Daniela Edited"
+                    alt="Daniela Long Hairs"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
                     <Link href="/model-viewer/daniela-dimitrescu/long-hairs">
                       <Image
                         src={DanielaLongHairs}
                         className="img-fluid"
-                        alt="Daniela Edited"
+                        alt="Daniela Long Hairs"
                       />
                     </Link>
                   </div>

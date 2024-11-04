@@ -68,7 +68,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/gallery/bela-dimitrescu/edited/bride-dress-mix",
-      siteName: "Bela Dimitrescu - Bride Dress Mix Edited",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

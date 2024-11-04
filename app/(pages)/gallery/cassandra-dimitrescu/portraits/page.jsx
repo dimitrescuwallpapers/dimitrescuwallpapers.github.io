@@ -29,7 +29,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/gallery/cassandra-dimitrescu/portraits",
-      siteName: "Cassandra Dimitrescu - Wallpapers Categories",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

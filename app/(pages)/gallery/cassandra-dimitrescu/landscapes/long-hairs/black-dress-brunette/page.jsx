@@ -70,8 +70,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/gallery/cassandra-dimitrescu/landscapes/long-hairs/black-dress-brunette",
-      siteName:
-        "Cassandra Dimitrescu - Black Dress Brunette Long Hairs - Landscapes",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

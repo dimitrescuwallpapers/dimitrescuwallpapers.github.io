@@ -69,8 +69,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/gallery/daniela-dimitrescu/portraits/long-hairs/original-blonde",
-      siteName:
-        "Daniela Dimitrescu - Original Dress Blonde Long Hairs - Portraits",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

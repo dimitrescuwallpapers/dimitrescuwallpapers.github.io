@@ -30,7 +30,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/gallery/bela-dimitrescu/landscapes",
-      siteName: "Bela Dimitrescu - Wallpapers Categories",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {

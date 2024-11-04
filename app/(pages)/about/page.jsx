@@ -26,7 +26,7 @@ export const generateMetadata = () => {
         },
       ],
       url: "https://dimitrescuwallpapers.vercel.app/about",
-      siteName: "Dimitrescu Wallpapers - About",
+      siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     twitter: {
