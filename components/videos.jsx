@@ -100,30 +100,30 @@ const Videos = () => {
       <div className="container-fluid">
         <h2 className="text-center featured-heading mb-5 mt-5">Mods Preview</h2>
       </div>
-      <div
-        id="video1"
-        data-video-id={video1Id}
-        style={{
-          width: "1230px",
-          height: "691px",
-          margin: "auto",
-          display: "block",
-        }}
-      ></div>
+      <div className="d-flex justify-content-center mt-5">
+        <div
+          id="video1"
+          data-video-id={video1Id}
+          style={{
+            width: "1230px",
+            height: "691px",
+          }}
+        ></div>
+      </div>
 
       <div className="container-fluid">
         <h2 className="text-center featured-heading mb-5 mt-5">Music Video</h2>
       </div>
-      <div
-        id="video2"
-        data-video-id={video2Id}
-        style={{
-          width: "1230px",
-          height: "691px",
-          margin: "auto",
-          display: "block",
-        }}
-      ></div>
+      <div className="d-flex justify-content-center mt-5">
+        <div
+          id="video2"
+          data-video-id={video2Id}
+          style={{
+            width: "1230px",
+            height: "691px",
+          }}
+        ></div>
+      </div>
     </>
   );
 };
