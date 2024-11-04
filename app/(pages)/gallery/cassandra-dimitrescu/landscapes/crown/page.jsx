@@ -13,6 +13,7 @@ import CassandraPurple from "@/img/gallery/Cassandra-Dimitrescu/Crown/Landscapes
 import CassandraRed from "@/img/gallery/Cassandra-Dimitrescu/Crown/Landscapes/Cassandra-Red.jpg";
 import CassandraGreen from "@/img/gallery/Cassandra-Dimitrescu/Crown/Landscapes/Cassandra-Green.jpg";
 import CassandraWhite from "@/img/gallery/Cassandra-Dimitrescu/Crown/Landscapes/Cassandra-White.jpg";
+import CassandraYellow from "@/img/gallery/Cassandra-Dimitrescu/Crown/Landscapes/Cassandra-Yellow.jpg";
 import CassandraPink from "@/img/gallery/Cassandra-Dimitrescu/Crown/Landscapes/Cassandra-Pink.jpg";
 import CassandraMix from "@/img/gallery/Cassandra-Dimitrescu/Crown/Landscapes/Cassandra-Mix.jpg";
 import CassandraBrideBlack from "@/img/gallery/Cassandra-Dimitrescu/Crown/Landscapes/Cassandra-Bride-Black.jpg";
@@ -261,6 +262,26 @@ const CassandraDimitrescuLandscapes = () => {
                         src={CassandraWhite}
                         className="img-fluid"
                         alt="Cassandra White"
+                      />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+              {/* End Gallery Item */}
+              <div className="col-xl-3 col-lg-4 col-md-6 col-6">
+                <h3 className="text-center gallery-heading">Yellow Dress</h3>
+                <div className="featured-item">
+                  <Image
+                    src={CassandraYellow}
+                    className="img-fluid"
+                    alt="Cassandra Yellow"
+                  />
+                  <div className="featured-links d-flex align-items-center justify-content-center">
+                    <Link href="/gallery/cassandra-dimitrescu/landscapes/crown/yellow-dress">
+                      <Image
+                        src={CassandraYellow}
+                        className="img-fluid"
+                        alt="Cassandra Yellow"
                       />
                     </Link>
                   </div>

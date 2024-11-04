@@ -4,7 +4,7 @@ import Footer from "@/components/footer";
 import Header from "@/components/header";
 import Preloader from "@/components/preloader";
 import ScrollToTopButton from "@/components/scroll_to_top";
-import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Portraits/Daniela-Black-Blonde.jpg";
+import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Portraits/Daniela-Original-Blonde.jpg";
 
 const Lightboxandmasonary = dynamic(
   () => import("@/components/Lightboxandmasonary"),

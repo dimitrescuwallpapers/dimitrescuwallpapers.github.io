@@ -28,23 +28,12 @@ const Preloader = ({ images = [] }) => {
     }
   };
 
-  const checkForVideoComponent = () => {
-    const videoComponent = document.querySelector(".model-viewer");
-
-    if (videoComponent) {
-      const event = new Event("refreshVideo");
-      window.dispatchEvent(event);
-    }
-  };
-
   const checkPageComplete = () => {
     if (document.readyState === "complete") {
       handleHidePreloader();
-      checkForVideoComponent();
     } else {
       window.addEventListener("load", () => {
         handleHidePreloader();
-        checkForVideoComponent();
       });
     }
   };

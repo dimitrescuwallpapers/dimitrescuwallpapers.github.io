@@ -4,7 +4,7 @@ import Footer from "@/components/footer";
 import Header from "@/components/header";
 import Preloader from "@/components/preloader";
 import ScrollToTopButton from "@/components/scroll_to_top";
-import BelaMain from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Landscapes/Bela-Black-Blonde.jpg";
+import BelaMain from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Landscapes/Bela-Original-Blonde.jpg";
 
 const Lightboxandmasonary = dynamic(
   () => import("@/components/Lightboxandmasonary"),

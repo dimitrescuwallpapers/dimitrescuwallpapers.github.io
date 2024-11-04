@@ -1,7 +1,7 @@
 import { JsonLd } from "react-schemaorg";
 import Footer from "@/components/footer";
 import Header from "@/components/header";
-import Preloader from "@/components/preloader";
+import VideoPreloader from "@/components/video_preloader";
 import ScrollToTopButton from "@/components/scroll_to_top";
 import Video from "./video";
 import CassandraMain from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Portraits/Cassandra-Red-Bloody.jpg";
@@ -97,7 +97,7 @@ const CassandraDimitrescuBlueModelViewer = () => {
       </main>
       <Footer />
       <ScrollToTopButton />
-      <Preloader />
+      <VideoPreloader />
     </>
   );
 };
