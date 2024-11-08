@@ -30,7 +30,7 @@ export const generateMetadata = () => {
       type: "website",
     },
     twitter: {
-      card: twittercardimg,
+      card: "summary_large_image",
       site: "@DimitrescuWallpapers",
       title: "Cassandra Dimitrescu - Red Dress - Model Viewer",
       description:

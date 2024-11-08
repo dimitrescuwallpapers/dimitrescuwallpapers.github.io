@@ -13,7 +13,7 @@ const Lightboxandmasonary = dynamic(
 );
 
 const githubRepoUrl = `https://api.github.com/repos/dimitrescuwallpapers/Castle-Dimitrescu/contents`;
-const personalAccessToken = process.env.NEXT_PUBLIC_GITHUB_TOKEN;
+const personalAccessToken = process.env.GITHUB_TOKEN;
 
 const fetchImages = async () => {
   try {
@@ -73,7 +73,7 @@ export const generateMetadata = () => {
       type: "website",
     },
     twitter: {
-      card: twittercardimg,
+      card: "summary_large_image",
       site: "@DimitrescuWallpapers",
       title: "Castle Dimitrescu",
       description:

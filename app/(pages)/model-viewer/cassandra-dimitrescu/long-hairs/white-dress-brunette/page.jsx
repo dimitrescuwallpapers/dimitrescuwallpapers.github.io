@@ -4,7 +4,7 @@ import Header from "@/components/header";
 import VideoPreloader from "@/components/video_preloader";
 import ScrollToTopButton from "@/components/scroll_to_top";
 import Video from "./video";
-import CassandraMain from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Portraits/Cassandra-White-Blonde.jpg";
+import CassandraMain from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Portraits/Cassandra-White-Brunette.jpg";
 
 const twittercardimg = `https://dimitrescuwallpapers.vercel.app${CassandraMain.src}`;
 
@@ -32,7 +32,7 @@ export const generateMetadata = () => {
       type: "website",
     },
     twitter: {
-      card: twittercardimg,
+      card: "summary_large_image",
       site: "@DimitrescuWallpapers",
       title:
         "Cassandra Dimitrescu - White Dress Brunette Long Hairs - Model Viewer",

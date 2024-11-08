@@ -5,7 +5,7 @@ import Footer from "@/components/footer";
 import Header from "@/components/header";
 import Preloader from "@/components/preloader";
 import ScrollToTopButton from "@/components/scroll_to_top";
-import BelaMain from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Portraits/Bela-Black-Red.jpg";
+import BelaMain from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Portraits/Bela-Black-Blonde.jpg";
 import BelaOriginalBlonde from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Portraits/Bela-Original-Blonde.jpg";
 import BelaOriginalBrunette from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Portraits/Bela-Original-Brunette.jpg";
 import BelaOriginalRed from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Portraits/Bela-Original-Red.jpg";
@@ -47,7 +47,7 @@ export const generateMetadata = () => {
       type: "website",
     },
     twitter: {
-      card: twittercardimg,
+      card: "summary_large_image",
       site: "@DimitrescuWallpapers",
       title: "Bela Dimitrescu - Long Hairs Model Viewer",
       description:

@@ -4,7 +4,7 @@ import Header from "@/components/header";
 import VideoPreloader from "@/components/video_preloader";
 import ScrollToTopButton from "@/components/scroll_to_top";
 import Video from "./video";
-import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Portraits/Daniela-White-Blonde.jpg";
+import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Portraits/Daniela-White-Brunette.jpg";
 
 const twittercardimg = `https://dimitrescuwallpapers.vercel.app${DanielaMain.src}`;
 
@@ -32,7 +32,7 @@ export const generateMetadata = () => {
       type: "website",
     },
     twitter: {
-      card: twittercardimg,
+      card: "summary_large_image",
       site: "@DimitrescuWallpapers",
       title:
         "Daniela Dimitrescu - White Dress Brunette Long Hairs - Model Viewer",

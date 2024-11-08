@@ -39,7 +39,7 @@ export const generateMetadata = () => {
       type: "website",
     },
     twitter: {
-      card: twittercardimg,
+      card: "summary_large_image",
       site: "@DimitrescuWallpapers",
       title: "Daniela Dimitrescu - Crown Landscapes",
       description:

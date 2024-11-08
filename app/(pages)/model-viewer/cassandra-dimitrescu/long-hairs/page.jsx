@@ -5,7 +5,7 @@ import Footer from "@/components/footer";
 import Header from "@/components/header";
 import Preloader from "@/components/preloader";
 import ScrollToTopButton from "@/components/scroll_to_top";
-import CassandraMain from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Portraits/Cassandra-Black-Red.jpg";
+import CassandraMain from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Portraits/Cassandra-Black-Brunette.jpg";
 import CassandraOriginalBlonde from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Portraits/Cassandra-Original-Blonde.jpg";
 import CassandraOriginalBrunette from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Portraits/Cassandra-Original-Brunette.jpg";
 import CassandraOriginalRed from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Portraits/Cassandra-Original-Red.jpg";
@@ -47,7 +47,7 @@ export const generateMetadata = () => {
       type: "website",
     },
     twitter: {
-      card: twittercardimg,
+      card: "summary_large_image",
       site: "@DimitrescuWallpapers",
       title: "Cassandra Dimitrescu - Long Hairs Model Viewer",
       description:

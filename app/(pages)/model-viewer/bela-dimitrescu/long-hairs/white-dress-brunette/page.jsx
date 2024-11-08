@@ -4,7 +4,7 @@ import Header from "@/components/header";
 import VideoPreloader from "@/components/video_preloader";
 import ScrollToTopButton from "@/components/scroll_to_top";
 import Video from "./video";
-import BelaMain from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Portraits/Bela-White-Blonde.jpg";
+import BelaMain from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Portraits/Bela-White-Brunette.jpg";
 
 const twittercardimg = `https://dimitrescuwallpapers.vercel.app${BelaMain.src}`;
 
@@ -30,7 +30,7 @@ export const generateMetadata = () => {
       type: "website",
     },
     twitter: {
-      card: twittercardimg,
+      card: "summary_large_image",
       site: "@DimitrescuWallpapers",
       title: "Bela Dimitrescu - White Dress Brunette Long Hairs - Model Viewer",
       description:

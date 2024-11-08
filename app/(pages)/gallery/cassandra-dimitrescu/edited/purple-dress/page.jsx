@@ -12,7 +12,7 @@ const Lightboxandmasonary = dynamic(
 );
 
 const githubRepoUrl = `https://api.github.com/repos/dimitrescuwallpapers/Cassandra-Portraits/contents/Edited/Purple-Dress`;
-const personalAccessToken = process.env.NEXT_PUBLIC_GITHUB_TOKEN;
+const personalAccessToken = process.env.GITHUB_TOKEN;
 
 const fetchImages = async () => {
   try {
@@ -72,7 +72,7 @@ export const generateMetadata = () => {
       type: "website",
     },
     twitter: {
-      card: twittercardimg,
+      card: "summary_large_image",
       site: "@DimitrescuWallpapers",
       title: "Cassandra Dimitrescu - Purple Dress Edited",
       description:

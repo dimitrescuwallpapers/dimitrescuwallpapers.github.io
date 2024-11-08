@@ -5,7 +5,7 @@ import Footer from "@/components/footer";
 import Header from "@/components/header";
 import Preloader from "@/components/preloader";
 import ScrollToTopButton from "@/components/scroll_to_top";
-import CassandraMain from "@/img/gallery/Cassandra-Dimitrescu/Cassandra-Main.jpg";
+import CassandraMain from "@/img/gallery/Cassandra-Dimitrescu/Category/Hoody.jpg";
 import CassandraOriginal from "@/img/gallery/Cassandra-Dimitrescu/Category/Hoody.jpg";
 import CassandraBlack from "@/img/gallery/Cassandra-Dimitrescu/Hoody/Cassandra-Black.jpg";
 import CassandraGhost from "@/img/gallery/Cassandra-Dimitrescu/Hoody/Cassandra-Ghost.jpg";
@@ -37,7 +37,7 @@ export const generateMetadata = () => {
       type: "website",
     },
     twitter: {
-      card: twittercardimg,
+      card: "summary_large_image",
       site: "@DimitrescuWallpapers",
       title: "Cassandra Dimitrescu - Hoody Model Viewer",
       description:

@@ -71,7 +71,7 @@ export const generateMetadata = () => {
       canonical: "https://dimitrescuwallpapers.vercel.app",
     },
     twitter: {
-      card: twittercardimg,
+      card: "summary_large_image",
       site: "@DimitrescuWallpapers",
       title: "Dimitrescu Wallpapers",
       description:

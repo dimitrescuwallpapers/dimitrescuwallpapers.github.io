@@ -32,7 +32,7 @@ export const generateMetadata = () => {
       type: "website",
     },
     twitter: {
-      card: twittercardimg,
+      card: "summary_large_image",
       site: "@DimitrescuWallpapers",
       title:
         "Daniela Dimitrescu - Black Dress Brunette Long Hairs - Model Viewer",
