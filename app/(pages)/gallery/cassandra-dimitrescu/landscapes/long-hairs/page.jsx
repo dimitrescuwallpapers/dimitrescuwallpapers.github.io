@@ -12,6 +12,9 @@ import CassandraOriginalRed from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/
 import CassandraBlackBlonde from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Landscapes/Cassandra-Black-Blonde.jpg";
 import CassandraBlackBrunette from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Landscapes/Cassandra-Black-Brunette.jpg";
 import CassandraBlackRed from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Landscapes/Cassandra-Black-Red.jpg";
+import CassandraHumanBlonde from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Landscapes/Cassandra-Human-Blonde.jpg";
+import CassandraHumanBrunette from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Landscapes/Cassandra-Human-Brunette.jpg";
+import CassandraHumanRed from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Landscapes/Cassandra-Human-Red.jpg";
 import CassandraBlue from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Landscapes/Cassandra-Blue.jpg";
 import CassandraPurple from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Landscapes/Cassandra-Purple.jpg";
 import CassandraRed from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Landscapes/Cassandra-Red.jpg";
@@ -243,21 +246,19 @@ const CassandraDimitrescuLandscapes = () => {
               </div>
               {/* End Gallery Item */}
               <div className="col-xl-3 col-lg-4 col-md-6 col-6">
-                <h3 className="text-center gallery-heading red-long">
-                  Red Dress
-                </h3>
+                <h3 className="text-center gallery-heading">Human Blonde</h3>
                 <div className="featured-item">
                   <Image
-                    src={CassandraRed}
+                    src={CassandraHumanBlonde}
                     className="img-fluid"
-                    alt="Red Dress"
+                    alt="Human Blonde"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/red-dress">
+                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/human-blonde">
                       <Image
-                        src={CassandraRed}
+                        src={CassandraHumanBlonde}
                         className="img-fluid"
-                        alt="Red Dress"
+                        alt="Human Blonde"
                       />
                     </Link>
                   </div>
@@ -265,21 +266,41 @@ const CassandraDimitrescuLandscapes = () => {
               </div>
               {/* End Gallery Item */}
               <div className="col-xl-3 col-lg-4 col-md-6 col-6">
-                <h3 className="text-center gallery-heading">
-                  Red Dress Bloody
+                <h3 className="text-center gallery-heading">Human Brunette</h3>
+                <div className="featured-item">
+                  <Image
+                    src={CassandraHumanBrunette}
+                    className="img-fluid"
+                    alt="Human Brunette"
+                  />
+                  <div className="featured-links d-flex align-items-center justify-content-center">
+                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/human-brunette">
+                      <Image
+                        src={CassandraHumanBrunette}
+                        className="img-fluid"
+                        alt="Human Brunette"
+                      />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+              {/* End Gallery Item */}
+              <div className="col-xl-3 col-lg-4 col-md-6 col-6">
+                <h3 className="text-center gallery-heading black-red">
+                  Human Red
                 </h3>
                 <div className="featured-item">
                   <Image
-                    src={CassandraRedBloody}
+                    src={CassandraHumanRed}
                     className="img-fluid"
-                    alt="Red Dress Bloody"
+                    alt="Human Red"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/red-dress-bloody">
+                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/human-red">
                       <Image
-                        src={CassandraRedBloody}
+                        src={CassandraHumanRed}
                         className="img-fluid"
-                        alt="Red Dress Bloody"
+                        alt="Human Red"
                       />
                     </Link>
                   </div>
@@ -344,6 +365,50 @@ const CassandraDimitrescuLandscapes = () => {
                         src={CassandraWhiteRed}
                         className="img-fluid"
                         alt="White Dress Red"
+                      />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+              {/* End Gallery Item */}
+              <div className="col-xl-3 col-lg-4 col-md-6 col-6">
+                <h3 className="text-center gallery-heading red-long">
+                  Red Dress
+                </h3>
+                <div className="featured-item">
+                  <Image
+                    src={CassandraRed}
+                    className="img-fluid"
+                    alt="Red Dress"
+                  />
+                  <div className="featured-links d-flex align-items-center justify-content-center">
+                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/red-dress">
+                      <Image
+                        src={CassandraRed}
+                        className="img-fluid"
+                        alt="Red Dress"
+                      />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+              {/* End Gallery Item */}
+              <div className="col-xl-3 col-lg-4 col-md-6 col-6">
+                <h3 className="text-center gallery-heading">
+                  Red Dress Bloody
+                </h3>
+                <div className="featured-item">
+                  <Image
+                    src={CassandraRedBloody}
+                    className="img-fluid"
+                    alt="Red Dress Bloody"
+                  />
+                  <div className="featured-links d-flex align-items-center justify-content-center">
+                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/red-dress-bloody">
+                      <Image
+                        src={CassandraRedBloody}
+                        className="img-fluid"
+                        alt="Red Dress Bloody"
                       />
                     </Link>
                   </div>

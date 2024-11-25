@@ -12,6 +12,9 @@ import DanielaOriginalRed from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Port
 import DanielaBlackBlonde from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Portraits/Daniela-Black-Blonde.jpg";
 import DanielaBlackBrunette from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Portraits/Daniela-Black-Brunette.jpg";
 import DanielaBlackRed from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Portraits/Daniela-Black-Red.jpg";
+import DanielaHumanBlonde from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Portraits/Daniela-Human-Blonde.jpg";
+import DanielaHumanBrunette from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Portraits/Daniela-Human-Brunette.jpg";
+import DanielaHumanRed from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Portraits/Daniela-Human-Red.jpg";
 import DanielaBlue from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Portraits/Daniela-Blue.jpg";
 import DanielaPurple from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Portraits/Daniela-Purple.jpg";
 import DanielaRed from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Portraits/Daniela-Red.jpg";
@@ -244,21 +247,19 @@ const DanielaDimitrescuPortraits = () => {
               </div>
               {/* End Gallery Item */}
               <div className="col-xl-3 col-lg-4 col-md-6 col-6">
-                <h3 className="text-center gallery-heading red-long">
-                  Red Dress
-                </h3>
+                <h3 className="text-center gallery-heading">Human Blonde</h3>
                 <div className="featured-item">
                   <Image
-                    src={DanielaRed}
+                    src={DanielaHumanBlonde}
                     className="img-fluid"
-                    alt="Red Dress"
+                    alt="Human Blonde"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/red-dress">
+                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/human-blonde">
                       <Image
-                        src={DanielaRed}
+                        src={DanielaHumanBlonde}
                         className="img-fluid"
-                        alt="Red Dress"
+                        alt="Human Blonde"
                       />
                     </Link>
                   </div>
@@ -266,21 +267,41 @@ const DanielaDimitrescuPortraits = () => {
               </div>
               {/* End Gallery Item */}
               <div className="col-xl-3 col-lg-4 col-md-6 col-6">
-                <h3 className="text-center gallery-heading">
-                  Red Dress Bloody
+                <h3 className="text-center gallery-heading">Human Brunette</h3>
+                <div className="featured-item">
+                  <Image
+                    src={DanielaHumanBrunette}
+                    className="img-fluid"
+                    alt="Human Brunette"
+                  />
+                  <div className="featured-links d-flex align-items-center justify-content-center">
+                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/human-brunette">
+                      <Image
+                        src={DanielaHumanBrunette}
+                        className="img-fluid"
+                        alt="Human Brunette"
+                      />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+              {/* End Gallery Item */}
+              <div className="col-xl-3 col-lg-4 col-md-6 col-6">
+                <h3 className="text-center gallery-heading black-red">
+                  Human Red
                 </h3>
                 <div className="featured-item">
                   <Image
-                    src={DanielaRedBloody}
+                    src={DanielaHumanRed}
                     className="img-fluid"
-                    alt="Red Dress Bloody"
+                    alt="Human Red"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/red-dress-bloody">
+                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/human-red">
                       <Image
-                        src={DanielaRedBloody}
+                        src={DanielaHumanRed}
                         className="img-fluid"
-                        alt="Red Dress Bloody"
+                        alt="Human Red"
                       />
                     </Link>
                   </div>
@@ -350,6 +371,50 @@ const DanielaDimitrescuPortraits = () => {
                   </div>
                 </div>
               </div>
+              <div className="col-xl-3 col-lg-4 col-md-6 col-6">
+                <h3 className="text-center gallery-heading red-long">
+                  Red Dress
+                </h3>
+                <div className="featured-item">
+                  <Image
+                    src={DanielaRed}
+                    className="img-fluid"
+                    alt="Red Dress"
+                  />
+                  <div className="featured-links d-flex align-items-center justify-content-center">
+                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/red-dress">
+                      <Image
+                        src={DanielaRed}
+                        className="img-fluid"
+                        alt="Red Dress"
+                      />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+              {/* End Gallery Item */}
+              <div className="col-xl-3 col-lg-4 col-md-6 col-6">
+                <h3 className="text-center gallery-heading">
+                  Red Dress Bloody
+                </h3>
+                <div className="featured-item">
+                  <Image
+                    src={DanielaRedBloody}
+                    className="img-fluid"
+                    alt="Red Dress Bloody"
+                  />
+                  <div className="featured-links d-flex align-items-center justify-content-center">
+                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/red-dress-bloody">
+                      <Image
+                        src={DanielaRedBloody}
+                        className="img-fluid"
+                        alt="Red Dress Bloody"
+                      />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+              {/* End Gallery Item */}
               {/* End Gallery Item */}
               <div className="col-xl-3 col-lg-4 col-md-6 col-6">
                 <h3 className="text-center gallery-heading blue-long">

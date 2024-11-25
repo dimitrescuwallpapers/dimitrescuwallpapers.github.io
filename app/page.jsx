@@ -136,7 +136,7 @@ const HomePage = () => {
                     alt="Bela Dimitrescu"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/bela-dimitrescu/edited">
+                    <Link href="/gallery/bela-dimitrescu/edited/white-dress">
                       <Image
                         src={Bela1}
                         loading="lazy"

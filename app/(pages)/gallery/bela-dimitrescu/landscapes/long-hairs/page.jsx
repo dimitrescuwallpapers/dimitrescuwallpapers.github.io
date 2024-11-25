@@ -12,6 +12,9 @@ import BelaOriginalRed from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Landscapes
 import BelaBlackBlonde from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Landscapes/Bela-Black-Blonde.jpg";
 import BelaBlackBrunette from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Landscapes/Bela-Black-Brunette.jpg";
 import BelaBlackRed from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Landscapes/Bela-Black-Red.jpg";
+import BelaHumanBlonde from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Landscapes/Bela-Human-Blonde.jpg";
+import BelaHumanBrunette from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Landscapes/Bela-Human-Brunette.jpg";
+import BelaHumanRed from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Landscapes/Bela-Human-Red.jpg";
 import BelaBlue from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Landscapes/Bela-Blue.jpg";
 import BelaPurple from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Landscapes/Bela-Purple.jpg";
 import BelaRed from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Landscapes/Bela-Red.jpg";
@@ -243,17 +246,19 @@ const BelaDimitrescuLandscapes = () => {
               </div>
               {/* End Gallery Item */}
               <div className="col-xl-3 col-lg-4 col-md-6 col-6">
-                <h3 className="text-center gallery-heading red-long">
-                  Red Dress
-                </h3>
+                <h3 className="text-center gallery-heading">Human Blonde</h3>
                 <div className="featured-item">
-                  <Image src={BelaRed} className="img-fluid" alt="Red Dress" />
+                  <Image
+                    src={BelaHumanBlonde}
+                    className="img-fluid"
+                    alt="Human Blonde"
+                  />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/bela-dimitrescu/landscapes/long-hairs/red-dress">
+                    <Link href="/gallery/bela-dimitrescu/landscapes/long-hairs/human-blonde">
                       <Image
-                        src={BelaRed}
+                        src={BelaHumanBlonde}
                         className="img-fluid"
-                        alt="Red Dress"
+                        alt="Human Blonde"
                       />
                     </Link>
                   </div>
@@ -261,21 +266,41 @@ const BelaDimitrescuLandscapes = () => {
               </div>
               {/* End Gallery Item */}
               <div className="col-xl-3 col-lg-4 col-md-6 col-6">
-                <h3 className="text-center gallery-heading">
-                  Red Dress Bloody
+                <h3 className="text-center gallery-heading">Human Brunette</h3>
+                <div className="featured-item">
+                  <Image
+                    src={BelaHumanBrunette}
+                    className="img-fluid"
+                    alt="Human Brunette"
+                  />
+                  <div className="featured-links d-flex align-items-center justify-content-center">
+                    <Link href="/gallery/bela-dimitrescu/landscapes/long-hairs/human-brunette">
+                      <Image
+                        src={BelaHumanBrunette}
+                        className="img-fluid"
+                        alt="Human Brunette"
+                      />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+              {/* End Gallery Item */}
+              <div className="col-xl-3 col-lg-4 col-md-6 col-6">
+                <h3 className="text-center gallery-heading black-red">
+                  Human Red
                 </h3>
                 <div className="featured-item">
                   <Image
-                    src={BelaRedBloody}
+                    src={BelaHumanRed}
                     className="img-fluid"
-                    alt="Red Dress Bloody"
+                    alt="Human Red"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/bela-dimitrescu/landscapes/long-hairs/red-dress-bloody">
+                    <Link href="/gallery/bela-dimitrescu/landscapes/long-hairs/human-red">
                       <Image
-                        src={BelaRedBloody}
+                        src={BelaHumanRed}
                         className="img-fluid"
-                        alt="Red Dress Bloody"
+                        alt="Human Red"
                       />
                     </Link>
                   </div>
@@ -340,6 +365,46 @@ const BelaDimitrescuLandscapes = () => {
                         src={BelaWhiteRed}
                         className="img-fluid"
                         alt="White Dress Red"
+                      />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+              {/* End Gallery Item */}
+              <div className="col-xl-3 col-lg-4 col-md-6 col-6">
+                <h3 className="text-center gallery-heading red-long">
+                  Red Dress
+                </h3>
+                <div className="featured-item">
+                  <Image src={BelaRed} className="img-fluid" alt="Red Dress" />
+                  <div className="featured-links d-flex align-items-center justify-content-center">
+                    <Link href="/gallery/bela-dimitrescu/landscapes/long-hairs/red-dress">
+                      <Image
+                        src={BelaRed}
+                        className="img-fluid"
+                        alt="Red Dress"
+                      />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+              {/* End Gallery Item */}
+              <div className="col-xl-3 col-lg-4 col-md-6 col-6">
+                <h3 className="text-center gallery-heading">
+                  Red Dress Bloody
+                </h3>
+                <div className="featured-item">
+                  <Image
+                    src={BelaRedBloody}
+                    className="img-fluid"
+                    alt="Red Dress Bloody"
+                  />
+                  <div className="featured-links d-flex align-items-center justify-content-center">
+                    <Link href="/gallery/bela-dimitrescu/landscapes/long-hairs/red-dress-bloody">
+                      <Image
+                        src={BelaRedBloody}
+                        className="img-fluid"
+                        alt="Red Dress Bloody"
                       />
                     </Link>
                   </div>

@@ -3,7 +3,18 @@
 import { useEffect, useMemo, useRef } from "react";
 
 const Video = () => {
-  const videoIds = useMemo(() => ["gDvJpY4pU70", "jSc6OdehWM0"], []);
+  const videoIds = useMemo(
+    () => [
+      "gDvJpY4pU70",
+      "YFPUhKLnAAI",
+      "aSe1hbvKgRE",
+      "1S_XpxxnnLQ",
+      "jSc6OdehWM0",
+      "2YNtCzRdzKc",
+      "8A73EkCRI6o",
+    ],
+    []
+  );
 
   const playerInstances = useRef([]);
 
