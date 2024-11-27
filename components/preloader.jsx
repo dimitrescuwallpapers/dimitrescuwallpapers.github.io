@@ -4,6 +4,8 @@ import React, { useState, useRef, useEffect } from "react";
 
 const Preloader = ({ images = [] }) => {
   const [isPreloaderVisible, setPreloaderVisible] = useState(true);
+  const [progress, setProgress] = useState(0);
+  const [showPercentage, setShowPercentage] = useState(true);
   const preloaderRef = useRef(null);
 
   const handleHidePreloader = () => {
@@ -44,16 +46,33 @@ const Preloader = ({ images = [] }) => {
       return;
     }
 
-    const imagePromises = images.map((src, index) => {
+    let loadedCount = 0;
+    const updateProgress = () => {
+      loadedCount += 1;
+      const percentage = Math.round((loadedCount / images.length) * 100);
+      setProgress(percentage);
+
+      if (percentage === 100) {
+        setTimeout(() => {
+          setShowPercentage(false);
+        }, 300);
+      }
+    };
+
+    const imagePromises = images.map((src) => {
       return new Promise((resolve) => {
         const img = new Image();
         img.src = src;
+
         img.onload = () => {
-          console.log(`Image ${index + 1} loaded`);
+          console.log(`Image loaded: ${src}`);
+          updateProgress();
           resolve();
         };
+
         img.onerror = () => {
-          console.log(`Image ${index + 1} failed to load`);
+          console.log(`Failed to load image: ${src}`);
+          updateProgress();
           resolve();
         };
       });
@@ -67,7 +86,7 @@ const Preloader = ({ images = [] }) => {
     return () => {
       window.removeEventListener("load", handleHidePreloader);
     };
-  }, [images, checkPageComplete]);
+  }, [images]);
 
   return (
     <>
@@ -77,6 +96,9 @@ const Preloader = ({ images = [] }) => {
             <div className="preloader-left"></div>
             <div className="preloader-right"></div>
           </div>
+          {showPercentage && images.length > 0 && (
+            <h1 className="preloader-percent">{progress}%</h1>
+          )}
         </div>
       )}
     </>

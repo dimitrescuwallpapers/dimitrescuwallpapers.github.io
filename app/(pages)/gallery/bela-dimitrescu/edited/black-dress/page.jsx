@@ -135,7 +135,7 @@ const BelaDimitrescuBlackPortraits = async () => {
       </main>
       <Footer />
       <ScrollToTopButton />
-      <Preloader totalImages={images.length} />
+      <Preloader images={images} />
     </>
   );
 };

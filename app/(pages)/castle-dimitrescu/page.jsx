@@ -2,7 +2,7 @@ import dynamic from "next/dynamic";
 import { JsonLd } from "react-schemaorg";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
-import VideoPreloader from "@/components/video_preloader";
+import Preloader from "@/components/preloader";
 import ScrollToTopButton from "@/components/scroll_to_top";
 import Video from "./video";
 import Castledimitrescuimg from "@/img/Castle-Dimitrescu/Featured.webp";
@@ -141,7 +141,7 @@ const Castledimitrescu = async () => {
       </main>
       <Footer />
       <ScrollToTopButton />
-      <VideoPreloader />
+      <Preloader images={images} />
     </>
   );
 };

@@ -246,7 +246,9 @@ const CassandraDimitrescuPortraits = () => {
               </div>
               {/* End Gallery Item */}
               <div className="col-xl-3 col-lg-4 col-md-6 col-6">
-                <h3 className="text-center gallery-heading">Human Blonde</h3>
+                <h3 className="text-center gallery-heading human-blonde">
+                  Human Blonde
+                </h3>
                 <div className="featured-item">
                   <Image
                     src={CassandraHumanBlonde}
@@ -286,7 +288,7 @@ const CassandraDimitrescuPortraits = () => {
               </div>
               {/* End Gallery Item */}
               <div className="col-xl-3 col-lg-4 col-md-6 col-6">
-                <h3 className="text-center gallery-heading black-red">
+                <h3 className="text-center gallery-heading human-red">
                   Human Red
                 </h3>
                 <div className="featured-item">
@@ -352,7 +354,7 @@ const CassandraDimitrescuPortraits = () => {
               </div>
               {/* End Gallery Item */}
               <div className="col-xl-3 col-lg-4 col-md-6 col-6">
-                <h3 className="text-center gallery-heading">White Dress Red</h3>
+                <h3 className="text-center gallery-heading white-red">White Dress Red</h3>
                 <div className="featured-item">
                   <Image
                     src={CassandraWhiteRed}

@@ -321,6 +321,14 @@ a:hover {
   }
 }
 
+.preloader-percent {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 73%;
+  font-size: 20px;
+}
+
 .header {
   transition: .5s !important;
   z-index: 997 !important;
@@ -799,7 +807,7 @@ a:hover {
   }
 }
 
-@media (max-width:307px) {
+@media (max-width:310px) {
   .mix {
     margin-bottom: 2.2rem;
   }
@@ -992,7 +1000,7 @@ a:hover {
   }
 }
 
-@media (min-width: 262px) and (max-width:396px) {
+@media (min-width: 262px) and (max-width:286px) {
   .blue-long {
     margin-bottom: 36px;
   }
@@ -1034,14 +1042,38 @@ a:hover {
   }
 }
 
-@media (min-width: 464px) and (max-width:501px) {
-  .white-blonde {
+@media (min-width: 397px) and (max-width:500px) {
+  .white-red {
     margin-bottom: 36px;
   }
 }
 
-@media (max-width:248px) {
-  .blue-long {
+@media (min-width: 249px) and (max-width:298px) {
+  .white-red {
+    margin-bottom: 36px;
+  }
+}
+
+@media (min-width: 337px) and (max-width:371px) {
+  .human-blonde {
+    margin-bottom: 36px;
+  }
+}
+
+@media (min-width: 297px) and (max-width:463px) {
+  .human-red {
+    margin-bottom: 36px;
+  }
+}
+
+@media (min-width: 274px) and (max-width:298px) {
+  .human-red {
+    margin-bottom: 61px;
+  }
+}
+
+@media (min-width: 0px) and (max-width:274px) {
+  .human-red {
     margin-bottom: 36px;
   }
 }
@@ -1052,13 +1084,7 @@ a:hover {
   }
 }
 
-@media (min-width: 286px) and (max-width:303px) {
-  .green-long {
-    margin-bottom: 36px;
-  }
-}
-
-@media (min-width: 261px) and (max-width:310px) {
+@media (min-width: 261px) and (max-width:303px) {
   .pink-long {
     margin-bottom: 36px;
   }
