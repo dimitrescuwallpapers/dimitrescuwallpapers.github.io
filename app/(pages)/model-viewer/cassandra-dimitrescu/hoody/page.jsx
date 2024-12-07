@@ -10,8 +10,8 @@ import CassandraOriginal from "@/img/gallery/Cassandra-Dimitrescu/Category/Hoody
 import CassandraBlack from "@/img/gallery/Cassandra-Dimitrescu/Hoody/Cassandra-Black.jpg";
 import CassandraGhost from "@/img/gallery/Cassandra-Dimitrescu/Hoody/Cassandra-Ghost.jpg";
 import CassandraRed from "@/img/gallery/Cassandra-Dimitrescu/Hoody/Cassandra-Red.jpg";
-import CassandraBrideBlack from "@/img/gallery/Cassandra-Dimitrescu/Crown/Portraits/Cassandra-Bride-Black.jpg";
-import CassandraBrideWhite from "@/img/gallery/Cassandra-Dimitrescu/Crown/Portraits/Cassandra-Bride-White.jpg";
+import CassandraBrideBlack from "@/img/gallery/Cassandra-Dimitrescu/Hoody/Portraits/Cassandra-Bride-Black.jpg";
+import CassandraBrideWhite from "@/img/gallery/Cassandra-Dimitrescu/Hoody/Portraits/Cassandra-Bride-White.jpg";
 
 const twittercardimg = `https://dimitrescuwallpapers.vercel.app${CassandraMain.src}`;
 

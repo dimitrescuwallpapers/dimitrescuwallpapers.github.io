@@ -4,7 +4,7 @@ import Header from "@/components/header";
 import VideoPreloader from "@/components/video_preloader";
 import ScrollToTopButton from "@/components/scroll_to_top";
 import Video from "./video";
-import CassandraMain from "@/img/gallery/Cassandra-Dimitrescu/Crown/Portraits/Cassandra-Bride-White.jpg";
+import CassandraMain from "@/img/gallery/Cassandra-Dimitrescu/Hoody/Portraits/Cassandra-Bride-White.jpg";
 
 const twittercardimg = `https://dimitrescuwallpapers.vercel.app${CassandraMain.src}`;
 
