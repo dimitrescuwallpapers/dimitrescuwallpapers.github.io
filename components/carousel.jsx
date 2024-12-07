@@ -47,8 +47,8 @@ const Carousel = () => {
             src={isMobile ? DanielaMainSM : DanielaMain}
             className="d-block w-100 h-100"
             alt="Daniela Dimitrescu"
-            width={isMobile ? 540 : 1920}
-            height={isMobile ? 304 : 1080}
+            width={isMobile ? 1200 : 2650}
+            height={isMobile ? 800 : 1440}
           />
         </div>
 
@@ -58,8 +58,8 @@ const Carousel = () => {
             src={isMobile ? BelaMainSM : BelaMain}
             className="d-block w-100 h-100"
             alt="Bela Dimitrescu"
-            width={isMobile ? 540 : 1920}
-            height={isMobile ? 304 : 1080}
+            width={isMobile ? 1200 : 4000}
+            height={isMobile ? 800 : 2113}
           />
         </div>
 
@@ -69,8 +69,8 @@ const Carousel = () => {
             src={isMobile ? CassandraMainSM : CassandraMain}
             className="d-block w-100 h-100"
             alt="Cassandra Dimitrescu"
-            width={isMobile ? 540 : 1920}
-            height={isMobile ? 304 : 1080}
+            width={isMobile ? 1200 : 3840}
+            height={isMobile ? 800 : 2160}
           />
         </div>
       </div>

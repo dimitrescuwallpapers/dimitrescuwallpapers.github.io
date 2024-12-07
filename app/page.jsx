@@ -8,22 +8,22 @@ import HomeNavbar from "@/components/home_navbar";
 import Carousel from "@/components/carousel";
 import Videos from "@/components/videos";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Daniela-Main.jpg";
-import Bela1 from "@/img/gallery/Bela-Dimitrescu/Featured/Bela-1.webp";
-import Bela2 from "@/img/gallery/Bela-Dimitrescu/Featured/Bela-2.webp";
-import Bela3 from "@/img/gallery/Bela-Dimitrescu/Featured/Bela-3.webp";
-import Bela4 from "@/img/gallery/Bela-Dimitrescu/Featured/Bela-4.webp";
-import Bela5 from "@/img/gallery/Bela-Dimitrescu/Featured/Bela-5.webp";
-import Cassandra1 from "@/img/gallery/Cassandra-Dimitrescu/Featured/Cassandra-1.webp";
-import Cassandra2 from "@/img/gallery/Cassandra-Dimitrescu/Featured/Cassandra-2.webp";
-import Cassandra3 from "@/img/gallery/Cassandra-Dimitrescu/Featured/Cassandra-3.webp";
-import Cassandra4 from "@/img/gallery/Cassandra-Dimitrescu/Featured/Cassandra-4.webp";
-import Cassandra5 from "@/img/gallery/Cassandra-Dimitrescu/Featured/Cassandra-5.webp";
-import Daniela1 from "@/img/gallery/Daniela-Dimitrescu/Featured/Daniela-1.webp";
-import Daniela2 from "@/img/gallery/Daniela-Dimitrescu/Featured/Daniela-2.webp";
-import Daniela3 from "@/img/gallery/Daniela-Dimitrescu/Featured/Daniela-3.webp";
-import Daniela4 from "@/img/gallery/Daniela-Dimitrescu/Featured/Daniela-4.webp";
-import Daniela5 from "@/img/gallery/Daniela-Dimitrescu/Featured/Daniela-5.webp";
-import Castledimitrescuimg from "@/img/Castle-Dimitrescu/Featured.webp";
+import Bela1 from "@/img/gallery/Bela-Dimitrescu/Featured/Bela-1.jpg";
+import Bela2 from "@/img/gallery/Bela-Dimitrescu/Featured/Bela-2.jpg";
+import Bela3 from "@/img/gallery/Bela-Dimitrescu/Featured/Bela-3.jpg";
+import Bela4 from "@/img/gallery/Bela-Dimitrescu/Featured/Bela-4.jpg";
+import Bela5 from "@/img/gallery/Bela-Dimitrescu/Featured/Bela-5.jpg";
+import Cassandra1 from "@/img/gallery/Cassandra-Dimitrescu/Featured/Cassandra-1.jpg";
+import Cassandra2 from "@/img/gallery/Cassandra-Dimitrescu/Featured/Cassandra-2.jpg";
+import Cassandra3 from "@/img/gallery/Cassandra-Dimitrescu/Featured/Cassandra-3.jpg";
+import Cassandra4 from "@/img/gallery/Cassandra-Dimitrescu/Featured/Cassandra-4.jpg";
+import Cassandra5 from "@/img/gallery/Cassandra-Dimitrescu/Featured/Cassandra-5.jpg";
+import Daniela1 from "@/img/gallery/Daniela-Dimitrescu/Featured/Daniela-1.jpg";
+import Daniela2 from "@/img/gallery/Daniela-Dimitrescu/Featured/Daniela-2.jpg";
+import Daniela3 from "@/img/gallery/Daniela-Dimitrescu/Featured/Daniela-3.jpg";
+import Daniela4 from "@/img/gallery/Daniela-Dimitrescu/Featured/Daniela-4.jpg";
+import Daniela5 from "@/img/gallery/Daniela-Dimitrescu/Featured/Daniela-5.jpg";
+import Castledimitrescuimg from "@/img/Castle-Dimitrescu/Featured.jpg";
 import BelaAI from "@/img/ai-characters/Bela-Dimitrescu.webp";
 import CassandraAI from "@/img/ai-characters/Cassandra-Dimitrescu.webp";
 import DanielaAI from "@/img/ai-characters/Daniela-Dimitrescu.webp";
@@ -136,7 +136,7 @@ const HomePage = () => {
                     alt="Bela Dimitrescu"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/bela-dimitrescu/edited/white-dress">
+                    <Link href="/gallery/bela-dimitrescu/portraits/hoody/black-dress">
                       <Image
                         src={Bela1}
                         loading="lazy"
@@ -154,7 +154,7 @@ const HomePage = () => {
                     alt="Bela Dimitrescu"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/bela-dimitrescu/portraits/crown/white-dress">
+                    <Link href="/gallery/bela-dimitrescu/portraits/long-hairs/black-dress-blonde">
                       <Image
                         src={Bela2}
                         loading="lazy"
@@ -172,7 +172,7 @@ const HomePage = () => {
                     alt="Bela Dimitrescu"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/bela-dimitrescu/portraits/hoody/bride-dress-black">
+                    <Link href="/gallery/bela-dimitrescu/portraits/long-hairs/white-dress-blonde">
                       <Image
                         src={Bela3}
                         loading="lazy"
@@ -190,7 +190,7 @@ const HomePage = () => {
                     alt="Bela Dimitrescu"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/bela-dimitrescu/portraits/hoody/mix">
+                    <Link href="/gallery/bela-dimitrescu/edited/white-dress">
                       <Image
                         src={Bela4}
                         loading="lazy"
@@ -208,7 +208,7 @@ const HomePage = () => {
                     alt="Bela Dimitrescu"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/hoody/original">
+                    <Link href="/gallery/bela-dimitrescu/portraits/hoody/mix">
                       <Image
                         src={Bela5}
                         loading="lazy"
@@ -231,7 +231,7 @@ const HomePage = () => {
                     alt="Cassandra Dimitrescu"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/edited">
+                    <Link href="/gallery/cassandra-dimitrescu/portraits/hoody/black-dress">
                       <Image
                         src={Cassandra1}
                         loading="lazy"
@@ -249,7 +249,7 @@ const HomePage = () => {
                     alt="Cassandra Dimitrescu"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/portraits/crown/white-dress">
+                    <Link href="/gallery/cassandra-dimitrescu/portraits/long-hairs/black-dress-brunette">
                       <Image
                         src={Cassandra2}
                         loading="lazy"
@@ -267,7 +267,7 @@ const HomePage = () => {
                     alt="Cassandra Dimitrescu"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/portraits/hoody/bride-dress-black">
+                    <Link href="/gallery/cassandra-dimitrescu/portraits/long-hairs/white-dress-brunette">
                       <Image
                         src={Cassandra3}
                         loading="lazy"
@@ -285,7 +285,7 @@ const HomePage = () => {
                     alt="Cassandra Dimitrescu"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/portraits/crown/mix">
+                    <Link href="/gallery/cassandra-dimitrescu/edited/white-dress">
                       <Image
                         src={Cassandra4}
                         loading="lazy"
@@ -303,7 +303,7 @@ const HomePage = () => {
                     alt="Cassandra Dimitrescu"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/hoody/original">
+                    <Link href="/gallery/cassandra-dimitrescu/portraits/hoody/mix">
                       <Image
                         src={Cassandra5}
                         loading="lazy"
@@ -326,7 +326,7 @@ const HomePage = () => {
                     alt="Daniela Dimitrescu"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/edited">
+                    <Link href="/gallery/daniela-dimitrescu/portraits/hoody/black-dress">
                       <Image
                         src={Daniela1}
                         loading="lazy"
@@ -344,7 +344,7 @@ const HomePage = () => {
                     alt="Daniela Dimitrescu"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/crown/white-dress">
+                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/black-dress-red">
                       <Image
                         src={Daniela2}
                         loading="lazy"
@@ -362,7 +362,7 @@ const HomePage = () => {
                     alt="Daniela Dimitrescu"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/hoody/bride-dress-black">
+                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/white-dress-red">
                       <Image
                         src={Daniela3}
                         loading="lazy"
@@ -380,7 +380,7 @@ const HomePage = () => {
                     alt="Daniela Dimitrescu"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/hoody/mix">
+                    <Link href="/gallery/daniela-dimitrescu/edited/white-dress">
                       <Image
                         src={Daniela4}
                         loading="lazy"
@@ -398,7 +398,7 @@ const HomePage = () => {
                     alt="Daniela Dimitrescu"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/hoody/original">
+                    <Link href="/gallery/daniela-dimitrescu/portraits/hoody/mix">
                       <Image
                         src={Daniela5}
                         loading="lazy"

@@ -5,7 +5,7 @@ import Footer from "@/components/footer";
 import Preloader from "@/components/preloader";
 import ScrollToTopButton from "@/components/scroll_to_top";
 import Video from "./video";
-import Castledimitrescuimg from "@/img/Castle-Dimitrescu/Featured.webp";
+import Castledimitrescuimg from "@/img/Castle-Dimitrescu/Featured.jpg";
 
 const Lightboxandmasonary = dynamic(
   () => import("@/components/Lightboxandmasonary"),

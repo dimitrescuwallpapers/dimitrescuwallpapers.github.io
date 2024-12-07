@@ -15,11 +15,6 @@ import CassandraGreen from "@/img/gallery/Cassandra-Dimitrescu/Crown/Portraits/C
 import CassandraWhite from "@/img/gallery/Cassandra-Dimitrescu/Crown/Portraits/Cassandra-White.jpg";
 import CassandraYellow from "@/img/gallery/Cassandra-Dimitrescu/Crown/Portraits/Cassandra-Yellow.jpg";
 import CassandraPink from "@/img/gallery/Cassandra-Dimitrescu/Crown/Portraits/Cassandra-Pink.jpg";
-import CassandraMix from "@/img/gallery/Cassandra-Dimitrescu/Crown/Portraits/Cassandra-Mix.jpg";
-import CassandraBrideBlack from "@/img/gallery/Cassandra-Dimitrescu/Crown/Portraits/Cassandra-Bride-Black.jpg";
-import CassandraBridePurple from "@/img/gallery/Cassandra-Dimitrescu/Crown/Portraits/Cassandra-Bride-Purple.jpg";
-import CassandraBrideRed from "@/img/gallery/Cassandra-Dimitrescu/Crown/Portraits/Cassandra-Bride-Red.jpg";
-import CassandraBrideWhite from "@/img/gallery/Cassandra-Dimitrescu/Crown/Portraits/Cassandra-Bride-White.jpg";
 
 const twittercardimg = `https://dimitrescuwallpapers.vercel.app${CassandraMain.src}`;
 
@@ -282,112 +277,6 @@ const CassandraDimitrescuPortraits = () => {
                         src={CassandraYellow}
                         className="img-fluid"
                         alt="Cassandra Yellow"
-                      />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-              {/* End Gallery Item */}
-              <div className="col-xl-3 col-lg-4 col-md-6 col-6">
-                <h3 className="text-center gallery-heading">
-                  Bride Dress Black
-                </h3>
-                <div className="featured-item">
-                  <Image
-                    src={CassandraBrideBlack}
-                    className="img-fluid"
-                    alt="Cassandra Bride Black"
-                  />
-                  <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/portraits/crown/bride-dress-black">
-                      <Image
-                        src={CassandraBrideBlack}
-                        className="img-fluid"
-                        alt="Cassandra Bride Black"
-                      />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-              {/* End Gallery Item */}
-              <div className="col-xl-3 col-lg-4 col-md-6 col-6">
-                <h3 className="text-center gallery-heading">
-                  Bride Dress Purple
-                </h3>
-                <div className="featured-item">
-                  <Image
-                    src={CassandraBridePurple}
-                    className="img-fluid"
-                    alt="Cassandra Bride Purple"
-                  />
-                  <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/portraits/crown/bride-dress-purple">
-                      <Image
-                        src={CassandraBridePurple}
-                        className="img-fluid"
-                        alt="Cassandra Bride Purple"
-                      />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-              {/* End Gallery Item */}
-              <div className="col-xl-3 col-lg-4 col-md-6 col-6">
-                <h3 className="text-center gallery-heading">Bride Dress Red</h3>
-                <div className="featured-item">
-                  <Image
-                    src={CassandraBrideRed}
-                    className="img-fluid"
-                    alt="Cassandra Bride Red"
-                  />
-                  <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/portraits/crown/bride-dress-red">
-                      <Image
-                        src={CassandraBrideRed}
-                        className="img-fluid"
-                        alt="Cassandra Bride Red"
-                      />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-              {/* End Gallery Item */}
-              <div className="col-xl-3 col-lg-4 col-md-6 col-6">
-                <h3 className="text-center gallery-heading">
-                  Bride Dress White
-                </h3>
-                <div className="featured-item">
-                  <Image
-                    src={CassandraBrideWhite}
-                    className="img-fluid"
-                    alt="Cassandra Bride White"
-                  />
-                  <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/portraits/crown/bride-dress-white">
-                      <Image
-                        src={CassandraBrideWhite}
-                        className="img-fluid"
-                        alt="Cassandra Bride White"
-                      />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-              {/* End Gallery Item */}
-              <div className="col-xl-3 col-lg-4 col-md-6 col-6">
-                <h3 className="text-center gallery-heading">Mix</h3>
-                <div className="featured-item">
-                  <Image
-                    src={CassandraMix}
-                    className="img-fluid"
-                    alt="Cassandra Mix"
-                  />
-                  <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/portraits/crown/mix">
-                      <Image
-                        src={CassandraMix}
-                        className="img-fluid"
-                        alt="Cassandra Mix"
                       />
                     </Link>
                   </div>

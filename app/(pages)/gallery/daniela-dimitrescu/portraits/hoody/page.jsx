@@ -8,6 +8,7 @@ import ScrollToTopButton from "@/components/scroll_to_top";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Daniela-Main-SM.jpg";
 import DanielaOriginal from "@/img/gallery/Daniela-Dimitrescu/Hoody/Portraits/Daniela-Original.jpg";
 import DanielaBlack from "@/img/gallery/Daniela-Dimitrescu/Hoody/Portraits/Daniela-Black.jpg";
+import DanielaHuman from "@/img/gallery/Daniela-Dimitrescu/Hoody/Portraits/Daniela-Human.jpg";
 import DanielaBlue from "@/img/gallery/Daniela-Dimitrescu/Hoody/Portraits/Daniela-Blue.jpg";
 import DanielaPurple from "@/img/gallery/Daniela-Dimitrescu/Hoody/Portraits/Daniela-Purple.jpg";
 import DanielaRed from "@/img/gallery/Daniela-Dimitrescu/Hoody/Portraits/Daniela-Red.jpg";
@@ -147,6 +148,46 @@ const DanielaDimitrescuPortraits = () => {
               </div>
               {/* End Gallery Item */}
               <div className="col-xl-3 col-lg-4 col-md-6 col-6">
+                <h3 className="text-center gallery-heading">Human Face</h3>
+                <div className="featured-item">
+                  <Image
+                    src={DanielaHuman}
+                    className="img-fluid"
+                    alt="Daniela Black"
+                  />
+                  <div className="featured-links d-flex align-items-center justify-content-center">
+                    <Link href="/gallery/daniela-dimitrescu/portraits/hoody/human">
+                      <Image
+                        src={DanielaHuman}
+                        className="img-fluid"
+                        alt="Daniela Black"
+                      />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+              {/* End Gallery Item */}
+              <div className="col-xl-3 col-lg-4 col-md-6 col-6">
+                <h3 className="text-center gallery-heading">White Dress</h3>
+                <div className="featured-item">
+                  <Image
+                    src={DanielaWhite}
+                    className="img-fluid"
+                    alt="Daniela White"
+                  />
+                  <div className="featured-links d-flex align-items-center justify-content-center">
+                    <Link href="/gallery/daniela-dimitrescu/portraits/hoody/white-dress">
+                      <Image
+                        src={DanielaWhite}
+                        className="img-fluid"
+                        alt="Daniela White"
+                      />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+              {/* End Gallery Item */}
+              <div className="col-xl-3 col-lg-4 col-md-6 col-6">
                 <h3 className="text-center gallery-heading">Blue Dress</h3>
                 <div className="featured-item">
                   <Image
@@ -220,26 +261,6 @@ const DanielaDimitrescuPortraits = () => {
                         src={DanielaRed}
                         className="img-fluid"
                         alt="Daniela Red"
-                      />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-              {/* End Gallery Item */}
-              <div className="col-xl-3 col-lg-4 col-md-6 col-6">
-                <h3 className="text-center gallery-heading">White Dress</h3>
-                <div className="featured-item">
-                  <Image
-                    src={DanielaWhite}
-                    className="img-fluid"
-                    alt="Daniela White"
-                  />
-                  <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/hoody/white-dress">
-                      <Image
-                        src={DanielaWhite}
-                        className="img-fluid"
-                        alt="Daniela White"
                       />
                     </Link>
                   </div>
