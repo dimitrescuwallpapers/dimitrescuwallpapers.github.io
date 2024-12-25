@@ -1,8 +1,5 @@
 import { JsonLd } from "react-schemaorg";
-import Footer from "@/components/footer";
-import Header from "@/components/header";
 import VideoPreloader from "@/components/video_preloader";
-import ScrollToTopButton from "@/components/scroll_to_top";
 import Video from "./video";
 import BelaMain from "@/img/gallery/Bela-Dimitrescu/Hoody/Portraits/Bela-Bride-White.jpg";
 
@@ -73,7 +70,6 @@ const BelaDimitrescuWhiteModelViewer = () => {
   return (
     <>
       <JsonLd item={websiteSchema} />
-      <Header />
       <main id="main" data-aos="fade-up" data-aos-delay={150}>
         {/* ======= End Page Header ======= */}
         <div className="page-header d-flex align-items-center">
@@ -92,8 +88,6 @@ const BelaDimitrescuWhiteModelViewer = () => {
         <Video />
         {/* End Model Section */}
       </main>
-      <Footer />
-      <ScrollToTopButton />
       <VideoPreloader />
     </>
   );

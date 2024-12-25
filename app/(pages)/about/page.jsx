@@ -1,7 +1,4 @@
-import Header from "@/components/header";
-import Footer from "@/components/footer";
 import Preloader from "@/components/preloader";
-import ScrollToTopButton from "@/components/scroll_to_top";
 import { JsonLd } from "react-schemaorg";
 import Aboutimg from "@/img/about-img.webp";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Daniela-Main.jpg";
@@ -73,7 +70,6 @@ const AboutPage = () => {
   return (
     <>
       <JsonLd item={websiteSchema} />
-      <Header />
       <main id="main" data-aos="fade-up" data-aos-delay={150}>
         {/* ======= About Section ======= */}
         <section id="about" className="about">
@@ -125,8 +121,6 @@ const AboutPage = () => {
         {/* End About Section */}
       </main>
       {/* End #main */}
-      <Footer />
-      <ScrollToTopButton />
       <Preloader />
     </>
   );

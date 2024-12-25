@@ -1,10 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { JsonLd } from "react-schemaorg";
-import Header from "@/components/header";
-import Footer from "@/components/footer";
 import Preloader from "@/components/preloader";
-import ScrollToTopButton from "@/components/scroll_to_top";
 import BelaModel from "@/img/gallery/Bela-Dimitrescu/Bela-Model.jpg";
 import CassandraModel from "@/img/gallery/Cassandra-Dimitrescu/Cassandra-Model.jpg";
 import DanielaModel from "@/img/gallery/Daniela-Dimitrescu/Daniela-Model.jpg";
@@ -79,7 +76,6 @@ const ModelViewer = () => {
   return (
     <>
       <JsonLd item={websiteSchema} />
-      <Header />
       <main id="main" data-aos="fade-up" data-aos-delay={150}>
         {/* ======= End Page Header ======= */}
         <div className="page-header d-flex align-items-center">
@@ -169,8 +165,6 @@ const ModelViewer = () => {
           </div>
         </section>
       </main>
-      <Footer />
-      <ScrollToTopButton />
       <Preloader />
     </>
   );

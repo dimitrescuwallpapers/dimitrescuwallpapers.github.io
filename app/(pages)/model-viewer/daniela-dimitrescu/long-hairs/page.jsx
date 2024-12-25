@@ -1,10 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { JsonLd } from "react-schemaorg";
-import Footer from "@/components/footer";
-import Header from "@/components/header";
 import Preloader from "@/components/preloader";
-import ScrollToTopButton from "@/components/scroll_to_top";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Portraits/Daniela-Black-Red.jpg";
 import DanielaOriginalBlonde from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Portraits/Daniela-Original-Blonde.jpg";
 import DanielaOriginalBrunette from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Portraits/Daniela-Original-Brunette.jpg";
@@ -93,7 +90,6 @@ const DanielaDimitrescuModelViewerLongHairs = () => {
   return (
     <>
       <JsonLd item={websiteSchema} />
-      <Header />
       <main id="main" data-aos="fade-up" data-aos-delay={150}>
         {/* ======= End Page Header ======= */}
         <div className="page-header d-flex align-items-center">
@@ -268,9 +264,7 @@ const DanielaDimitrescuModelViewerLongHairs = () => {
               </div>
               {/* End Gallery Item */}
               <div className="col-xl-3 col-lg-4 col-md-6 col-6">
-                <h3 className="text-center gallery-heading">
-                  Human Brunette
-                </h3>
+                <h3 className="text-center gallery-heading">Human Brunette</h3>
                 <div className="featured-item">
                   <Image
                     src={DanielaHumanBrunette}
@@ -356,7 +350,9 @@ const DanielaDimitrescuModelViewerLongHairs = () => {
               </div>
               {/* End Gallery Item */}
               <div className="col-xl-3 col-lg-4 col-md-6 col-6">
-                <h3 className="text-center gallery-heading white-red">White Dress Red</h3>
+                <h3 className="text-center gallery-heading white-red">
+                  White Dress Red
+                </h3>
                 <div className="featured-item">
                   <Image
                     src={DanielaWhiteRed}
@@ -531,8 +527,6 @@ const DanielaDimitrescuModelViewerLongHairs = () => {
         {/* End Gallery Section */}
       </main>
       {/* End #main */}
-      <Footer />
-      <ScrollToTopButton />
       <Preloader />
     </>
   );

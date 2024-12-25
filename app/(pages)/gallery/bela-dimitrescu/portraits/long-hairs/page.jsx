@@ -1,10 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { JsonLd } from "react-schemaorg";
-import Footer from "@/components/footer";
-import Header from "@/components/header";
 import Preloader from "@/components/preloader";
-import ScrollToTopButton from "@/components/scroll_to_top";
 import BelaMain from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Portraits/Bela-Black-Blonde.jpg";
 import BelaOriginalBlonde from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Portraits/Bela-Original-Blonde.jpg";
 import BelaOriginalBrunette from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Portraits/Bela-Original-Brunette.jpg";
@@ -94,7 +91,6 @@ const BelaDimitrescuPortraits = () => {
   return (
     <>
       <JsonLd item={websiteSchema} />
-      <Header />
       <main id="main" data-aos="fade-up" data-aos-delay={150}>
         {/* ======= End Page Header ======= */}
         <div className="page-header d-flex align-items-center">
@@ -355,7 +351,9 @@ const BelaDimitrescuPortraits = () => {
               </div>
               {/* End Gallery Item */}
               <div className="col-xl-3 col-lg-4 col-md-6 col-6">
-                <h3 className="text-center gallery-heading white-red">White Dress Red</h3>
+                <h3 className="text-center gallery-heading white-red">
+                  White Dress Red
+                </h3>
                 <div className="featured-item">
                   <Image
                     src={BelaWhiteRed}
@@ -538,8 +536,6 @@ const BelaDimitrescuPortraits = () => {
         {/* End Gallery Section */}
       </main>
       {/* End #main */}
-      <Footer />
-      <ScrollToTopButton />
       <Preloader />
     </>
   );

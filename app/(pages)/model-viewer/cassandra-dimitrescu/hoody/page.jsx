@@ -1,10 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { JsonLd } from "react-schemaorg";
-import Footer from "@/components/footer";
-import Header from "@/components/header";
 import Preloader from "@/components/preloader";
-import ScrollToTopButton from "@/components/scroll_to_top";
 import CassandraMain from "@/img/gallery/Cassandra-Dimitrescu/Category/Hoody.jpg";
 import CassandraOriginal from "@/img/gallery/Cassandra-Dimitrescu/Category/Hoody.jpg";
 import CassandraBlack from "@/img/gallery/Cassandra-Dimitrescu/Hoody/Cassandra-Black.jpg";
@@ -80,7 +77,6 @@ const CassandraDimitrescuModelViewerHoody = () => {
   return (
     <>
       <JsonLd item={websiteSchema} />
-      <Header />
       <main id="main" data-aos="fade-up" data-aos-delay={150}>
         {/* ======= End Page Header ======= */}
         <div className="page-header d-flex align-items-center">
@@ -230,8 +226,6 @@ const CassandraDimitrescuModelViewerHoody = () => {
         {/* End Gallery Section */}
       </main>
       {/* End #main */}
-      <Footer />
-      <ScrollToTopButton />
       <Preloader />
     </>
   );

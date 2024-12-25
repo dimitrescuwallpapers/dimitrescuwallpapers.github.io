@@ -1,9 +1,6 @@
 import dynamic from "next/dynamic";
 import { JsonLd } from "react-schemaorg";
-import Header from "@/components/header";
-import Footer from "@/components/footer";
 import Preloader from "@/components/preloader";
-import ScrollToTopButton from "@/components/scroll_to_top";
 import Video from "./video";
 import Castledimitrescuimg from "@/img/Castle-Dimitrescu/Featured.jpg";
 
@@ -118,7 +115,6 @@ const Castledimitrescu = async () => {
   return (
     <>
       <JsonLd item={websiteSchema} />
-      <Header />
       <main id="main" data-aos="fade-up" data-aos-delay={150}>
         {/* Page Header */}
         <div className="page-header d-flex align-items-center">
@@ -135,12 +131,9 @@ const Castledimitrescu = async () => {
 
         {/* Gallery Section */}
         <Lightboxandmasonary images={images} />
-
         {/* Video Section */}
         <Video />
       </main>
-      <Footer />
-      <ScrollToTopButton />
       <Preloader images={images} />
     </>
   );

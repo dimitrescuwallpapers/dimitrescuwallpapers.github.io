@@ -1,9 +1,6 @@
 import dynamic from "next/dynamic";
 import { JsonLd } from "react-schemaorg";
-import Footer from "@/components/footer";
-import Header from "@/components/header";
 import Preloader from "@/components/preloader";
-import ScrollToTopButton from "@/components/scroll_to_top";
 import CassandraMain from "@/img/gallery/Cassandra-Dimitrescu/Crown/Landscapes/Cassandra-Yellow.jpg";
 
 const Lightboxandmasonary = dynamic(
@@ -117,7 +114,6 @@ const CassandraDimitrescuYellowLandscapes = async () => {
   return (
     <>
       <JsonLd item={websiteSchema} />
-      <Header />
       <main id="main" data-aos="fade-up" data-aos-delay={150}>
         <div className="page-header d-flex align-items-center">
           <div className="container position-relative">
@@ -133,8 +129,6 @@ const CassandraDimitrescuYellowLandscapes = async () => {
         {/* Gallery Section */}
         <Lightboxandmasonary images={images} />
       </main>
-      <Footer />
-      <ScrollToTopButton />
       <Preloader images={images} />
     </>
   );

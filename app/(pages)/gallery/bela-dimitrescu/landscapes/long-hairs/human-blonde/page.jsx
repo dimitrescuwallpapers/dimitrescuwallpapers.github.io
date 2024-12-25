@@ -1,9 +1,6 @@
 import dynamic from "next/dynamic";
 import { JsonLd } from "react-schemaorg";
-import Footer from "@/components/footer";
-import Header from "@/components/header";
 import Preloader from "@/components/preloader";
-import ScrollToTopButton from "@/components/scroll_to_top";
 import BelaMain from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Landscapes/Bela-Human-Blonde.jpg";
 
 const Lightboxandmasonary = dynamic(
@@ -58,7 +55,8 @@ export const generateMetadata = () => {
     keywords:
       "Bela Dimitrescu Wallpapers, Bela Dimitrescu Wallpapers Black, Bela Dimitrescu Wallpapers Black Dress Human Blonde, Dimitrescu Daughters Wallpapers, Bela Dimitrescu Fan Art, Bela Dimitrescu Pictures, Bela Dimitrescu New Pictures, Bela Dimitrescu Pics, Bela Dimitrescu New Pics, Bela Dimitrescu New Wallpaper, Bela Dimitrescu New Wallpapers, Resident Evil Village Daughters Wallpaper, Lady Dimitrescu's Daughters Wallpapers, Resident Evil 8 Daughters Images, Dimitrescu Family Wallpapers, Resident Evil Village Daughters Art, High Quality Dimitrescu Daughters Wallpapers, HD Dimitrescu Daughters Wallpapers, RE8 Daughters Wallpapers",
     openGraph: {
-      title: "Bela Dimitrescu - Black Dress Human Blonde Long Hairs - Landscapes",
+      title:
+        "Bela Dimitrescu - Black Dress Human Blonde Long Hairs - Landscapes",
       description:
         "Thousands of Unique Bela Dimitrescu Black Dress Human Blonde Long Hairs Landscape Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Bela Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
       images: [
@@ -74,7 +72,8 @@ export const generateMetadata = () => {
     twitter: {
       card: "summary_large_image",
       site: "@DimitrescuWallpapers",
-      title: "Bela Dimitrescu - Black Dress Human Blonde Long Hairs - Landscapes",
+      title:
+        "Bela Dimitrescu - Black Dress Human Blonde Long Hairs - Landscapes",
       description:
         "Thousands of Unique Bela Dimitrescu Black Dress Human Blonde Long Hairs Landscape Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Bela Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
       images: [twittercardimg],
@@ -117,7 +116,6 @@ const BelaDimitrescuBlackLandscapes = async () => {
   return (
     <>
       <JsonLd item={websiteSchema} />
-      <Header />
       <main id="main" data-aos="fade-up" data-aos-delay={150}>
         <div className="page-header d-flex align-items-center">
           <div className="container position-relative">
@@ -133,8 +131,6 @@ const BelaDimitrescuBlackLandscapes = async () => {
         {/* Gallery Section */}
         <Lightboxandmasonary images={images} />
       </main>
-      <Footer />
-      <ScrollToTopButton />
       <Preloader images={images} />
     </>
   );
