@@ -33,7 +33,6 @@ const VideoPreloader = () => {
   const handleVideoThumbnailLoaded = () => {
     setVideosLoaded((prev) => {
       const newCount = prev + 1;
-      console.log(`Video thumbnails loaded: ${newCount}/${videoCount}`);
       return newCount;
     });
   };
@@ -42,8 +41,6 @@ const VideoPreloader = () => {
     const videoElements = document.querySelectorAll(".model-viewer");
     const totalVideos = videoElements.length;
     setVideoCount(totalVideos);
-
-    console.log(`Total videos on the page: ${totalVideos}`);
 
     window.addEventListener("videoThumbnailLoaded", handleVideoThumbnailLoaded);
 
@@ -57,7 +54,6 @@ const VideoPreloader = () => {
 
   useEffect(() => {
     if (videosLoaded === videoCount && videoCount > 0) {
-      console.log("All videos loaded");
       handleHidePreloader();
     }
   }, [videosLoaded, videoCount]);
