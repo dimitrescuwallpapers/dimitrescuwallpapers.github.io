@@ -1130,3 +1130,24 @@ a:hover {
   background: linear-gradient(#4a3e26, #ceb88f, #4a3e26) !important;
   border-radius: 10px !important;
 }
+
+html.lenis,
+html.lenis body {
+  height: auto
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain
+}
+
+.lenis.lenis-stopped {
+  overflow: clip
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none
+}
