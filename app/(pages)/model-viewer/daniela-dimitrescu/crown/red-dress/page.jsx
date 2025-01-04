@@ -9,13 +9,13 @@ export const generateMetadata = () => {
   return {
     title: "Daniela Dimitrescu - Red Dress Crown - Model Viewer",
     description:
-      "Immerse yourself in the extraordinary world of Daniela Dimitrescu Crown Red Dress SCPs from Resident Evil Village, now featuring in our Model Viewer. Explore stunning animations that will leave you in awe.",
+      "Discover thousands of stunning Daniela Dimitrescu Crown Red Dress SCPs from Resident Evil Village. Our unique collection offers mesmerizing SCPs that will transform your edits experience to the next level. Explore and immerse yourself in the extraordinary world of Dimitrescu SCPs.",
     keywords:
       "Daniela Dimitrescu Model Viewer, Daniela Dimitrescu SCPs, Daniela Dimitrescu Red Dress Model Viewer, Daniela Dimitrescu Red Dress Animations, Daniela Dimitrescu Red Dress SCPs, SCPs Animations Daniela Dimitrescu, Dimitrescu Daughters SCPs Animations, Daniela Dimitrescu Fan Art SCPs, Daniela Dimitrescu Animation Viewer, Daniela Dimitrescu SCPs Models, Resident Evil Village SCPs Animations, Lady Dimitrescu's Daughters SCPs Models, Resident Evil 8 SCPs Animation Viewer, Dimitrescu Family SCPs Animations, Resident Evil Village SCPs Art, High Quality Dimitrescu Daughters SCPs Animations, RE8 SCPs Daughters Animations",
     openGraph: {
       title: "Daniela Dimitrescu - Red Dress Crown - Model Viewer",
       description:
-        "Immerse yourself in the extraordinary world of Daniela Dimitrescu Crown Red Dress SCPs from Resident Evil Village, now featuring in our Model Viewer. Explore stunning animations that will leave you in awe.",
+        "Discover thousands of stunning Daniela Dimitrescu Crown Red Dress SCPs from Resident Evil Village. Our unique collection offers mesmerizing SCPs that will transform your edits experience to the next level. Explore and immerse yourself in the extraordinary world of Dimitrescu SCPs.",
       images: [
         {
           url: twittercardimg,
@@ -31,7 +31,7 @@ export const generateMetadata = () => {
       site: "@DimitrescuWallpapers",
       title: "Daniela Dimitrescu - Red Dress Crown - Model Viewer",
       description:
-        "Immerse yourself in the extraordinary world of Daniela Dimitrescu Crown Red Dress SCPs from Resident Evil Village, now featuring in our Model Viewer. Explore stunning animations that will leave you in awe.",
+        "Discover thousands of stunning Daniela Dimitrescu Crown Red Dress SCPs from Resident Evil Village. Our unique collection offers mesmerizing SCPs that will transform your edits experience to the next level. Explore and immerse yourself in the extraordinary world of Dimitrescu SCPs.",
       images: [twittercardimg],
     },
     robots: {
@@ -57,7 +57,7 @@ const DanielaDimitrescuRedModelViewer = () => {
     name: "Daniela Dimitrescu - Red Dress Crown - Model Viewer",
     url: "https://dimitrescuwallpapers.vercel.app/model-viewer/daniela-dimitrescu/crown/red-dress",
     description:
-      "Immerse yourself in the extraordinary world of Daniela Dimitrescu Crown Red Dress SCPs from Resident Evil Village, now featuring in our Model Viewer. Explore stunning animations that will leave you in awe.",
+      "Discover thousands of stunning Daniela Dimitrescu Crown Red Dress SCPs from Resident Evil Village. Our unique collection offers mesmerizing SCPs that will transform your edits experience to the next level. Explore and immerse yourself in the extraordinary world of Dimitrescu SCPs.",
     image: twittercardimg,
     author: {
       "@type": "Person",

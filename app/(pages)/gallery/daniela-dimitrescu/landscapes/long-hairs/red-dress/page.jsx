@@ -51,13 +51,13 @@ export const generateMetadata = () => {
   return {
     title: "Daniela Dimitrescu - Red Dress Long Hairs - Landscapes",
     description:
-      "Thousands of Unique Daniela Dimitrescu Red Dress Long Hairs Landscape Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Daniela Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+      "Discover Thousands of Stunning Daniela Dimitrescu Red Dress Long Hairs Landscape Wallpapers from Resident Evil Village. Our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
     keywords:
       "Daniela Dimitrescu Wallpapers, Daniela Dimitrescu Wallpapers Red, Daniela Dimitrescu Wallpapers Red Dress, Dimitrescu Daughters Wallpapers, Daniela Dimitrescu Fan Art, Daniela Dimitrescu Pictures, Daniela Dimitrescu New Pictures, Daniela Dimitrescu Pics, Daniela Dimitrescu New Pics, Daniela Dimitrescu New Wallpaper, Daniela Dimitrescu New Wallpapers, Resident Evil Village Daughters Wallpaper, Lady Dimitrescu's Daughters Wallpapers, Resident Evil 8 Daughters Images, Dimitrescu Family Wallpapers, Resident Evil Village Daughters Art, High Quality Dimitrescu Daughters Wallpapers, HD Dimitrescu Daughters Wallpapers, RE8 Daughters Wallpapers",
     openGraph: {
       title: "Daniela Dimitrescu - Red Dress Long Hairs - Landscapes",
       description:
-        "Thousands of Unique Daniela Dimitrescu Red Dress Long Hairs Landscape Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Daniela Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+        "Discover Thousands of Stunning Daniela Dimitrescu Red Dress Long Hairs Landscape Wallpapers from Resident Evil Village. Our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
       images: [
         {
           url: twittercardimg,
@@ -73,7 +73,7 @@ export const generateMetadata = () => {
       site: "@DimitrescuWallpapers",
       title: "Daniela Dimitrescu - Red Dress Long Hairs - Landscapes",
       description:
-        "Thousands of Unique Daniela Dimitrescu Red Dress Long Hairs Landscape Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Daniela Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+        "Discover Thousands of Stunning Daniela Dimitrescu Red Dress Long Hairs Landscape Wallpapers from Resident Evil Village. Our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
       images: [twittercardimg],
     },
     robots: {
@@ -101,7 +101,7 @@ const DanielaDimitrescuRedLandscapes = async () => {
     name: "Daniela Dimitrescu - Red Dress Long Hairs - Landscapes",
     url: "https://dimitrescuwallpapers.vercel.app/gallery/daniela-dimitrescu/landscapes/long-hairs/red-dress",
     description:
-      "Thousands of Unique Daniela Dimitrescu Red Dress Long Hairs Landscape Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Daniela Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+      "Discover Thousands of Stunning Daniela Dimitrescu Red Dress Long Hairs Landscape Wallpapers from Resident Evil Village. Our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
     image: twittercardimg,
     author: {
       "@type": "Person",

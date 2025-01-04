@@ -52,13 +52,13 @@ export const generateMetadata = () => {
   return {
     title: "Castle Dimitrescu",
     description:
-      "Thousands of Unique Castle Dimitrescu Landscape Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Castle Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+      "Discover Thousands of Stunning Castle Dimitrescu Wallpapers from Resident Evil Village. our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
     keywords:
       "Castle Dimitrescu Wallpapers, Castle Dimitrescu Wallpapers Black, Castle Dimitrescu Wallpapers, Dimitrescu Daughters Wallpapers, Castle Dimitrescu Fan Art, Castle Dimitrescu Pictures, Castle Dimitrescu New Pictures, Castle Dimitrescu Pics, Castle Dimitrescu New Pics, Castle Dimitrescu New Wallpaper, Castle Dimitrescu New Wallpapers, Resident Evil Village Daughters Wallpaper, Lady Dimitrescu's Daughters Wallpapers, Resident Evil 8 Daughters Images, Dimitrescu Family Wallpapers, Resident Evil Village Daughters Art, High Quality Dimitrescu Daughters Wallpapers, HD Dimitrescu Daughters Wallpapers, RE8 Daughters Wallpapers",
     openGraph: {
       title: "Castle Dimitrescu",
       description:
-        "Thousands of Unique Castle Dimitrescu Landscape Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Castle Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+        "Discover Thousands of Stunning Castle Dimitrescu Wallpapers from Resident Evil Village. our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
       images: [
         {
           url: twittercardimg,
@@ -74,7 +74,7 @@ export const generateMetadata = () => {
       site: "@DimitrescuWallpapers",
       title: "Castle Dimitrescu",
       description:
-        "Thousands of Unique Castle Dimitrescu Landscape Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Castle Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+        "Discover Thousands of Stunning Castle Dimitrescu Wallpapers from Resident Evil Village. our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
       images: [twittercardimg],
     },
     robots: {
@@ -102,7 +102,7 @@ const Castledimitrescu = async () => {
     name: "Castle Dimitrescu",
     url: "https://dimitrescuwallpapers.vercel.app/castle-dimitrescu",
     description:
-      "Thousands of Unique Castle Dimitrescu Landscape Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Castle Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+      "Discover Thousands of Stunning Castle Dimitrescu Wallpapers from Resident Evil Village. our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
     image: twittercardimg,
     author: {
       "@type": "Person",

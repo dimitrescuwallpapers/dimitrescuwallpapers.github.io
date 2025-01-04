@@ -13,13 +13,13 @@ export const generateMetadata = () => {
   return {
     title: "Cassandra Dimitrescu - Model Viewer SCPs Categories",
     description:
-      "Thousands of Unique Cassandra Dimitrescu Model Viewer SCPs from Resident Evil Village. Immerse yourself in the extraordinary world of Cassandra Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+      "Discover Thousands of Stunning Cassandra Dimitrescu Model Viewer SCPs from Resident Evil Village. Discover thousands of stunning Cassandra Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
     keywords:
       "Cassandra Dimitrescu Model Viewer SCPs, Dimitrescu Daughters Model Viewer SCPs, Cassandra Dimitrescu Fan Art, Cassandra Dimitrescu Pictures, Cassandra Dimitrescu New Pictures, Cassandra Dimitrescu Pics, Cassandra Dimitrescu New Pics, Cassandra Dimitrescu New Wallpaper, Cassandra Dimitrescu New Model Viewer SCPs, Resident Evil Village Daughters Wallpaper, Lady Dimitrescu's Daughters Model Viewer SCPs, Resident Evil 8 Daughters Images, Dimitrescu Family Model Viewer SCPs, Resident Evil Village Daughters Art, High Quality Dimitrescu Daughters Model Viewer SCPs, HD Dimitrescu Daughters Model Viewer SCPs, RE8 Daughters Model Viewer SCPs",
     openGraph: {
       title: "Cassandra Dimitrescu - Model Viewer SCPs Categories",
       description:
-        "Thousands of Unique Cassandra Dimitrescu Model Viewer SCPs from Resident Evil Village. Immerse yourself in the extraordinary world of Cassandra Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+        "Discover Thousands of Stunning Cassandra Dimitrescu Model Viewer SCPs from Resident Evil Village. Discover thousands of stunning Cassandra Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
       images: [
         {
           url: twittercardimg,
@@ -35,7 +35,7 @@ export const generateMetadata = () => {
       site: "@DimitrescuWallpapers",
       title: "Cassandra Dimitrescu - Model Viewer SCPs Categories",
       description:
-        "Thousands of Unique Cassandra Dimitrescu Model Viewer SCPs from Resident Evil Village. Immerse yourself in the extraordinary world of Cassandra Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+        "Discover Thousands of Stunning Cassandra Dimitrescu Model Viewer SCPs from Resident Evil Village. Discover thousands of stunning Cassandra Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
       images: [twittercardimg],
     },
     robots: {
@@ -61,7 +61,7 @@ const CassandraDimitrescu = () => {
     name: "Cassandra Dimitrescu - Model Viewer SCPs Categories",
     url: "https://dimitrescuwallpapers.vercel.app/gallery/cassandra-dimitrescu/model-viewer",
     description:
-      "Thousands of Unique Cassandra Dimitrescu Model Viewer SCPs from Resident Evil Village. Immerse yourself in the extraordinary world of Cassandra Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+      "Discover Thousands of Stunning Cassandra Dimitrescu Model Viewer SCPs from Resident Evil Village. Discover thousands of stunning Cassandra Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
     image: twittercardimg,
     author: {
       "@type": "Person",

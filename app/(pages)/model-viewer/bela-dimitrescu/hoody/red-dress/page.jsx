@@ -9,13 +9,13 @@ export const generateMetadata = () => {
   return {
     title: "Bela Dimitrescu - Red Dress - Model Viewer",
     description:
-      "Immerse yourself in the extraordinary world of Bela Dimitrescu Hoody Red Dress SCPs from Resident Evil Village, now featuring in our Model Viewer. Explore stunning animations that will leave you in awe.",
+      "Discover thousands of stunning Bela Dimitrescu Hoody Red Dress SCPs from Resident Evil Village. Our unique collection offers mesmerizing SCPs that will transform your edits experience to the next level. Explore and immerse yourself in the extraordinary world of Dimitrescu SCPs.",
     keywords:
       "Bela Dimitrescu Model Viewer, Bela Dimitrescu SCPs, Bela Dimitrescu Red Dress Model Viewer, Bela Dimitrescu Red Dress Animations, Bela Dimitrescu Red Dress SCPs, SCPs Animations Bela Dimitrescu, Dimitrescu Daughters SCPs Animations, Bela Dimitrescu Fan Art SCPs, Bela Dimitrescu Animation Viewer, Bela Dimitrescu SCPs Models, Resident Evil Village SCPs Animations, Lady Dimitrescu's Daughters SCPs Models, Resident Evil 8 SCPs Animation Viewer, Dimitrescu Family SCPs Animations, Resident Evil Village SCPs Art, High Quality Dimitrescu Daughters SCPs Animations, RE8 SCPs Daughters Animations",
     openGraph: {
       title: "Bela Dimitrescu - Red Dress - Model Viewer",
       description:
-        "Immerse yourself in the extraordinary world of Bela Dimitrescu Hoody Red Dress SCPs from Resident Evil Village, now featuring in our Model Viewer. Explore stunning animations that will leave you in awe.",
+        "Discover thousands of stunning Bela Dimitrescu Hoody Red Dress SCPs from Resident Evil Village. Our unique collection offers mesmerizing SCPs that will transform your edits experience to the next level. Explore and immerse yourself in the extraordinary world of Dimitrescu SCPs.",
       images: [
         {
           url: twittercardimg,
@@ -31,7 +31,7 @@ export const generateMetadata = () => {
       site: "@DimitrescuWallpapers",
       title: "Bela Dimitrescu - Red Dress - Model Viewer",
       description:
-        "Immerse yourself in the extraordinary world of Bela Dimitrescu Hoody Red Dress SCPs from Resident Evil Village, now featuring in our Model Viewer. Explore stunning animations that will leave you in awe.",
+        "Discover thousands of stunning Bela Dimitrescu Hoody Red Dress SCPs from Resident Evil Village. Our unique collection offers mesmerizing SCPs that will transform your edits experience to the next level. Explore and immerse yourself in the extraordinary world of Dimitrescu SCPs.",
       images: [twittercardimg],
     },
     robots: {
@@ -57,7 +57,7 @@ const BelaDimitrescuRedModelViewer = () => {
     name: "Bela Dimitrescu - Red Dress - Model Viewer",
     url: "https://dimitrescuwallpapers.vercel.app/model-viewer/bela-dimitrescu/hoody/red-dress",
     description:
-      "Immerse yourself in the extraordinary world of Bela Dimitrescu Hoody Red Dress SCPs from Resident Evil Village, now featuring in our Model Viewer. Explore stunning animations that will leave you in awe.",
+      "Discover thousands of stunning Bela Dimitrescu Hoody Red Dress SCPs from Resident Evil Village. Our unique collection offers mesmerizing SCPs that will transform your edits experience to the next level. Explore and immerse yourself in the extraordinary world of Dimitrescu SCPs.",
     image: twittercardimg,
     author: {
       "@type": "Person",

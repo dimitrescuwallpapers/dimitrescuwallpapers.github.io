@@ -13,13 +13,13 @@ export const generateMetadata = () => {
   return {
     title: "Dimitrescu Wallpapers - Model Viewer",
     description:
-      "Immerse yourself in the extraordinary world of Bela Dimitrescu Scenepacks SCPs, Cassandra Dimitrescu Scenepacks SCPs, and Daniela Dimitrescu Scenepacks SCPs from Resident Evil Village, now featuring in our Model Viewer. Explore stunning animations that will leave you in awe",
+      "Discover thousands of stunning Bela Dimitrescu Scenepacks SCPs, Cassandra Dimitrescu Scenepacks SCPs, and Daniela Dimitrescu Scenepacks SCPs from Resident Evil Village, now featuring in our Model Viewer. Explore stunning animations that will leave you in awe",
     keywords:
       "Bela Dimitrescu Scenepacks SCPs, Cassandra Dimitrescu Scenepacks SCPs, Daniela Dimitrescu Scenepacks SCPs, Dimitrescu Daughters Scenepacks SCPs, Resident Evil Village Daughters Wallpaper, Lady Dimitrescu's Daughters Scenepacks SCPs, Resident Evil 8 Daughters Images, Dimitrescu Family Scenepacks SCPs, Resident Evil Village Daughters Art, High Quality Dimitrescu Daughters Scenepacks SCPs, HD Dimitrescu Daughters Scenepacks SCPs, RE8 Daughters Scenepacks SCPs, Bela Dimitrescu Model Viewer, Cassandra Dimitrescu Model Viewer, Daniela Dimitrescu Model Viewer, Dimitrescu Daughters Model Viewer, Resident Evil Village Daughters Wallpaper, Lady Dimitrescu's Daughters Model Viewer, Resident Evil 8 Daughters Images, Dimitrescu Family Model Viewer, Resident Evil Village Daughters, High Quality Dimitrescu Daughters Model Viewer, HD Dimitrescu Daughters Model Viewer, RE8 Daughters Model Viewer",
     openGraph: {
       title: "Dimitrescu Wallpapers - Model Viewer",
       description:
-        "Immerse yourself in the extraordinary world of Bela Dimitrescu Scenepacks SCPs, Cassandra Dimitrescu Scenepacks SCPs, and Daniela Dimitrescu Scenepacks SCPs from Resident Evil Village, now featuring in our Model Viewer. Explore stunning animations that will leave you in awe",
+        "Discover thousands of stunning Bela Dimitrescu Scenepacks SCPs, Cassandra Dimitrescu Scenepacks SCPs, and Daniela Dimitrescu Scenepacks SCPs from Resident Evil Village, now featuring in our Model Viewer. Explore stunning animations that will leave you in awe",
       images: [
         {
           url: twittercardimg,
@@ -35,7 +35,7 @@ export const generateMetadata = () => {
       site: "@DimitrescuWallpapers",
       title: "Dimitrescu Wallpapers - Model Viewer",
       description:
-        "Immerse yourself in the extraordinary world of Bela Dimitrescu Scenepacks SCPs, Cassandra Dimitrescu Scenepacks SCPs, and Daniela Dimitrescu Scenepacks SCPs from Resident Evil Village, now featuring in our Model Viewer. Explore stunning animations that will leave you in awe",
+        "Discover thousands of stunning Bela Dimitrescu Scenepacks SCPs, Cassandra Dimitrescu Scenepacks SCPs, and Daniela Dimitrescu Scenepacks SCPs from Resident Evil Village, now featuring in our Model Viewer. Explore stunning animations that will leave you in awe",
       images: [twittercardimg],
     },
     robots: {
@@ -63,7 +63,7 @@ const ModelViewer = () => {
     name: "Dimitrescu Wallpapers - Model Viewer",
     url: "https://dimitrescuwallpapers.vercel.app/model-viewer",
     description:
-      "Immerse yourself in the extraordinary world of Bela Dimitrescu Scenepacks SCPs, Cassandra Dimitrescu Scenepacks SCPs, and Daniela Dimitrescu Scenepacks SCPs from Resident Evil Village, now featuring in our Model Viewer. Explore stunning animations that will leave you in awe.",
+      "Discover thousands of stunning Bela Dimitrescu Scenepacks SCPs, Cassandra Dimitrescu Scenepacks SCPs, and Daniela Dimitrescu Scenepacks SCPs from Resident Evil Village. Our unique collection offers mesmerizing SCPs that will transform your edits experience to the next level. Explore and immerse yourself in the extraordinary world of Dimitrescu SCPs.",
     image: twittercardimg,
     author: {
       "@type": "Person",

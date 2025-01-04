@@ -13,13 +13,13 @@ export const generateMetadata = () => {
   return {
     title: "Bela Dimitrescu - Model Viewer SCPs Categories",
     description:
-      "Thousands of Unique Bela Dimitrescu Model Viewer SCPs from Resident Evil Village. Immerse yourself in the extraordinary world of Bela Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+      "Discover Thousands of Stunning Bela Dimitrescu Model Viewer SCPs from Resident Evil Village. Discover thousands of stunning Bela Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
     keywords:
       "Bela Dimitrescu Model Viewer SCPs, Dimitrescu Daughters Model Viewer SCPs, Bela Dimitrescu Fan Art, Bela Dimitrescu Pictures, Bela Dimitrescu New Pictures, Bela Dimitrescu Pics, Bela Dimitrescu New Pics, Bela Dimitrescu New Wallpaper, Bela Dimitrescu New Model Viewer SCPs, Resident Evil Village Daughters Wallpaper, Lady Dimitrescu's Daughters Model Viewer SCPs, Resident Evil 8 Daughters Images, Dimitrescu Family Model Viewer SCPs, Resident Evil Village Daughters Art, High Quality Dimitrescu Daughters Model Viewer SCPs, HD Dimitrescu Daughters Model Viewer SCPs, RE8 Daughters Model Viewer SCPs",
     openGraph: {
       title: "Bela Dimitrescu - Model Viewer SCPs Categories",
       description:
-        "Thousands of Unique Bela Dimitrescu Model Viewer SCPs from Resident Evil Village. Immerse yourself in the extraordinary world of Bela Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+        "Discover Thousands of Stunning Bela Dimitrescu Model Viewer SCPs from Resident Evil Village. Discover thousands of stunning Bela Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
       images: [
         {
           url: twittercardimg,
@@ -35,7 +35,7 @@ export const generateMetadata = () => {
       site: "@DimitrescuWallpapers",
       title: "Bela Dimitrescu - Model Viewer SCPs Categories",
       description:
-        "Thousands of Unique Bela Dimitrescu Model Viewer SCPs from Resident Evil Village. Immerse yourself in the extraordinary world of Bela Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+        "Discover Thousands of Stunning Bela Dimitrescu Model Viewer SCPs from Resident Evil Village. Discover thousands of stunning Bela Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
       images: [twittercardimg],
     },
     robots: {
@@ -61,7 +61,7 @@ const BelaDimitrescu = () => {
     name: "Bela Dimitrescu - Model Viewer SCPs Categories",
     url: "https://dimitrescuwallpapers.vercel.app/gallery/bela-dimitrescu/model-viewer",
     description:
-      "Thousands of Unique Bela Dimitrescu Model Viewer SCPs from Resident Evil Village. Immerse yourself in the extraordinary world of Bela Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+      "Discover Thousands of Stunning Bela Dimitrescu Model Viewer SCPs from Resident Evil Village. Discover thousands of stunning Bela Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
     image: twittercardimg,
     author: {
       "@type": "Person",

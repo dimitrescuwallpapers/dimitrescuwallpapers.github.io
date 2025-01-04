@@ -51,13 +51,13 @@ export const generateMetadata = () => {
   return {
     title: "Cassandra Dimitrescu - Red Dress Crown - Portraits",
     description:
-      "Thousands of Unique Cassandra Dimitrescu Red Dress Crown Portrait Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Cassandra Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+      "Discover Thousands of Stunning Cassandra Dimitrescu Red Dress Crown Portrait Wallpapers from Resident Evil Village. Our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
     keywords:
       "Cassandra Dimitrescu Wallpapers, Cassandra Dimitrescu Wallpapers Red, Cassandra Dimitrescu Wallpapers Red Dress, Dimitrescu Daughters Wallpapers, Cassandra Dimitrescu Fan Art, Cassandra Dimitrescu Pictures, Cassandra Dimitrescu New Pictures, Cassandra Dimitrescu Pics, Cassandra Dimitrescu New Pics, Cassandra Dimitrescu New Wallpaper, Cassandra Dimitrescu New Wallpapers, Resident Evil Village Daughters Wallpaper, Lady Dimitrescu's Daughters Wallpapers, Resident Evil 8 Daughters Images, Dimitrescu Family Wallpapers, Resident Evil Village Daughters Art, High Quality Dimitrescu Daughters Wallpapers, HD Dimitrescu Daughters Wallpapers, RE8 Daughters Wallpapers",
     openGraph: {
       title: "Cassandra Dimitrescu - Red Dress Crown - Portraits",
       description:
-        "Thousands of Unique Cassandra Dimitrescu Red Dress Crown Portrait Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Cassandra Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+        "Discover Thousands of Stunning Cassandra Dimitrescu Red Dress Crown Portrait Wallpapers from Resident Evil Village. Our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
       images: [
         {
           url: twittercardimg,
@@ -73,7 +73,7 @@ export const generateMetadata = () => {
       site: "@DimitrescuWallpapers",
       title: "Cassandra Dimitrescu - Red Dress Crown - Portraits",
       description:
-        "Thousands of Unique Cassandra Dimitrescu Red Dress Crown Portrait Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Cassandra Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+        "Discover Thousands of Stunning Cassandra Dimitrescu Red Dress Crown Portrait Wallpapers from Resident Evil Village. Our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
       images: [twittercardimg],
     },
     robots: {
@@ -101,7 +101,7 @@ const CassandraDimitrescuRedPortraits = async () => {
     name: "Cassandra Dimitrescu - Red Dress Crown - Portraits",
     url: "https://dimitrescuwallpapers.vercel.app/gallery/cassandra-dimitrescu/portraits/crown/red-dress",
     description:
-      "Thousands of Unique Cassandra Dimitrescu Red Dress Crown Portrait Wallpapers from Resident Evil Village. Immerse yourself in the extraordinary world of Cassandra Dimitrescu Wallpapers, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
+      "Discover Thousands of Stunning Cassandra Dimitrescu Red Dress Crown Portrait Wallpapers from Resident Evil Village. Our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
     image: twittercardimg,
     author: {
       "@type": "Person",
