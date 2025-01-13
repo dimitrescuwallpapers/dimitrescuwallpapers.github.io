@@ -523,7 +523,7 @@ const HomePage = () => {
                   />
                   <div className="align-items-center d-flex justify-content-center featured-links">
                     <a
-                      href="https://character.ai/chat/Y3vRaBMWmbamnhKuSMc32tqQCUnu5KqZJGh7CqAOCns"
+                      href="https://character.ai/chat/tr4p7cyzFAsiGlygmwnhtF5RIdjN3QZOoY00EtSJows"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
