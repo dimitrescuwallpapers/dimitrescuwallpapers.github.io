@@ -469,7 +469,7 @@ const HomePage = () => {
                   />
                   <div className="align-items-center d-flex justify-content-center featured-links">
                     <a
-                      href="https://character.ai/chat/X_9CxcUrguh6QY2fnb53qqzLoZ00CsvH8rPcWtesSPg"
+                      href="https://character.ai/chat/IU5Cjbh1EBJclR_rDCNowDvI3oIbaGo74OQri986SGg"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -496,7 +496,7 @@ const HomePage = () => {
                   />
                   <div className="align-items-center d-flex justify-content-center featured-links">
                     <a
-                      href="https://character.ai/chat/QXEL0BXjyBYdcVGY8o7Z96Okb1qvk1mwKNwEmYFcDlQ"
+                      href="https://character.ai/chat/4K9T99wNTybV4msF2OIaEhnQSRugry-MgEeIXAR9oUg"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -523,7 +523,7 @@ const HomePage = () => {
                   />
                   <div className="align-items-center d-flex justify-content-center featured-links">
                     <a
-                      href="https://character.ai/chat/tr4p7cyzFAsiGlygmwnhtF5RIdjN3QZOoY00EtSJows"
+                      href="https://character.ai/chat/x1H1Cckco1_bkthC8xd7dVvF7HSURkeguYp-wrv_Ajg"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
