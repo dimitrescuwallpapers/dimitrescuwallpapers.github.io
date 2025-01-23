@@ -1245,6 +1245,33 @@ a:hover {
   }
 }
 
+.sticky-featured {
+  position: sticky;
+  top: 14%;
+  z-index: 1;
+
+}
+
+.castleimg img {
+  border-radius: 3%;
+}
+
+.img1 {
+  z-index: 1;
+}
+
+.img2 {
+  z-index: 2;
+}
+
+.img3 {
+  z-index: 3;
+}
+
+.img4 {
+  z-index: 4;
+}
+
 ::-webkit-scrollbar {
   width: 12px !important;
 }

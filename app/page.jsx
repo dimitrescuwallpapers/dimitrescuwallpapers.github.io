@@ -24,7 +24,6 @@ import Daniela2 from "@/img/gallery/Daniela-Dimitrescu/Featured/Daniela-2.jpg";
 import Daniela3 from "@/img/gallery/Daniela-Dimitrescu/Featured/Daniela-3.jpg";
 import Daniela4 from "@/img/gallery/Daniela-Dimitrescu/Featured/Daniela-4.jpg";
 import Daniela5 from "@/img/gallery/Daniela-Dimitrescu/Featured/Daniela-5.jpg";
-import Castledimitrescuimg from "@/img/Castle-Dimitrescu/Featured.jpg";
 import BelaAI from "@/img/ai-characters/Bela-Dimitrescu.webp";
 import CassandraAI from "@/img/ai-characters/Cassandra-Dimitrescu.webp";
 import DanielaAI from "@/img/ai-characters/Daniela-Dimitrescu.webp";
@@ -48,6 +47,7 @@ import FeaturedText from "@/components/horizontaltexts/featuredtext";
 import AiText from "@/components/horizontaltexts/aitext";
 import StoriesText from "@/components/horizontaltexts/storiestext";
 import ModsText from "@/components/horizontaltexts/modstext";
+import CastleCards from "@/components/castlecards";
 
 const twittercardimg = `https://dimitrescuwallpapers.vercel.app${DanielaMain.src}`;
 
@@ -427,24 +427,7 @@ const HomePage = () => {
           <div className="container-fluid">
             <div className="justify-content-center gy-4 row">
               <div className="col-xl-9">
-                <div className="featured-item">
-                  <Image
-                    alt=""
-                    src={Castledimitrescuimg}
-                    className="w-100 h-100 img-fluid"
-                    loading="lazy"
-                  />
-                  <div className="align-items-center d-flex justify-content-center featured-links">
-                    <Link href="/castle-dimitrescu">
-                      <Image
-                        alt=""
-                        src={Castledimitrescuimg}
-                        className="w-100 h-100 img-fluid"
-                        loading="lazy"
-                      />
-                    </Link>
-                  </div>
-                </div>
+                <CastleCards/>
               </div>
             </div>
           </div>
