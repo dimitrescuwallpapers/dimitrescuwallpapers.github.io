@@ -2,32 +2,25 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
+import { useGSAP } from "@gsap/react";
+gsap.registerPlugin(useGSAP);
 gsap.registerPlugin(ScrollTrigger);
 
 const CastleText = () => {
   const castletextRef = useRef(null);
 
-  useEffect(() => {
-    const animationContext = gsap.context(() => {
+  useGSAP(() => {
       gsap.to(castletextRef.current, {
         x: "-150%",
         scrollTrigger: {
           trigger: ".castleText",
-          markers: true,
-          start: "top 0%",
+          start: "top 100%",
           end: "top -150%",
           scrub: 2,
-          pin: true,
         },
       });
     });
-
-    return () => {
-      animationContext.revert();
-      ScrollTrigger.clearScrollMemory();
-    };
-  }, []);
 
   return (
     <div className="castleText">

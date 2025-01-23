@@ -1,6 +1,6 @@
 @import url(https://fonts.googleapis.com/css2?family=Pacifico&family=Playball&family=Sacramento&family=UnifrakturMaguntia&display=swap);
 
-body{
+body {
   overflow-x: hidden;
 }
 
@@ -516,9 +516,9 @@ a:hover {
   .navbar .active:focus,
   .navbar .dropdown ul .active:hover,
   .navbar .dropdown ul a:hover,
-  .navbar .dropdown ul li:hover > a,
+  .navbar .dropdown ul li:hover>a,
   .navbar a:hover,
-  .navbar li:hover > a {
+  .navbar li:hover>a {
     color: #fff !important;
   }
 
@@ -552,7 +552,7 @@ a:hover {
     font-size: 12px !important;
   }
 
-  .navbar .dropdown:hover > ul {
+  .navbar .dropdown:hover>ul {
     opacity: 1 !important;
     top: 100% !important;
     visibility: visible !important;
@@ -564,7 +564,7 @@ a:hover {
     visibility: hidden !important;
   }
 
-  .navbar .dropdown .dropdown:hover > ul {
+  .navbar .dropdown .dropdown:hover>ul {
     opacity: 1 !important;
     top: 0 !important;
     left: 100% !important;
@@ -577,12 +577,13 @@ a:hover {
     left: -90% !important;
   }
 
-  .navbar .dropdown .dropdown:hover > ul {
+  .navbar .dropdown .dropdown:hover>ul {
     left: -100% !important;
   }
 }
 
 @media (min-width: 1280px) {
+
   .mobile-nav-hide,
   .mobile-nav-show {
     display: none !important;
@@ -662,7 +663,7 @@ a:hover {
   .navbar .active,
   .navbar .active:focus,
   .navbar a:hover,
-  .navbar li:hover > a {
+  .navbar li:hover>a {
     color: #fff !important;
   }
 
@@ -676,8 +677,8 @@ a:hover {
     border: 1px solid #000 !important;
   }
 
-  .navbar .dropdown .dropdown > .dropdown-active,
-  .navbar .dropdown > .dropdown-active {
+  .navbar .dropdown .dropdown>.dropdown-active,
+  .navbar .dropdown>.dropdown-active {
     display: block !important;
   }
 
@@ -1117,80 +1118,131 @@ a:hover {
   font-size: 13px !important;
 }
 
-.castleText, .featuredText, .aiText, .storiesText, .modsText, .previewsText {
-    width: 100vw;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    white-space: nowrap;
-    
-}
-
-.castleText>h1 {
-    font-size: 13vw;
-    font-family: mint;
-    text-transform: uppercase;
-    display: inline-block;
-    position: relative;
-    left: 160%;
-    font-weight: 500;
-    font-style: italic;
+.castleText,
+.featuredText,
+.aiText,
+.storiesText,
+.modsText,
+.previewsText {
+  width: 100%;
+  max-width: 100vw;
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+  position: relative;
 }
 
 .featuredText>h1 {
-    font-size: 13vw;
-    font-family: mint;
-    text-transform: uppercase;
-    display: inline-block;
-    position: relative;
-    left: -125%;
-    font-weight: 500;
-    font-style: italic;
+  font-size: 13vw;
+  font-family: mint;
+  text-transform: uppercase;
+  display: inline-block;
+  position: relative;
+  left: -110%;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.castleText>h1 {
+  font-size: 13vw;
+  font-family: mint;
+  text-transform: uppercase;
+  display: inline-block;
+  position: relative;
+  left: 100%;
+  font-weight: 500;
+  font-style: italic;
 }
 
 .aiText>h1 {
-    font-size: 13vw;
-    font-family: mint;
-    text-transform: uppercase;
-    display: inline-block;
-    position: relative;
-    left: -125%;
-    font-weight: 500;
-    font-style: italic;
+  font-size: 13vw;
+  font-family: mint;
+  text-transform: uppercase;
+  display: inline-block;
+  position: relative;
+  left: -90%;
+  font-weight: 500;
+  font-style: italic;
 }
 
 .storiesText>h1 {
-    font-size: 13vw;
-    font-family: mint;
-    text-transform: uppercase;
-    display: inline-block;
-    position: relative;
-    left: 110%;
-    font-weight: 500;
-    font-style: italic;
+  font-size: 13vw;
+  font-family: mint;
+  text-transform: uppercase;
+  display: inline-block;
+  position: relative;
+  left: 60%;
+  font-weight: 500;
+  font-style: italic;
 }
 
 .modsText>h1 {
-    font-size: 13vw;
-    font-family: mint;
-    text-transform: uppercase;
-    display: inline-block;
-    position: relative;
-    left: -125%;
-    font-weight: 500;
-    font-style: italic;
+  font-size: 13vw;
+  font-family: mint;
+  text-transform: uppercase;
+  display: inline-block;
+  position: relative;
+  left: -70%;
+  font-weight: 500;
+  font-style: italic;
 }
 
 .previewsText>h1 {
-    font-size: 13vw;
-    font-family: mint;
-    text-transform: uppercase;
-    display: inline-block;
-    position: relative;
-    left: 110%;
-    font-weight: 500;
-    font-style: italic;
+  font-size: 13vw;
+  font-family: mint;
+  text-transform: uppercase;
+  display: inline-block;
+  position: relative;
+  left: 55%;
+  font-weight: 500;
+  font-style: italic;
+}
+
+@media screen and (max-width: 768px) {
+
+  .castleText,
+  .featuredText,
+  .aiText,
+  .storiesText,
+  .modsText {
+    height: 13vh;
+    margin-bottom: 1.5rem;
+  }
+
+  .previewsText {
+    height: 13vh;
+  }
+
+  .featuredText>h1 {
+    left: -160%;
+  }
+
+  .castleText>h1 {
+    left: 130%;
+  }
+
+  .aiText>h1 {
+    left: -90%;
+  }
+
+  .storiesText>h1 {
+    left: 80%;
+  }
+
+  .modsText>h1 {
+    left: -70%;
+  }
+
+  .previewsText>h1 {
+    left: 85%;
+  }
+
+  #mods {
+    margin-bottom: 4rem;
+  }
 }
 
 ::-webkit-scrollbar {

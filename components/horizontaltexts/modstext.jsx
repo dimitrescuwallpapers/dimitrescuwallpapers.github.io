@@ -2,32 +2,25 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
+import { useGSAP } from "@gsap/react";
+gsap.registerPlugin(useGSAP);
 gsap.registerPlugin(ScrollTrigger);
 
 const ModsText = () => {
   const modstextRef = useRef(null);
 
-  useEffect(() => {
-    const animationContext = gsap.context(() => {
+  useGSAP(() => {
       gsap.to(modstextRef.current, {
         x: "231%",
         scrollTrigger: {
           trigger: ".modsText",
-          markers: true,
-          start: "top 0%",
+          start: "top 100%",
           end: "top -150%",
           scrub: 2,
-          pin: true,
         },
       });
     });
-
-    return () => {
-      animationContext.revert();
-      ScrollTrigger.clearScrollMemory();
-    };
-  }, []);
 
   return (
     <div className="modsText">
