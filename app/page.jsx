@@ -3,14 +3,14 @@ import Footer from "@/components/footer";
 import Preloader from "@/components/preloader";
 import ScrollToTopButton from "@/components/scroll_to_top";
 import HomeNavbar from "@/components/home_navbar";
-import Carousel from "@/components/carousel";
+import Carousel from "@/components/main_page_components/carousel";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Daniela-Main.jpg";
 import FeaturedSection from "@/components/main_page_components/featured";
 import CastleDimitrescuSection from "@/components/main_page_components/castle";
 import AiCharacters from "@/components/main_page_components/aicharacters";
 import StoriesSection from "@/components/main_page_components/stories";
 import ModsSection from "@/components/main_page_components/mods";
-import Videos from "@/components/videos";
+import Videos from "@/components/main_page_components/videos";
 
 const twittercardimg = `https://dimitrescuwallpapers.vercel.app${DanielaMain.src}`;
 

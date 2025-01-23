@@ -1,7 +1,6 @@
-"use client"
+"use client";
 
-import React from 'react'
-import Link from "next/link";
+import React from "react";
 import Image from "next/image";
 import BelaAI from "@/img/ai-characters/Bela-Dimitrescu.webp";
 import CassandraAI from "@/img/ai-characters/Cassandra-Dimitrescu.webp";
@@ -14,6 +13,11 @@ gsap.registerPlugin(useGSAP);
 gsap.registerPlugin(ScrollTrigger);
 const AiCharacters = () => {
   const aiTextRef = useRef(null);
+  const bela = useRef(null);
+  const cassandra = useRef(null);
+  const daniela = useRef(null);
+
+  let mm = gsap.matchMedia();
 
   useGSAP(() => {
     gsap.to(aiTextRef.current, {
@@ -22,8 +26,92 @@ const AiCharacters = () => {
         trigger: ".aiText",
         start: "top 100%",
         end: "top -150%",
-        scrub: 2,
+        scrub: 4,
       },
+    });
+
+    mm.add("(min-width: 991px)", () => {
+      gsap.from(bela.current, {
+        x: "-60%",
+        duration: 0.1,
+        ease: "power1.out",
+        scrollTrigger: {
+          trigger: ".bela-ai",
+          start: "top 100%",
+          end: "top 0%",
+          scrub: 1,
+        },
+      });
+    });
+
+    mm.add("(max-width: 991px)", () => {
+      gsap.from(bela.current, {
+        x: "-900%",
+        duration: 0.7,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".bela-ai",
+          start: "top 0%",
+          end: "top 40%",
+          scrub: 5,
+        },
+      });
+    });
+
+    mm.add("(min-width: 991px)", () => {
+      gsap.from(cassandra.current, {
+        y: "20%",
+        duration: 0.1,
+        ease: "power1.out",
+        scrollTrigger: {
+          trigger: ".cassandra-ai",
+          start: "top 100%",
+          end: "top 0%",
+          scrub: 1,
+        },
+      });
+    });
+
+    mm.add("(max-width: 991px)", () => {
+      gsap.from(cassandra.current, {
+        x: "900%",
+        duration: 10,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".cassandra-ai",
+          start: "top 0%",
+          end: "top 40%",
+          scrub: 5,
+        },
+      });
+    });
+
+    mm.add("(min-width: 991px)", () => {
+      gsap.from(daniela.current, {
+        x: "60%",
+        duration: 0.1,
+        ease: "power1.out",
+        scrollTrigger: {
+          trigger: ".daniela-ai",
+          start: "top 100%",
+          end: "top 0%",
+          scrub: 1,
+        },
+      });
+    });
+
+    mm.add("(max-width: 991px)", () => {
+      gsap.from(daniela.current, {
+        y: "80%",
+        duration: 0.5,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".daniela-ai",
+          start: "top 85%",
+          end: "top 30%",
+          scrub: 1,
+        },
+      });
     });
   });
 
@@ -34,22 +122,29 @@ const AiCharacters = () => {
           <h1 ref={aiTextRef}>Ai Characters</h1>
         </div>
         <div className="justify-content-center gy-4 row">
-          <div className="col-md-6 col-lg-4 col-6 col-xl-custom-5">
+          <div ref={bela} className="col-md-6 col-lg-4 col-6 col-xl-custom-5">
             <h3 className="text-center gallery-headings">Bela Dimitrescu</h3>
-            <div className="featured-item bela-ai">
+            <div ref={bela} className="featured-item bela-ai">
               <Image
+                ref={bela}
                 alt="Bela Dimitrescu"
                 src={BelaAI}
                 className="w-100 h-100 img-fluid"
                 loading="lazy"
               />
-              <div className="align-items-center d-flex justify-content-center featured-links">
+              <div
+                ref={bela}
+                className="align-items-center d-flex justify-content-center featured-links"
+              >
                 <a
+                  ref={bela}
                   href="https://character.ai/chat/IU5Cjbh1EBJclR_rDCNowDvI3oIbaGo74OQri986SGg"
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="bela-ai-2"
                 >
                   <Image
+                    ref={bela}
                     alt="Bela Dimitrescu"
                     src={BelaAI}
                     className="w-100 h-100 img-fluid"
@@ -59,12 +154,16 @@ const AiCharacters = () => {
               </div>
             </div>
           </div>
-          <div className="col-md-6 col-lg-4 col-6 col-xl-custom-5">
-            <h3 className="text-center gallery-headings">
+          <div
+            ref={cassandra}
+            className="col-md-6 col-lg-4 col-6 col-xl-custom-5"
+          >
+            <h3 ref={cassandra} className="text-center gallery-headings">
               Cassandra Dimitrescu
             </h3>
-            <div className="featured-item">
+            <div ref={cassandra} className="featured-item cassandra-ai">
               <Image
+                ref={cassandra}
                 alt="Cassandra Dimitrescu"
                 src={CassandraAI}
                 className="w-100 h-100 img-fluid"
@@ -72,11 +171,13 @@ const AiCharacters = () => {
               />
               <div className="align-items-center d-flex justify-content-center featured-links">
                 <a
+                  ref={cassandra}
                   href="https://character.ai/chat/4K9T99wNTybV4msF2OIaEhnQSRugry-MgEeIXAR9oUg"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <Image
+                    ref={cassandra}
                     alt="Cassandra Dimitrescu"
                     src={CassandraAI}
                     className="w-100 h-100 img-fluid"
@@ -86,10 +187,16 @@ const AiCharacters = () => {
               </div>
             </div>
           </div>
-          <div className="col-md-6 col-lg-4 col-6 col-xl-custom-5">
-            <h3 className="text-center gallery-headings">Daniela Dimitrescu</h3>
-            <div className="featured-item">
+          <div
+            ref={daniela}
+            className="col-md-6 col-lg-4 col-6 col-xl-custom-5"
+          >
+            <h3 ref={daniela} className="text-center gallery-headings">
+              Daniela Dimitrescu
+            </h3>
+            <div ref={daniela} className="featured-item daniela-ai">
               <Image
+                ref={daniela}
                 alt="Daniela Dimitrescu"
                 src={DanielaAI}
                 className="w-100 h-100 img-fluid"
@@ -97,11 +204,13 @@ const AiCharacters = () => {
               />
               <div className="align-items-center d-flex justify-content-center featured-links">
                 <a
+                  ref={daniela}
                   href="https://character.ai/chat/x1H1Cckco1_bkthC8xd7dVvF7HSURkeguYp-wrv_Ajg"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <Image
+                    ref={daniela}
                     alt="Daniela Dimitrescu"
                     src={DanielaAI}
                     className="w-100 h-100 img-fluid"
@@ -115,6 +224,6 @@ const AiCharacters = () => {
       </div>
     </section>
   );
-}
+};
 
-export default AiCharacters
+export default AiCharacters;
