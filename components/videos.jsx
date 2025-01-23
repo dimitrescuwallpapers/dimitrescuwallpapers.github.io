@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import PreviewsText from "./horizontaltexts/previewstext";
 
 const Videos = () => {
   const video1Id = "CsSbENFf1pQ";
@@ -98,7 +99,7 @@ const Videos = () => {
   return (
     <>
       <div className="container-fluid">
-        <h2 className="text-center featured-heading mb-5 mt-5">Mods Preview</h2>
+        <PreviewsText/>
       </div>
       <div className="d-flex justify-content-center mt-5">
         <div

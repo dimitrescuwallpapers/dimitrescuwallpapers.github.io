@@ -1,5 +1,9 @@
 @import url(https://fonts.googleapis.com/css2?family=Pacifico&family=Playball&family=Sacramento&family=UnifrakturMaguntia&display=swap);
 
+body{
+  overflow-x: hidden;
+}
+
 a,
 a:hover {
   text-decoration: none !important;
@@ -1111,6 +1115,82 @@ a:hover {
 .footer .credits {
   padding-top: 6px !important;
   font-size: 13px !important;
+}
+
+.castleText, .featuredText, .aiText, .storiesText, .modsText, .previewsText {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    
+}
+
+.castleText>h1 {
+    font-size: 13vw;
+    font-family: mint;
+    text-transform: uppercase;
+    display: inline-block;
+    position: relative;
+    left: 160%;
+    font-weight: 500;
+    font-style: italic;
+}
+
+.featuredText>h1 {
+    font-size: 13vw;
+    font-family: mint;
+    text-transform: uppercase;
+    display: inline-block;
+    position: relative;
+    left: -125%;
+    font-weight: 500;
+    font-style: italic;
+}
+
+.aiText>h1 {
+    font-size: 13vw;
+    font-family: mint;
+    text-transform: uppercase;
+    display: inline-block;
+    position: relative;
+    left: -125%;
+    font-weight: 500;
+    font-style: italic;
+}
+
+.storiesText>h1 {
+    font-size: 13vw;
+    font-family: mint;
+    text-transform: uppercase;
+    display: inline-block;
+    position: relative;
+    left: 110%;
+    font-weight: 500;
+    font-style: italic;
+}
+
+.modsText>h1 {
+    font-size: 13vw;
+    font-family: mint;
+    text-transform: uppercase;
+    display: inline-block;
+    position: relative;
+    left: -125%;
+    font-weight: 500;
+    font-style: italic;
+}
+
+.previewsText>h1 {
+    font-size: 13vw;
+    font-family: mint;
+    text-transform: uppercase;
+    display: inline-block;
+    position: relative;
+    left: 110%;
+    font-weight: 500;
+    font-style: italic;
 }
 
 ::-webkit-scrollbar {

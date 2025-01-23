@@ -7,6 +7,7 @@ import ScrollToTopButton from "@/components/scroll_to_top";
 import HomeNavbar from "@/components/home_navbar";
 import Carousel from "@/components/carousel";
 import Videos from "@/components/videos";
+import CastleText from "@/components/horizontaltexts/castletext";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Daniela-Main.jpg";
 import Bela1 from "@/img/gallery/Bela-Dimitrescu/Featured/Bela-1.jpg";
 import Bela2 from "@/img/gallery/Bela-Dimitrescu/Featured/Bela-2.jpg";
@@ -43,6 +44,10 @@ import EnchantedDaughters from "@/img/mods/enchanted-daughters.webp";
 import BelaDimitrescuOverCassandraAndDaniela from "@/img/mods/bela-dimitrescu-over-cassandra-and-daniela.webp";
 import CassandraDimitrescuOverBelaAndDaniela from "@/img/mods/cassandra-dimitrescu-over-bela-and-daniela.webp";
 import DanielaDimitrescuOverBelaAndCassandra from "@/img/mods/daniela-dimitrescu-over-bela-and-cassandra.webp";
+import FeaturedText from "@/components/horizontaltexts/featuredtext";
+import AiText from "@/components/horizontaltexts/aitext";
+import StoriesText from "@/components/horizontaltexts/storiestext";
+import ModsText from "@/components/horizontaltexts/modstext";
 
 const twittercardimg = `https://dimitrescuwallpapers.vercel.app${DanielaMain.src}`;
 
@@ -116,13 +121,11 @@ const HomePage = () => {
       <JsonLd item={websiteSchema} />
       <HomeNavbar />
       <Carousel />
-      <main id="main" data-aos="fade-up">
+      <main id="main">
         {/* Featured Section */}
         <section id="featured" className="featured">
           <div className="container-fluid">
-            <h2 className="featured-heading text-center mb-5 mt-5">
-              Featured Photos
-            </h2>
+            <FeaturedText/>
             <div className="row gy-4 justify-content-center">
               <div className="col-xl-3 col-lg-4 col-md-6 col-6">
                 <h3 className="text-center gallery-headings bela-featured-heading">
@@ -419,11 +422,9 @@ const HomePage = () => {
           </Link>
         </div>
         {/* Castle Dimitrescu Section */}
-        <section id="featured" data-aos="zoom-in-up" className="featured">
+        <section id="featured" className="featured">
+          <CastleText />
           <div className="container-fluid">
-            <h2 className="text-center featured-heading mb-5 mt-5">
-              Castle Dimitrescu
-            </h2>
             <div className="justify-content-center gy-4 row">
               <div className="col-xl-9">
                 <div className="featured-item">
@@ -450,11 +451,9 @@ const HomePage = () => {
         </section>
         {/* End Castle Dimitrescu Section */}
         {/* Ai Characters Section */}
-        <section className="featured" data-aos="zoom-in-up" id="ai-characters">
+        <section className="featured" id="ai-characters">
           <div className="container-fluid">
-            <h2 className="text-center featured-heading mb-5 mt-5">
-              AI Characters
-            </h2>
+            <AiText/>
             <div className="justify-content-center gy-4 row">
               <div className="col-md-6 col-lg-4 col-6 col-xl-custom-5">
                 <h3 className="text-center gallery-headings">
@@ -542,9 +541,9 @@ const HomePage = () => {
         </section>
         {/* End Ai Characters Section */}
         {/* Stories Section */}
-        <section className="featured" data-aos="zoom-in-up" id="stories">
+        <section className="featured" id="stories">
           <div className="container-fluid">
-            <h2 className="text-center featured-heading mb-5 mt-5">Stories</h2>
+            <StoriesText/>
             <div className="justify-content-center gy-4 row">
               <div className="col-md-6 col-lg-4 col-6 col-xl-custom-5">
                 <h3 className="text-center gallery-headings">
@@ -725,14 +724,9 @@ const HomePage = () => {
         </section>
         {/* End Stories Section */}
         {/* Mods Section */}
-        <section
-          id="mods"
-          data-aos="zoom-in-up"
-          data-aos-delay={500}
-          className="featured"
-        >
+        <section id="mods" className="featured">
           <div className="container-fluid">
-            <h2 className="featured-heading text-center mb-5 mt-5">My Mods</h2>
+            <ModsText />
             <div className="row gy-4 justify-content-center">
               <div className="col-xl-5 col-lg-6 col-md-6">
                 <h3 className="text-center gallery-headings">
