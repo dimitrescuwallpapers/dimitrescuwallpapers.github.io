@@ -1,9 +1,27 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import PreviewsText from "./horizontaltexts/previewstext";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(ScrollTrigger);
 
 const Videos = () => {
+  const previewsTextRef = useRef(null);
+
+  useGSAP(() => {
+    gsap.to(previewsTextRef.current, {
+      x: "-184%",
+      scrollTrigger: {
+        trigger: ".previewsText",
+        start: "top 100%",
+        end: "top -150%",
+        scrub: 2,
+      },
+    });
+  });
+
   const video1Id = "CsSbENFf1pQ";
   const video2Id = "GnnQDgbmapE";
   const player1Instance = useRef(null);
@@ -99,7 +117,9 @@ const Videos = () => {
   return (
     <>
       <div className="container-fluid">
-        <PreviewsText/>
+        <div className="previewsText">
+          <h1 ref={previewsTextRef}>Previews</h1>
+        </div>
       </div>
       <div className="d-flex justify-content-center mt-5">
         <div
