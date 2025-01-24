@@ -82,7 +82,7 @@ const CastleDimitrescuSection = () => {
   });
 
   return (
-    <section id="featured" className="featured">
+    <section className="featured">
       <div className="castleText">
         <h1 ref={castletextRef}>Castle Dimitrescu</h1>
       </div>

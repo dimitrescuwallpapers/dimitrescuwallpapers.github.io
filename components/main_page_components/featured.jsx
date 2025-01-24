@@ -27,6 +27,23 @@ gsap.registerPlugin(ScrollTrigger);
 
 const FeaturedSection = () => {
   const featuredtextRef = useRef(null);
+  const bela1 = useRef(null);
+  const cassandra1 = useRef(null);
+  const daniela1 = useRef(null);
+  const bela2 = useRef(null);
+  const cassandra2 = useRef(null);
+  const daniela2 = useRef(null);
+  const bela3 = useRef(null);
+  const cassandra3 = useRef(null);
+  const daniela3 = useRef(null);
+  const bela4 = useRef(null);
+  const cassandra4 = useRef(null);
+  const daniela4 = useRef(null);
+  const bela5 = useRef(null);
+  const cassandra5 = useRef(null);
+  const daniela5 = useRef(null);
+
+  let mm = gsap.matchMedia();
 
   useGSAP(() => {
     gsap.to(featuredtextRef.current, {
@@ -38,6 +55,438 @@ const FeaturedSection = () => {
         scrub: 2,
       },
     });
+
+    // Bela
+
+    mm.add("(min-width: 991px)", () => {
+      gsap.from(bela1.current, {
+        x: "-60%",
+        duration: 0.1,
+        ease: "power1.out",
+        scrollTrigger: {
+          trigger: bela1.current,
+          start: "top 100%",
+          end: "top 0%",
+          scrub: 1,
+        },
+      });
+    });
+
+    mm.add("(min-width: 991px)", () => {
+      gsap.from(bela2.current, {
+        x: "-60%",
+        duration: 0.1,
+        ease: "power1.out",
+        scrollTrigger: {
+          trigger: bela2.current,
+          start: "top 100%",
+          end: "top 0%",
+          scrub: 1,
+        },
+      });
+    });
+
+    mm.add("(min-width: 991px)", () => {
+      gsap.from(bela3.current, {
+        x: "-60%",
+        duration: 0.1,
+        ease: "power1.out",
+        scrollTrigger: {
+          trigger: bela3.current,
+          start: "top 100%",
+          end: "top 0%",
+          scrub: 1,
+        },
+      });
+    });
+
+    mm.add("(min-width: 991px)", () => {
+      gsap.from(bela4.current, {
+        x: "-60%",
+        duration: 0.1,
+        ease: "power1.out",
+        scrollTrigger: {
+          trigger: bela4.current,
+          start: "top 100%",
+          end: "top 0%",
+          scrub: 1,
+        },
+      });
+    });
+
+    mm.add("(min-width: 991px)", () => {
+      gsap.from(bela5.current, {
+        x: "-60%",
+        duration: 0.1,
+        ease: "power1.out",
+        scrollTrigger: {
+          trigger: bela5.current,
+          start: "top 100%",
+          end: "top 0%",
+          scrub: 1,
+        },
+      });
+    });
+
+    // Bela Mobile
+
+    mm.add("(max-width: 991px)", () => {
+      gsap.from(bela1.current, {
+        x: "-900%",
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: bela1.current,
+          start: "top 70%",
+          end: "top -10%",
+          scrub: 2,
+        },
+      });
+    });
+
+    mm.add("(max-width: 991px)", () => {
+      gsap.from(bela2.current, {
+        x: "-900%",
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: bela2.current,
+          start: "top 70%",
+          end: "top -10%",
+          scrub: 2,
+        },
+      });
+    });
+
+    mm.add("(max-width: 991px)", () => {
+      gsap.from(bela3.current, {
+        x: "-900%",
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: bela3.current,
+          start: "top 70%",
+          end: "top -10%",
+          scrub: 2,
+        },
+      });
+    });
+
+    mm.add("(max-width: 991px)", () => {
+      gsap.from(bela4.current, {
+        x: "-900%",
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: bela4.current,
+          start: "top 70%",
+          end: "top -10%",
+          scrub: 2,
+        },
+      });
+    });
+
+    mm.add("(max-width: 991px)", () => {
+      gsap.from(bela5.current, {
+        x: "-900%",
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: bela5.current,
+          start: "top 70%",
+          end: "top -10%",
+          scrub: 2,
+        },
+      });
+    });
+
+    // Cassandra
+
+    mm.add("(min-width: 991px)", () => {
+      gsap.from(cassandra1.current, {
+        y: "2%",
+        duration: 0.1,
+        ease: "power1.out",
+        scrollTrigger: {
+          trigger: cassandra1.current,
+          start: "top 100%",
+          end: "top 0%",
+          scrub: 1,
+        },
+      });
+    });
+
+    mm.add("(min-width: 991px)", () => {
+      gsap.from(cassandra2.current, {
+        y: "9%",
+        duration: 0.1,
+        ease: "power1.out",
+        scrollTrigger: {
+          trigger: cassandra2.current,
+          start: "top 100%",
+          end: "top 0%",
+          scrub: 1,
+        },
+      });
+    });
+
+    mm.add("(min-width: 991px)", () => {
+      gsap.from(cassandra3.current, {
+        y: "9%",
+        duration: 0.1,
+        ease: "power1.out",
+        scrollTrigger: {
+          trigger: cassandra3.current,
+          start: "top 100%",
+          end: "top 0%",
+          scrub: 1,
+        },
+      });
+    });
+
+    mm.add("(min-width: 991px)", () => {
+      gsap.from(cassandra4.current, {
+        y: "9%",
+        duration: 0.1,
+        ease: "power1.out",
+        scrollTrigger: {
+          trigger: cassandra4.current,
+          start: "top 100%",
+          end: "top 0%",
+          scrub: 1,
+        },
+      });
+    });
+
+    mm.add("(min-width: 991px)", () => {
+      gsap.from(cassandra5.current, {
+        y: "9%",
+        duration: 0.1,
+        ease: "power1.out",
+        scrollTrigger: {
+          trigger: cassandra5.current,
+          start: "top 100%",
+          end: "top 0%",
+          scrub: 1,
+        },
+      });
+    });
+
+    // Cassandra Mobile
+
+    mm.add("(max-width: 991px)", () => {
+      gsap.from(cassandra1.current, {
+        x: "900%",
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: cassandra1.current,
+          start: "top 70%",
+          end: "top -10%",
+          scrub: 2,
+        },
+      });
+    });
+
+    mm.add("(max-width: 991px)", () => {
+      gsap.from(cassandra2.current, {
+        x: "900%",
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: cassandra2.current,
+          start: "top 70%",
+          end: "top -10%",
+          scrub: 2,
+        },
+      });
+    });
+
+    mm.add("(max-width: 991px)", () => {
+      gsap.from(cassandra3.current, {
+        x: "900%",
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: cassandra3.current,
+          start: "top 70%",
+          end: "top -10%",
+          scrub: 2,
+        },
+      });
+    });
+
+    mm.add("(max-width: 991px)", () => {
+      gsap.from(cassandra4.current, {
+        x: "900%",
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: cassandra4.current,
+          start: "top 70%",
+          end: "top -10%",
+          scrub: 2,
+        },
+      });
+    });
+
+    mm.add("(max-width: 991px)", () => {
+      gsap.from(cassandra5.current, {
+        x: "900%",
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: cassandra5.current,
+          start: "top 70%",
+          end: "top -10%",
+          scrub: 2,
+        },
+      });
+    });
+
+    // Daniela
+
+    mm.add("(min-width: 991px)", () => {
+      gsap.from(daniela1.current, {
+        x: "60%",
+        duration: 0.1,
+        ease: "power1.out",
+        scrollTrigger: {
+          trigger: daniela1.current,
+          start: "top 100%",
+          end: "top 0%",
+          scrub: 1,
+        },
+      });
+    });
+
+    mm.add("(min-width: 991px)", () => {
+      gsap.from(daniela2.current, {
+        x: "60%",
+        duration: 0.1,
+        ease: "power1.out",
+        scrollTrigger: {
+          trigger: daniela2.current,
+          start: "top 100%",
+          end: "top 0%",
+          scrub: 1,
+        },
+      });
+    });
+
+    mm.add("(min-width: 991px)", () => {
+      gsap.from(daniela3.current, {
+        x: "60%",
+        duration: 0.1,
+        ease: "power1.out",
+        scrollTrigger: {
+          trigger: daniela3.current,
+          start: "top 100%",
+          end: "top 0%",
+          scrub: 1,
+        },
+      });
+    });
+
+    mm.add("(min-width: 991px)", () => {
+      gsap.from(daniela4.current, {
+        x: "60%",
+        duration: 0.1,
+        ease: "power1.out",
+        scrollTrigger: {
+          trigger: daniela4.current,
+          start: "top 100%",
+          end: "top 0%",
+          scrub: 1,
+        },
+      });
+    });
+
+    mm.add("(min-width: 991px)", () => {
+      gsap.from(daniela5.current, {
+        x: "60%",
+        duration: 0.1,
+        ease: "power1.out",
+        scrollTrigger: {
+          trigger: daniela5.current,
+          start: "top 100%",
+          end: "top 0%",
+          scrub: 1,
+        },
+      });
+    });
+
+    // Daniela Mobile
+
+    mm.add("(max-width: 991px)", () => {
+      gsap.from(daniela1.current, {
+        y: "10%",
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: daniela1.current,
+          start: "top 70%",
+          end: "top -10%",
+          scrub: 2,
+        },
+      });
+    });
+
+    mm.add("(max-width: 991px)", () => {
+      gsap.from(daniela2.current, {
+        y: "15%",
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: daniela2.current,
+          start: "top 70%",
+          end: "top -10%",
+          scrub: 2,
+        },
+      });
+    });
+
+    mm.add("(max-width: 991px)", () => {
+      gsap.from(daniela3.current, {
+        y: "15%",
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: daniela3.current,
+          start: "top 70%",
+          end: "top -10%",
+          scrub: 2,
+        },
+      });
+    });
+
+    mm.add("(max-width: 991px)", () => {
+      gsap.from(daniela4.current, {
+        y: "15%",
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: daniela4.current,
+          start: "top 70%",
+          end: "top -10%",
+          scrub: 2,
+        },
+      });
+    });
+
+    mm.add("(max-width: 991px)", () => {
+      gsap.from(daniela5.current, {
+        y: "15%",
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: daniela5.current,
+          start: "top 70%",
+          end: "top -10%",
+          scrub: 2,
+        },
+      });
+    });
   });
 
   return (
@@ -48,7 +497,7 @@ const FeaturedSection = () => {
             <h1 ref={featuredtextRef}>Featured Photos</h1>
           </div>
           <div className="row gy-4 justify-content-center">
-            <div className="col-xl-3 col-lg-4 col-md-6 col-6">
+            <div ref={bela1} className="col-xl-3 col-lg-4 col-md-6 col-6">
               <h3 className="text-center gallery-headings bela-featured-heading">
                 Bela Dimitrescu
               </h3>
@@ -70,7 +519,7 @@ const FeaturedSection = () => {
                   </Link>
                 </div>
               </div>
-              <div className="featured-item mt-3">
+              <div ref={bela2} className="featured-item mt-3">
                 <Image
                   src={Bela2}
                   loading="lazy"
@@ -88,7 +537,7 @@ const FeaturedSection = () => {
                   </Link>
                 </div>
               </div>
-              <div className="featured-item mt-3">
+              <div ref={bela3} className="featured-item mt-3">
                 <Image
                   src={Bela3}
                   loading="lazy"
@@ -106,7 +555,7 @@ const FeaturedSection = () => {
                   </Link>
                 </div>
               </div>
-              <div className="featured-item mt-3">
+              <div ref={bela4} className="featured-item mt-3">
                 <Image
                   src={Bela4}
                   loading="lazy"
@@ -124,7 +573,7 @@ const FeaturedSection = () => {
                   </Link>
                 </div>
               </div>
-              <div className="featured-item mt-3">
+              <div ref={bela5} className="featured-item mt-3">
                 <Image
                   src={Bela5}
                   loading="lazy"
@@ -143,7 +592,7 @@ const FeaturedSection = () => {
                 </div>
               </div>
             </div>
-            <div className="col-xl-3 col-lg-4 col-md-6 col-6">
+            <div ref={cassandra1} className="col-xl-3 col-lg-4 col-md-6 col-6">
               <h3 className="text-center gallery-headings">
                 Cassandra Dimitrescu
               </h3>
@@ -165,7 +614,7 @@ const FeaturedSection = () => {
                   </Link>
                 </div>
               </div>
-              <div className="featured-item mt-3">
+              <div ref={cassandra2} className="featured-item mt-3">
                 <Image
                   src={Cassandra2}
                   loading="lazy"
@@ -183,7 +632,7 @@ const FeaturedSection = () => {
                   </Link>
                 </div>
               </div>
-              <div className="featured-item mt-3">
+              <div ref={cassandra3} className="featured-item mt-3">
                 <Image
                   src={Cassandra3}
                   loading="lazy"
@@ -201,7 +650,7 @@ const FeaturedSection = () => {
                   </Link>
                 </div>
               </div>
-              <div className="featured-item mt-3">
+              <div ref={cassandra4} className="featured-item mt-3">
                 <Image
                   src={Cassandra4}
                   loading="lazy"
@@ -219,7 +668,7 @@ const FeaturedSection = () => {
                   </Link>
                 </div>
               </div>
-              <div className="featured-item mt-3">
+              <div ref={cassandra5} className="featured-item mt-3">
                 <Image
                   src={Cassandra5}
                   loading="lazy"
@@ -238,7 +687,7 @@ const FeaturedSection = () => {
                 </div>
               </div>
             </div>
-            <div className="col-xl-3 col-lg-4 col-md-6 col-6">
+            <div ref={daniela1} className="col-xl-3 col-lg-4 col-md-6 col-6">
               <h3 className="text-center gallery-headings">
                 Daniela Dimitrescu
               </h3>
@@ -260,7 +709,7 @@ const FeaturedSection = () => {
                   </Link>
                 </div>
               </div>
-              <div className="featured-item mt-3">
+              <div ref={daniela2} className="featured-item mt-3">
                 <Image
                   src={Daniela2}
                   loading="lazy"
@@ -278,7 +727,7 @@ const FeaturedSection = () => {
                   </Link>
                 </div>
               </div>
-              <div className="featured-item mt-3">
+              <div ref={daniela3} className="featured-item mt-3">
                 <Image
                   src={Daniela3}
                   loading="lazy"
@@ -296,7 +745,7 @@ const FeaturedSection = () => {
                   </Link>
                 </div>
               </div>
-              <div className="featured-item mt-3">
+              <div ref={daniela4} className="featured-item mt-3">
                 <Image
                   src={Daniela4}
                   loading="lazy"
@@ -314,7 +763,7 @@ const FeaturedSection = () => {
                   </Link>
                 </div>
               </div>
-              <div className="featured-item mt-3">
+              <div ref={daniela5} className="featured-item mt-3">
                 <Image
                   src={Daniela5}
                   loading="lazy"

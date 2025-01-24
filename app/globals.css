@@ -810,6 +810,12 @@ a:hover {
   border-radius: 10px !important;
 }
 
+@media (min-width: 315px) and (max-width: 438px) {
+  .bela-ai {
+    margin-top: 2.2rem !important;
+  }
+}
+
 @media (min-width: 289px) and (max-width: 419px) {
   .silver-dress {
     margin-bottom: 2.2rem;
@@ -1199,14 +1205,6 @@ a:hover {
   font-style: italic;
 }
 
-#ai-characters {
-  width: 100%;
-  max-width: 100vw;
-  white-space: nowrap;
-  overflow: hidden;
-  position: relative;
-}
-
 @media screen and (max-width: 768px) {
 
   .castleText,
@@ -1281,6 +1279,10 @@ a:hover {
 
 .img4 {
   z-index: 4;
+}
+
+#ai-characters, #featured {
+  overflow: hidden;
 }
 
 ::-webkit-scrollbar {
