@@ -1,5 +1,10 @@
 @import url(https://fonts.googleapis.com/css2?family=Pacifico&family=Playball&family=Sacramento&family=UnifrakturMaguntia&display=swap);
 
+@font-face {
+  font-family: Krooner;
+  src: url(/fonts/krooner.ttf);
+}
+
 body {
   overflow-x: hidden;
 }
@@ -48,10 +53,6 @@ a {
   color: var(--color-primary) !important;
 }
 
-a:hover {
-  color: #8b754d !important;
-}
-
 .nav-heading {
   font-family: UnifrakturMaguntia, cursive !important;
 }
@@ -73,8 +74,7 @@ a:hover {
   font-size: 40px;
 }
 
-.page-header .cta-btn,
-.see-more .btn-see-more {
+.page-header .cta-btn {
   font-family: var(--font-primary) !important;
   font-weight: 400 !important;
   font-size: 14px !important;
@@ -88,8 +88,7 @@ a:hover {
   background: var(--color-primary) !important;
 }
 
-.page-header .cta-btn:hover,
-.see-more .btn-see-more:hover {
+.page-header .cta-btn:hover {
   background: #665433 !important;
 }
 
@@ -933,8 +932,10 @@ a:hover {
   }
 }
 
-.silent-thirst {
-  margin-top: 2.4rem !important;
+@media (min-width: 620px) and (max-width: 1615px) {
+  .silent-thirst {
+    margin-top: 2.4rem !important;
+  }
 }
 
 @media (min-width: 1199px) and (max-width: 1352px) {
@@ -1118,6 +1119,140 @@ a:hover {
   font-size: 13px !important;
 }
 
+.see-more {
+  margin-top: 8rem !important;
+}
+
+.textcontainer {
+  height: 200px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.exploretext {
+  text-decoration: none !important;
+  font-family: Krooner !important;
+  font-size: 120px !important;
+  color: white !important;
+  overflow: hidden !important;
+}
+
+.exploretext:hover .letter,
+.exploretext.play .letter {
+  transform: translateY(-100%);
+}
+
+.exploretext .block:last-child {
+  color: #ceb88f !important;
+}
+
+.exploretext .letter {
+  display: inline-block !important;
+  transition: transform 0.6s cubic-bezier(0.76, 0, 0.024, 1) !important;
+}
+
+.letter:nth-child(1) {
+  transition-delay: 0s !important;
+}
+
+.letter:nth-child(2) {
+  transition-delay: 0.03s !important;
+}
+
+.letter:nth-child(3) {
+  transition-delay: 0.06s !important;
+}
+
+.letter:nth-child(4) {
+  transition-delay: 0.09s !important;
+}
+
+.letter:nth-child(5) {
+  transition-delay: 0.12s !important;
+}
+
+.letter:nth-child(6) {
+  transition-delay: 0.15s !important;
+}
+
+.letter:nth-child(7) {
+  transition-delay: 0.18s !important;
+}
+
+.letter:nth-child(8) {
+  transition-delay: 0.21s !important;
+}
+
+.letter:nth-child(9) {
+  transition-delay: 0.24s !important;
+}
+
+.letter:nth-child(10) {
+  transition-delay: 0.27s !important;
+}
+
+.letter:nth-child(11) {
+  transition-delay: 0.3s !important;
+}
+
+.letter:nth-child(12) {
+  transition-delay: 0.33s !important;
+}
+
+.letter:nth-child(13) {
+  transition-delay: 0.36s !important;
+}
+
+.letter:nth-child(14) {
+  transition-delay: 0.39s !important;
+}
+
+.letter:nth-child(15) {
+  transition-delay: 0.42s !important;
+}
+
+.letter:nth-child(16) {
+  transition-delay: 0.45s !important;
+}
+
+.letter:nth-child(17) {
+  transition-delay: 0.48s !important;
+}
+
+.letter:nth-child(18) {
+  transition-delay: 0.51s !important;
+}
+
+.letter:nth-child(19) {
+  transition-delay: 0.54s !important;
+}
+
+.letter:nth-child(20) {
+  transition-delay: 0.57s !important;
+}
+
+.letter:nth-child(21) {
+  transition-delay: 0.6s !important;
+}
+
+.letter:nth-child(22) {
+  transition-delay: 0.63s !important;
+}
+
+.letter:nth-child(23) {
+  transition-delay: 0.66s !important;
+}
+
+.letter:nth-child(24) {
+  transition-delay: 0.69s !important;
+}
+
+.letter:nth-child(25) {
+  transition-delay: 0.72s !important;
+}
+
 .container-fluid {
   max-width: 100%;
 }
@@ -1281,7 +1416,8 @@ a:hover {
   z-index: 4;
 }
 
-#ai-characters, #featured {
+#ai-characters,
+#featured {
   overflow: hidden;
 }
 

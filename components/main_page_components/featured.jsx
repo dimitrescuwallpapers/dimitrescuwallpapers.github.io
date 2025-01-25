@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Bela1 from "@/img/gallery/Bela-Dimitrescu/Featured/Bela-1.jpg";
@@ -26,6 +27,39 @@ gsap.registerPlugin(useGSAP);
 gsap.registerPlugin(ScrollTrigger);
 
 const FeaturedSection = () => {
+  useEffect(() => {
+    let elements = document.querySelectorAll(".exploretext");
+
+    elements.forEach((element) => {
+      let innerText = element.getAttribute("data-text") || element.innerText;
+      element.setAttribute("data-text", innerText);
+      element.innerHTML = "";
+
+      let textContainer = document.createElement("div");
+      textContainer.classList.add("block");
+
+      for (let letter of innerText) {
+        let span = document.createElement("span");
+        span.innerText = letter.trim() === "" ? "\xa0" : letter;
+        span.classList.add("letter");
+        textContainer.appendChild(span);
+      }
+
+      element.appendChild(textContainer);
+      element.appendChild(textContainer.cloneNode(true));
+    });
+
+    elements.forEach((element) => {
+      element.addEventListener("mouseover", () => {
+        element.classList.add("play");
+      });
+
+      element.addEventListener("mouseleave", () => {
+        element.classList.remove("play");
+      });
+    });
+  }, []);
+
   const featuredtextRef = useRef(null);
   const bela1 = useRef(null);
   const cassandra1 = useRef(null);
@@ -785,8 +819,8 @@ const FeaturedSection = () => {
           </div>
         </div>
       </section>
-      <div className="see-more mt-4 text-center">
-        <Link href="/gallery" className="btn-see-more mx-auto">
+      <div className="see-more text-center textcontainer">
+        <Link href="/gallery" className="exploretext mx-auto">
           Explore our photo gallery
         </Link>
       </div>
