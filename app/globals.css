@@ -1134,14 +1134,24 @@ a {
 .exploretext {
   text-decoration: none !important;
   font-family: Krooner !important;
-  font-size: 120px !important;
+  font-size: 7.5rem !important;
   color: white !important;
   overflow: hidden !important;
 }
 
-.exploretext:hover .letter,
-.exploretext.play .letter {
-  transform: translateY(-100%);
+@media screen and (max-width: 426px) {
+  .exploretext {
+    font-size: 3.5rem !important;
+  }
+
+  .textcontainer {
+    height: 90px !important;
+  }
+
+  .see-more {
+    margin-top: 5rem !important;
+    margin-bottom: 5rem !important;
+  }
 }
 
 .exploretext .block:last-child {

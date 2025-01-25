@@ -49,6 +49,8 @@ const FeaturedSection = () => {
       element.appendChild(textContainer.cloneNode(true));
     });
 
+    let mq = gsap.matchMedia();
+
     gsap.fromTo(
       ".exploretext .letter",
       { y: "0%" },
@@ -66,6 +68,27 @@ const FeaturedSection = () => {
         },
       }
     );
+
+    mq.add("(max-width: 991px)", () => {
+      gsap.fromTo(
+        ".exploretext .letter",
+        { y: "0%" },
+        {
+          y: "-100%",
+          duration: 0.6,
+          ease: "cubic-bezier(0.76, 0, 0.024, 1)",
+          stagger: 0.03,
+          scrollTrigger: {
+            trigger: ".textcontainer",
+            start: "top 5%",
+            end: "top 5%",
+            toggleActions: "play none none none",
+            markers: true,
+            scrub: true,
+          },
+        }
+      );
+    });
 
     return () => {
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
