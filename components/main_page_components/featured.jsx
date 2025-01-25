@@ -49,15 +49,27 @@ const FeaturedSection = () => {
       element.appendChild(textContainer.cloneNode(true));
     });
 
-    elements.forEach((element) => {
-      element.addEventListener("mouseover", () => {
-        element.classList.add("play");
-      });
+    gsap.fromTo(
+      ".exploretext .letter",
+      { y: "0%" },
+      {
+        y: "-100%",
+        duration: 0.6,
+        ease: "cubic-bezier(0.76, 0, 0.024, 1)",
+        stagger: 0.03,
+        scrollTrigger: {
+          trigger: ".textcontainer",
+          start: "top 70%",
+          end: "top 70%",
+          toggleActions: "play none none none",
+          scrub: true,
+        },
+      }
+    );
 
-      element.addEventListener("mouseleave", () => {
-        element.classList.remove("play");
-      });
-    });
+    return () => {
+      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+    };
   }, []);
 
   const featuredtextRef = useRef(null);
