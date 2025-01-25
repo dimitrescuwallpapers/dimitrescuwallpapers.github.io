@@ -61,8 +61,8 @@ const FeaturedSection = () => {
         stagger: 0.03,
         scrollTrigger: {
           trigger: ".textcontainer",
-          start: "top 70%",
-          end: "top 70%",
+          start: "top 65%",
+          end: "top 65%",
           toggleActions: "play none none none",
           scrub: true,
         },
@@ -83,7 +83,6 @@ const FeaturedSection = () => {
             start: "top 5%",
             end: "top 5%",
             toggleActions: "play none none none",
-            markers: true,
             scrub: true,
           },
         }
@@ -854,7 +853,7 @@ const FeaturedSection = () => {
           </div>
         </div>
       </section>
-      <div className="see-more text-center textcontainer">
+      <div className="text-center textcontainer">
         <Link href="/gallery" className="exploretext mx-auto">
           Explore our photo gallery
         </Link>

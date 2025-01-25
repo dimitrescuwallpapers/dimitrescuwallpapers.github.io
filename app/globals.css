@@ -38,6 +38,45 @@ body {
   background-color: #000 !important;
 }
 
+::-webkit-scrollbar {
+  width: 12px !important;
+}
+
+::-webkit-scrollbar-track {
+  background: #000 !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#8b754d, #ceb88f, #8b754d) !important;
+  border-radius: 10px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(#4a3e26, #ceb88f, #4a3e26) !important;
+  border-radius: 10px !important;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain
+}
+
+.lenis.lenis-stopped {
+  overflow: clip
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none
+}
+
 .section-header h2,
 h1,
 h2,
@@ -896,90 +935,6 @@ a {
   }
 }
 
-@media (min-width: 694px) and (max-width: 765px) {
-  .forbidden-blood {
-    margin-top: 2.4rem !important;
-  }
-}
-
-@media (min-width: 376px) and (max-width: 437px) {
-  .forbidden-blood {
-    margin-top: 2.3rem !important;
-  }
-}
-
-@media (max-width: 343px) {
-  .chosen-love {
-    margin-top: 2.2rem !important;
-  }
-}
-
-@media (min-width: 245px) and (max-width: 262px) {
-  .chosen-love {
-    margin-top: 0 !important;
-  }
-}
-
-@media (min-width: 245px) and (max-width: 320px) {
-  .nether-love {
-    margin-top: 2.3rem !important;
-  }
-}
-
-@media (min-width: 620px) and (max-width: 764px) {
-  .silent-thirst {
-    margin-top: 2.8rem !important;
-  }
-}
-
-@media (min-width: 620px) and (max-width: 1615px) {
-  .silent-thirst {
-    margin-top: 2.4rem !important;
-  }
-}
-
-@media (min-width: 1199px) and (max-width: 1352px) {
-  .silent-thirst {
-    margin-top: 0 !important;
-  }
-}
-
-@media (min-width: 992px) and (max-width: 1352px) {
-  .silent-thirst {
-    margin-top: 0 !important;
-  }
-}
-
-@media (min-width: 765px) and (max-width: 991px) {
-  .silent-thirst {
-    margin-top: 0.4rem !important;
-  }
-}
-
-@media (min-width: 437px) and (max-width: 620px) {
-  .silent-thirst {
-    margin-top: 0 !important;
-  }
-}
-
-@media (min-width: 1016px) and (max-width: 1200px) {
-  .silent-thirst {
-    margin-top: 2.6rem !important;
-  }
-}
-
-@media (min-width: 244px) and (max-width: 437px) {
-  .silent-thirst {
-    margin-top: 2.2rem !important;
-  }
-}
-
-@media (max-width: 244px) {
-  .silent-thirst {
-    margin-top: 0 !important;
-  }
-}
-
 @media (min-width: 1px) and (max-width: 769px) {
   .gallery {
     margin-left: 6.5% !important;
@@ -1119,11 +1074,15 @@ a {
   font-size: 13px !important;
 }
 
-.see-more {
-  margin-top: 8rem !important;
+#ai-characters,
+#featured {
+  overflow: hidden;
 }
 
+/* Explore Text */
+
 .textcontainer {
+  margin-top: 8rem !important;
   height: 200px !important;
   display: flex;
   flex-direction: column;
@@ -1146,9 +1105,6 @@ a {
 
   .textcontainer {
     height: 90px !important;
-  }
-
-  .see-more {
     margin-top: 5rem !important;
     margin-bottom: 5rem !important;
   }
@@ -1266,6 +1222,8 @@ a {
 .container-fluid {
   max-width: 100%;
 }
+
+/* Headings */
 
 .castleText,
 .featuredText,
@@ -1394,6 +1352,8 @@ a {
   }
 }
 
+/* Castle Section */
+
 .sticky-featured {
   position: sticky;
   top: 14%;
@@ -1426,46 +1386,32 @@ a {
   z-index: 4;
 }
 
-#ai-characters,
-#featured {
+/* Story Section */
+
+#stories {
   overflow: hidden;
 }
 
-::-webkit-scrollbar {
-  width: 12px !important;
+.horizontal-sliders {
+  display: flex;
+  flex-wrap: no-wrap;
+  width: 165%;
+  overflow-x: hidden;
 }
 
-::-webkit-scrollbar-track {
-  background: #000 !important;
+.story-slide {
+  width: 80%;
+  padding-left: 4rem;
+  padding-top: 6rem;
 }
 
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(#8b754d, #ceb88f, #8b754d) !important;
-  border-radius: 10px !important;
-}
+@media screen and (max-width: 768px) {
+  .horizontal-sliders {
+    width: 500%;
+  }
 
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(#4a3e26, #ceb88f, #4a3e26) !important;
-  border-radius: 10px !important;
-}
-
-html.lenis,
-html.lenis body {
-  height: auto
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain
-}
-
-.lenis.lenis-stopped {
-  overflow: clip
-}
-
-.lenis.lenis-smooth iframe {
-  pointer-events: none
+  .story-slide {
+    width: 100%;
+    padding-top: 8rem;
+  }
 }
