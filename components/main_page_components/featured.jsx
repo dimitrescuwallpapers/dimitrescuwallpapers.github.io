@@ -200,12 +200,12 @@ const FeaturedSection = () => {
 
     mm.add("(max-width: 991px)", () => {
       gsap.from(bela1.current, {
-        x: "-900%",
+        x: "-100%",
         duration: 1,
         ease: "power3.out",
         scrollTrigger: {
           trigger: bela1.current,
-          start: "top 70%",
+          start: "top 100%",
           end: "top -10%",
           scrub: 2,
         },
@@ -214,12 +214,12 @@ const FeaturedSection = () => {
 
     mm.add("(max-width: 991px)", () => {
       gsap.from(bela2.current, {
-        x: "-900%",
+        x: "-100%",
         duration: 1,
         ease: "power3.out",
         scrollTrigger: {
           trigger: bela2.current,
-          start: "top 70%",
+          start: "top 100%",
           end: "top -10%",
           scrub: 2,
         },
@@ -228,12 +228,12 @@ const FeaturedSection = () => {
 
     mm.add("(max-width: 991px)", () => {
       gsap.from(bela3.current, {
-        x: "-900%",
+        x: "-100%",
         duration: 1,
         ease: "power3.out",
         scrollTrigger: {
           trigger: bela3.current,
-          start: "top 70%",
+          start: "top 100%",
           end: "top -10%",
           scrub: 2,
         },
@@ -242,12 +242,12 @@ const FeaturedSection = () => {
 
     mm.add("(max-width: 991px)", () => {
       gsap.from(bela4.current, {
-        x: "-900%",
+        x: "-100%",
         duration: 1,
         ease: "power3.out",
         scrollTrigger: {
           trigger: bela4.current,
-          start: "top 70%",
+          start: "top 100%",
           end: "top -10%",
           scrub: 2,
         },
@@ -256,12 +256,12 @@ const FeaturedSection = () => {
 
     mm.add("(max-width: 991px)", () => {
       gsap.from(bela5.current, {
-        x: "-900%",
+        x: "-100%",
         duration: 1,
         ease: "power3.out",
         scrollTrigger: {
           trigger: bela5.current,
-          start: "top 70%",
+          start: "top 100%",
           end: "top -10%",
           scrub: 2,
         },
@@ -344,12 +344,12 @@ const FeaturedSection = () => {
 
     mm.add("(max-width: 991px)", () => {
       gsap.from(cassandra1.current, {
-        x: "900%",
+        x: "100%",
         duration: 1,
         ease: "power3.out",
         scrollTrigger: {
           trigger: cassandra1.current,
-          start: "top 70%",
+          start: "top 100%",
           end: "top -10%",
           scrub: 2,
         },
@@ -358,12 +358,12 @@ const FeaturedSection = () => {
 
     mm.add("(max-width: 991px)", () => {
       gsap.from(cassandra2.current, {
-        x: "900%",
+        x: "100%",
         duration: 1,
         ease: "power3.out",
         scrollTrigger: {
           trigger: cassandra2.current,
-          start: "top 70%",
+          start: "top 100%",
           end: "top -10%",
           scrub: 2,
         },
@@ -372,12 +372,12 @@ const FeaturedSection = () => {
 
     mm.add("(max-width: 991px)", () => {
       gsap.from(cassandra3.current, {
-        x: "900%",
+        x: "100%",
         duration: 1,
         ease: "power3.out",
         scrollTrigger: {
           trigger: cassandra3.current,
-          start: "top 70%",
+          start: "top 100%",
           end: "top -10%",
           scrub: 2,
         },
@@ -386,12 +386,12 @@ const FeaturedSection = () => {
 
     mm.add("(max-width: 991px)", () => {
       gsap.from(cassandra4.current, {
-        x: "900%",
+        x: "100%",
         duration: 1,
         ease: "power3.out",
         scrollTrigger: {
           trigger: cassandra4.current,
-          start: "top 70%",
+          start: "top 100%",
           end: "top -10%",
           scrub: 2,
         },
@@ -400,12 +400,12 @@ const FeaturedSection = () => {
 
     mm.add("(max-width: 991px)", () => {
       gsap.from(cassandra5.current, {
-        x: "900%",
+        x: "100%",
         duration: 1,
         ease: "power3.out",
         scrollTrigger: {
           trigger: cassandra5.current,
-          start: "top 70%",
+          start: "top 100%",
           end: "top -10%",
           scrub: 2,
         },
@@ -493,7 +493,7 @@ const FeaturedSection = () => {
         ease: "power3.out",
         scrollTrigger: {
           trigger: daniela1.current,
-          start: "top 70%",
+          start: "top 100%",
           end: "top -10%",
           scrub: 2,
         },
@@ -507,7 +507,7 @@ const FeaturedSection = () => {
         ease: "power3.out",
         scrollTrigger: {
           trigger: daniela2.current,
-          start: "top 70%",
+          start: "top 100%",
           end: "top -10%",
           scrub: 2,
         },
@@ -521,7 +521,7 @@ const FeaturedSection = () => {
         ease: "power3.out",
         scrollTrigger: {
           trigger: daniela3.current,
-          start: "top 70%",
+          start: "top 100%",
           end: "top -10%",
           scrub: 2,
         },
@@ -535,7 +535,7 @@ const FeaturedSection = () => {
         ease: "power3.out",
         scrollTrigger: {
           trigger: daniela4.current,
-          start: "top 70%",
+          start: "top 100%",
           end: "top -10%",
           scrub: 2,
         },
@@ -549,7 +549,7 @@ const FeaturedSection = () => {
         ease: "power3.out",
         scrollTrigger: {
           trigger: daniela5.current,
-          start: "top 70%",
+          start: "top 100%",
           end: "top -10%",
           scrub: 2,
         },

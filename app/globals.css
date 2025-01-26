@@ -1411,11 +1411,12 @@ a {
 
 @media screen and (max-width: 768px) {
   .horizontal-sliders {
-    width: 500%;
+    width: 550%;
   }
 
   .firststory {
-    margin-left: 0;
+    margin-left: 0px;
+    padding-left: 3rem;
   }
 
   .story-slide {

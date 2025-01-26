@@ -1,6 +1,10 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Preloader = ({ images = [] }) => {
   const [isPreloaderVisible, setPreloaderVisible] = useState(true);
@@ -20,6 +24,7 @@ const Preloader = ({ images = [] }) => {
         preloaderElement.classList.add("start-animations");
         setTimeout(() => {
           setPreloaderVisible(false);
+          ScrollTrigger.refresh();
         }, 600);
       }, 700);
 

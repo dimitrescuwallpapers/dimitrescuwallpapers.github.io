@@ -51,8 +51,8 @@ const AiCharacters = () => {
         ease: "power3.out",
         scrollTrigger: {
           trigger: ".bela-ai",
-          start: "top 80%",
-          end: "top 30%",
+          start: "top 95%",
+          end: "top 60%",
           scrub: 5,
         },
       });
@@ -75,12 +75,12 @@ const AiCharacters = () => {
     mm.add("(max-width: 991px)", () => {
       gsap.from(cassandra.current, {
         scale: 0.3,
-        duration: 0.7,
+        duration: 1,
         ease: "power3.out",
         scrollTrigger: {
           trigger: ".cassandra-ai",
-          start: "top 80%",
-          end: "top 30%",
+          start: "top 95%",
+          end: "top 60%",
           scrub: 5,
         },
       });
@@ -108,7 +108,7 @@ const AiCharacters = () => {
         scrollTrigger: {
           trigger: ".daniela-ai",
           start: "top 100%",
-          end: "top 80%",
+          end: "top 90%",
           scrub: 5,
         },
       });
