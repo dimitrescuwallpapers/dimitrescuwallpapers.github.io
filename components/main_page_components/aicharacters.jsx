@@ -32,7 +32,7 @@ const AiCharacters = () => {
 
     mm.add("(min-width: 991px)", () => {
       gsap.from(bela.current, {
-        x: "-60%",
+        scale: 0.5,
         duration: 0.1,
         ease: "power1.out",
         scrollTrigger: {
@@ -46,70 +46,70 @@ const AiCharacters = () => {
 
     mm.add("(max-width: 991px)", () => {
       gsap.from(bela.current, {
-        x: "-900%",
+        scale: 0.3,
         duration: 0.7,
         ease: "power3.out",
         scrollTrigger: {
           trigger: ".bela-ai",
-          start: "top 0%",
-          end: "top 40%",
-          scrub: 5,
-        },
-      });
-    });
-
-    mm.add("(min-width: 991px)", () => {
-      gsap.from(cassandra.current, {
-        y: "20%",
-        duration: 0.1,
-        ease: "power1.out",
-        scrollTrigger: {
-          trigger: ".cassandra-ai",
-          start: "top 100%",
-          end: "top 0%",
-          scrub: 1,
-        },
-      });
-    });
-
-    mm.add("(max-width: 991px)", () => {
-      gsap.from(cassandra.current, {
-        x: "900%",
-        duration: 10,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".cassandra-ai",
-          start: "top 0%",
-          end: "top 40%",
-          scrub: 5,
-        },
-      });
-    });
-
-    mm.add("(min-width: 991px)", () => {
-      gsap.from(daniela.current, {
-        x: "60%",
-        duration: 0.1,
-        ease: "power1.out",
-        scrollTrigger: {
-          trigger: ".daniela-ai",
-          start: "top 100%",
-          end: "top 0%",
-          scrub: 1,
-        },
-      });
-    });
-
-    mm.add("(max-width: 991px)", () => {
-      gsap.from(daniela.current, {
-        y: "80%",
-        duration: 0.5,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".daniela-ai",
-          start: "top 85%",
+          start: "top 80%",
           end: "top 30%",
+          scrub: 5,
+        },
+      });
+    });
+
+    mm.add("(min-width: 991px)", () => {
+      gsap.from(cassandra.current, {
+        scale: 0.5,
+        duration: 0.1,
+        ease: "power1.out",
+        scrollTrigger: {
+          trigger: ".cassandra-ai",
+          start: "top 100%",
+          end: "top 0%",
           scrub: 1,
+        },
+      });
+    });
+
+    mm.add("(max-width: 991px)", () => {
+      gsap.from(cassandra.current, {
+        scale: 0.3,
+        duration: 0.7,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".cassandra-ai",
+          start: "top 80%",
+          end: "top 30%",
+          scrub: 5,
+        },
+      });
+    });
+
+    mm.add("(min-width: 991px)", () => {
+      gsap.from(daniela.current, {
+        scale: 0.5,
+        duration: 0.1,
+        ease: "power1.out",
+        scrollTrigger: {
+          trigger: ".daniela-ai",
+          start: "top 100%",
+          end: "top 0%",
+          scrub: 1,
+        },
+      });
+    });
+
+    mm.add("(max-width: 991px)", () => {
+      gsap.from(daniela.current, {
+        scale: 0.3,
+        duration: 0.7,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".daniela-ai",
+          start: "top 100%",
+          end: "top 80%",
+          scrub: 5,
         },
       });
     });

@@ -50,7 +50,7 @@ const StoriesSection = () => {
         <h1 ref={storiesTextRef}>Stories</h1>
       </div>
       <div className="horizontal-sliders">
-        <div className="story-slide">
+        <div className="firststory story-slide">
           <h3 className="text-center gallery-headings">
             A Haunting Love
             <br />
