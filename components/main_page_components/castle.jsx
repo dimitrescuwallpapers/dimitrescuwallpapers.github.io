@@ -26,6 +26,16 @@ const CastleDimitrescuSection = () => {
   const castletextRef = useRef(null);
 
   useGSAP(() => {
+    gsap.to(castletextRef.current, {
+      x: "-150%",
+      scrollTrigger: {
+        trigger: ".castleText",
+        start: "top 100%",
+        end: "top -150%",
+        scrub: 2,
+      },
+    });
+
     gsap.to(img1.current, {
       scale: 0.9,
       rotate: 8,
@@ -66,16 +76,6 @@ const CastleDimitrescuSection = () => {
         trigger: img4div.current,
         start: "top 30%",
         end: "top 0%",
-        scrub: 2,
-      },
-    });
-
-    gsap.to(castletextRef.current, {
-      x: "-150%",
-      scrollTrigger: {
-        trigger: ".castleText",
-        start: "top 100%",
-        end: "top -150%",
         scrub: 2,
       },
     });

@@ -9,6 +9,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Videos = () => {
   const previewsTextRef = useRef(null);
+  const video1 = useRef(null);
+  const video2 = useRef(null);
 
   useGSAP(() => {
     gsap.to(previewsTextRef.current, {
@@ -17,6 +19,30 @@ const Videos = () => {
         trigger: ".previewsText",
         start: "top 100%",
         end: "top -150%",
+        scrub: 2,
+      },
+    });
+
+    gsap.from(video1.current, {
+      x: "-50%",
+      y: "-350",
+      scale: 1,
+      scrollTrigger: {
+        trigger: video1.current,
+        start: "top 100%",
+        end: "top 0%",
+        scrub: 2,
+      },
+    });
+
+    gsap.from(video2.current, {
+      x: "50%",
+      y: "350",
+      scale: 1,
+      scrollTrigger: {
+        trigger: video2.current,
+        start: "top 200%",
+        end: "top 90%",
         scrub: 2,
       },
     });
@@ -115,37 +141,46 @@ const Videos = () => {
   }, []);
 
   return (
-    <>
+    <div id="previews">
       <div className="container-fluid">
         <div className="previewsText">
           <h1 ref={previewsTextRef}>Previews</h1>
         </div>
       </div>
-      <div className="d-flex justify-content-center mt-5">
-        <div
-          id="video1"
-          data-video-id={video1Id}
-          style={{
-            width: "1230px",
-            height: "691px",
-          }}
-        ></div>
+      <div ref={video1}>
+        <div className="container-fluid">
+          <h2 className="text-center featured-heading mb-5 mt-5">Mods Video</h2>
+        </div>
+        <div className="d-flex justify-content-center mt-5">
+          <div
+            id="video1"
+            data-video-id={video1Id}
+            style={{
+              width: "1230px",
+              height: "691px",
+            }}
+          ></div>
+        </div>
       </div>
 
-      <div className="container-fluid">
-        <h2 className="text-center featured-heading mb-5 mt-5">Music Video</h2>
+      <div ref={video2}>
+        <div className="container-fluid">
+          <h2 className="text-center featured-heading mb-5 mt-5">
+            Music Video
+          </h2>
+        </div>
+        <div className="d-flex justify-content-center mt-5">
+          <div
+            id="video2"
+            data-video-id={video2Id}
+            style={{
+              width: "1230px",
+              height: "691px",
+            }}
+          ></div>
+        </div>
       </div>
-      <div className="d-flex justify-content-center mt-5">
-        <div
-          id="video2"
-          data-video-id={video2Id}
-          style={{
-            width: "1230px",
-            height: "691px",
-          }}
-        ></div>
-      </div>
-    </>
+    </div>
   );
 };
 

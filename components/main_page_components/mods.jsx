@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import Image from "next/image";
 import EmpressDaughters from "@/img/mods/empress-daughters.webp";
 import ElegantDaughters from "@/img/mods/elegant-daughters.webp";
@@ -21,6 +20,16 @@ gsap.registerPlugin(useGSAP);
 gsap.registerPlugin(ScrollTrigger);
 const ModsSection = () => {
   const modstextRef = useRef(null);
+  const empressdaughters = useRef(null);
+  const elegantdaughters = useRef(null);
+  const demonicdaughters = useRef(null);
+  const ghostlydaughers = useRef(null);
+  const longhairsfordaughters = useRef(null);
+  const enchanteddaughters = useRef(null);
+  const scythefordaughters = useRef(null);
+  const belaOverCassandraAndDaniela = useRef(null);
+  const cassandraOverBelaAndDaniela = useRef(null);
+  const danielaOverBelaAndCassandra = useRef(null);
 
   useGSAP(() => {
     gsap.to(modstextRef.current, {
@@ -29,6 +38,136 @@ const ModsSection = () => {
         trigger: ".modsText",
         start: "top 100%",
         end: "top -150%",
+        scrub: 2,
+      },
+    });
+
+    gsap.from(empressdaughters.current, {
+      x: "-100%",
+      y: "-350",
+      scale: 0.5,
+      duration: 1,
+      scrollTrigger: {
+        trigger: empressdaughters.current,
+        start: "top 100%",
+        end: "top 0",
+        scrub: 2,
+      },
+    });
+
+    gsap.from(elegantdaughters.current, {
+      x: "100%",
+      y: "-350",
+      scale: 0.5,
+      duration: 1,
+      scrollTrigger: {
+        trigger: elegantdaughters.current,
+        start: "top 100%",
+        end: "top 0",
+        scrub: 2,
+      },
+    });
+
+    gsap.from(demonicdaughters.current, {
+      x: "-100%",
+      y: "350",
+      scale: 0.5,
+      duration: 1,
+      scrollTrigger: {
+        trigger: demonicdaughters.current,
+        start: "top 200%",
+        end: "top 80%",
+        scrub: 2,
+      },
+    });
+
+    gsap.from(ghostlydaughers.current, {
+      x: "100%",
+      y: "350",
+      scale: 0.5,
+      duration: 1,
+      scrollTrigger: {
+        trigger: ghostlydaughers.current,
+        start: "top 200%",
+        end: "top 80%",
+        scrub: 2,
+      },
+    });
+
+    gsap.from(longhairsfordaughters.current, {
+      x: "-100%",
+      y: "350",
+      scale: 0.5,
+      duration: 1,
+      scrollTrigger: {
+        trigger: longhairsfordaughters.current,
+        start: "top 200%",
+        end: "top 80%",
+        scrub: 2,
+      },
+    });
+
+    gsap.from(enchanteddaughters.current, {
+      x: "100%",
+      y: "350",
+      scale: 0.5,
+      duration: 1,
+      scrollTrigger: {
+        trigger: enchanteddaughters.current,
+        start: "top 200%",
+        end: "top 80%",
+        scrub: 2,
+      },
+    });
+
+    gsap.from(scythefordaughters.current, {
+      x: "-100%",
+      y: "350",
+      scale: 0.5,
+      duration: 1,
+      scrollTrigger: {
+        trigger: scythefordaughters.current,
+        start: "top 200%",
+        end: "top 80%",
+        scrub: 2,
+      },
+    });
+
+    gsap.from(belaOverCassandraAndDaniela.current, {
+      x: "100%",
+      y: "350",
+      scale: 0.5,
+      duration: 1,
+      scrollTrigger: {
+        trigger: belaOverCassandraAndDaniela.current,
+        start: "top 200%",
+        end: "top 80%",
+        scrub: 2,
+      },
+    });
+
+    gsap.from(cassandraOverBelaAndDaniela.current, {
+      x: "-100%",
+      y: "350",
+      scale: 0.5,
+      duration: 1,
+      scrollTrigger: {
+        trigger: cassandraOverBelaAndDaniela.current,
+        start: "top 200%",
+        end: "top 80%",
+        scrub: 2,
+      },
+    });
+
+    gsap.from(danielaOverBelaAndCassandra.current, {
+      x: "100%",
+      y: "350",
+      scale: 0.5,
+      duration: 1,
+      scrollTrigger: {
+        trigger: danielaOverBelaAndCassandra.current,
+        start: "top 200%",
+        end: "top 80%",
         scrub: 2,
       },
     });
@@ -41,7 +180,7 @@ const ModsSection = () => {
           <h1 ref={modstextRef}>My Mods</h1>
         </div>
         <div className="row gy-4 justify-content-center">
-          <div className="col-xl-5 col-lg-6 col-md-6">
+          <div ref={empressdaughters} className="col-xl-5 col-lg-6 col-md-6">
             <h3 className="text-center gallery-headings">Empress Daughters</h3>
             <div className="featured-item">
               <Image
@@ -66,7 +205,7 @@ const ModsSection = () => {
               </div>
             </div>
           </div>
-          <div className="col-xl-5 col-lg-6 col-md-6">
+          <div ref={elegantdaughters} className="col-xl-5 col-lg-6 col-md-6">
             <h3 className="text-center gallery-headings">Elegant Daughters</h3>
             <div className="featured-item">
               <Image
@@ -91,7 +230,7 @@ const ModsSection = () => {
               </div>
             </div>
           </div>
-          <div className="col-xl-5 col-lg-6 col-md-6">
+          <div ref={demonicdaughters} className="col-xl-5 col-lg-6 col-md-6">
             <h3 className="text-center gallery-headings">Demonic Daughters</h3>
             <div className="featured-item">
               <Image
@@ -116,7 +255,7 @@ const ModsSection = () => {
               </div>
             </div>
           </div>
-          <div className="col-xl-5 col-lg-6 col-md-6">
+          <div ref={ghostlydaughers} className="col-xl-5 col-lg-6 col-md-6">
             <h3 className="text-center gallery-headings">Ghostly Daughters</h3>
             <div className="featured-item">
               <Image
@@ -141,7 +280,10 @@ const ModsSection = () => {
               </div>
             </div>
           </div>
-          <div className="col-xl-5 col-lg-6 col-md-6">
+          <div
+            ref={longhairsfordaughters}
+            className="col-xl-5 col-lg-6 col-md-6"
+          >
             <h3 className="text-center gallery-headings">
               Long Hairs For Daughters
             </h3>
@@ -168,7 +310,7 @@ const ModsSection = () => {
               </div>
             </div>
           </div>
-          <div className="col-xl-5 col-lg-6 col-md-6">
+          <div ref={enchanteddaughters} className="col-xl-5 col-lg-6 col-md-6">
             <h3 className="text-center gallery-headings">
               Enchanted Daughters
             </h3>
@@ -195,7 +337,7 @@ const ModsSection = () => {
               </div>
             </div>
           </div>
-          <div className="col-xl-5 col-lg-6 col-md-6">
+          <div ref={scythefordaughters} className="col-xl-5 col-lg-6 col-md-6">
             <h3 className="text-center gallery-headings">
               Scythe For Daughters
             </h3>
@@ -222,7 +364,10 @@ const ModsSection = () => {
               </div>
             </div>
           </div>
-          <div className="col-xl-5 col-lg-6 col-md-6">
+          <div
+            ref={belaOverCassandraAndDaniela}
+            className="col-xl-5 col-lg-6 col-md-6"
+          >
             <h3 className="text-center gallery-headings">
               Bela Dimitrescu Over Cassandra And Daniela
             </h3>
@@ -249,7 +394,10 @@ const ModsSection = () => {
               </div>
             </div>
           </div>
-          <div className="col-xl-5 col-lg-6 col-md-6">
+          <div
+            ref={cassandraOverBelaAndDaniela}
+            className="col-xl-5 col-lg-6 col-md-6"
+          >
             <h3 className="text-center gallery-headings">
               Cassandra Dimitrescu Over Bela And Daniela
             </h3>
@@ -276,7 +424,10 @@ const ModsSection = () => {
               </div>
             </div>
           </div>
-          <div className="col-xl-5 col-lg-6 col-md-6">
+          <div
+            ref={danielaOverBelaAndCassandra}
+            className="col-xl-5 col-lg-6 col-md-6"
+          >
             <h3 className="text-center gallery-headings">
               Daniela Dimitrescu Over Bela And Cassandra
             </h3>

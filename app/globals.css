@@ -1075,8 +1075,114 @@ a {
 }
 
 #ai-characters,
-#featured {
+#featured,
+#mods,
+#previews {
   overflow: hidden;
+}
+
+@media (min-width: 1172px) and (max-width: 1769px) {
+  .haunting-love {
+    margin-bottom: 2.7rem !important;
+  }
+
+  .chosen-love {
+    margin-bottom: 2.7rem !important;
+  }
+
+  .forbidden-blood {
+    margin-bottom: 2.7rem !important;
+  }
+
+  .silent-thirst {
+    margin-bottom: 2.7rem !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1172px) {
+  .haunting-love {
+    margin-bottom: 2.7rem !important;
+  }
+
+  .chosen-love {
+    margin-bottom: 2.7rem !important;
+  }
+
+  .forbidden-blood {
+    margin-bottom: 2.7rem !important;
+  }
+
+  .silent-thirst {
+    margin-bottom: 2.7rem !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1649px) {
+  .haunting-love {
+    margin-bottom: 0rem !important;
+  }
+
+  .chosen-love {
+    margin-bottom: 0rem !important;
+  }
+
+  .forbidden-blood {
+    margin-bottom: 0rem !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1522px) {
+  .silent-thirst {
+    margin-bottom: 13px !important;
+  }
+}
+
+@media screen and (max-width: 1029px) {
+  .haunting-love {
+    margin-bottom: 0.7rem !important;
+  }
+
+  .chosen-love {
+    margin-bottom: 0.7rem !important;
+  }
+
+  .forbidden-blood {
+    margin-bottom: 0.7rem !important;
+  }
+}
+
+@media screen and (max-width: 1029px) {
+  .haunting-love {
+    margin-bottom: 0.7rem !important;
+  }
+
+  .chosen-love {
+    margin-bottom: 0.7rem !important;
+  }
+
+  .forbidden-blood {
+    margin-bottom: 0.7rem !important;
+  }
+}
+
+@media (min-width: 394px) and (max-width: 428px) {
+  .haunting-love {
+    margin-bottom: 2.3rem !important;
+  }
+
+  .chosen-love {
+    margin-bottom: 2.3rem !important;
+  }
+
+  .forbidden-blood {
+    margin-bottom: 2.3rem !important;
+  }
+}
+
+@media (min-width: 362px) and (max-width: 428px) {
+  .silent-thirst {
+    margin-bottom: 2.3rem !important;
+  }
 }
 
 /* Explore Text */
@@ -1362,7 +1468,7 @@ a {
 
 @media screen and (max-width: 768px) {
   .sticky-featured {
-    top: 20%;
+    top: 25%;
   }
 }
 

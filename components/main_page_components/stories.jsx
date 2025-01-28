@@ -51,7 +51,7 @@ const StoriesSection = () => {
       </div>
       <div className="horizontal-sliders">
         <div className="firststory story-slide">
-          <h3 className="text-center gallery-headings">
+          <h3 className="text-center gallery-headings haunting-love">
             A Haunting Love
             <br />
             Daniela Dimitrescu x Male Reader
@@ -80,7 +80,7 @@ const StoriesSection = () => {
           </div>
         </div>
         <div className="story-slide">
-          <h3 className="text-center gallery-headings">
+          <h3 className="text-center gallery-headings chosen-love">
             Chosen Love
             <br />
             Daniela Dimitrescu x Male Reader
@@ -109,7 +109,7 @@ const StoriesSection = () => {
           </div>
         </div>
         <div className="story-slide">
-          <h3 className="text-center gallery-headings">
+          <h3 className="text-center gallery-headings forbidden-blood">
             Forbidden Blood
             <br />
             Daniela Dimitrescu x Male Reader
@@ -138,7 +138,7 @@ const StoriesSection = () => {
           </div>
         </div>
         <div className="story-slide">
-          <h3 className="text-center gallery-headings">
+          <h3 className="text-center gallery-headings silent-thirst">
             Silent Thirst
             <br />
             Bela Dimitrescu x Male Reader
@@ -167,7 +167,7 @@ const StoriesSection = () => {
           </div>
         </div>
         <div className="story-slide">
-          <h3 className="text-center gallery-headings">
+          <h3 className="text-center gallery-headings nether-love">
             Nether Love
             <br />
             Cassandra Dimitrescu x Male Reader
@@ -196,7 +196,7 @@ const StoriesSection = () => {
           </div>
         </div>
         <div className="story-slide">
-          <h3 className="text-center gallery-headings">
+          <h3 className="text-center gallery-headings secret-romance">
             Secret Romance
             <br />
             Cassandra Dimitrescu x Male Reader
