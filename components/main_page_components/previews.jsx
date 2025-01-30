@@ -4,13 +4,19 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import Script from "next/script";
+
 gsap.registerPlugin(useGSAP);
 gsap.registerPlugin(ScrollTrigger);
 
-const Videos = () => {
+const Previews = () => {
   const previewsTextRef = useRef(null);
   const video1 = useRef(null);
   const video2 = useRef(null);
+  const player1Instance = useRef(null);
+  const player2Instance = useRef(null);
+  const video1Id = "CsSbENFf1pQ";
+  const video2Id = "GnnQDgbmapE";
 
   useGSAP(() => {
     gsap.to(previewsTextRef.current, {
@@ -48,11 +54,6 @@ const Videos = () => {
     });
   });
 
-  const video1Id = "CsSbENFf1pQ";
-  const video2Id = "GnnQDgbmapE";
-  const player1Instance = useRef(null);
-  const player2Instance = useRef(null);
-
   const setPlaybackQuality = (player) => {
     if (player && player.setPlaybackQuality) {
       player.setPlaybackQuality("hd1080");
@@ -60,9 +61,7 @@ const Videos = () => {
   };
 
   const initializeYouTubePlayer = (videoId, playerInstance, elementId) => {
-    if (playerInstance.current && playerInstance.current.destroy) {
-      playerInstance.current.destroy();
-    }
+    if (playerInstance.current) return;
 
     if (window.YT && window.YT.Player) {
       playerInstance.current = new YT.Player(elementId, {
@@ -75,8 +74,6 @@ const Videos = () => {
         events: {
           onReady: (event) => {
             setPlaybackQuality(event.target);
-            window.dispatchEvent(new CustomEvent("videoThumbnailLoaded"));
-
             const intervalId = setInterval(() => {
               setPlaybackQuality(event.target);
             }, 2000);
@@ -91,26 +88,20 @@ const Videos = () => {
           },
         },
       });
-    } else {
-      console.error("YouTube API not loaded.");
     }
   };
 
   const loadYouTubeAPI = () => {
-    if (!window.YT) {
-      const scriptTag = document.createElement("script");
-      scriptTag.src = "https://www.youtube.com/iframe_api";
-      const firstScriptTag = document.getElementsByTagName("script")[0];
-      firstScriptTag.parentNode.insertBefore(scriptTag, firstScriptTag);
-
-      window.onYouTubeIframeAPIReady = () => {
-        initializeYouTubePlayer(video1Id, player1Instance, "video1");
-        initializeYouTubePlayer(video2Id, player2Instance, "video2");
-      };
-    } else {
+    if (window.YT) {
       initializeYouTubePlayer(video1Id, player1Instance, "video1");
       initializeYouTubePlayer(video2Id, player2Instance, "video2");
+      return;
     }
+
+    window.onYouTubeIframeAPIReady = () => {
+      initializeYouTubePlayer(video1Id, player1Instance, "video1");
+      initializeYouTubePlayer(video2Id, player2Instance, "video2");
+    };
   };
 
   useEffect(() => {
@@ -127,26 +118,33 @@ const Videos = () => {
         initializeYouTubePlayer(video2Id, player2Instance, "video2");
       });
 
-      if (player1Instance.current && player1Instance.current.destroy) {
+      if (player1Instance.current) {
         clearInterval(player1Instance.current.qualityCheckInterval);
         player1Instance.current.destroy();
+        player1Instance.current = null;
       }
-      if (player2Instance.current && player2Instance.current.destroy) {
+      if (player2Instance.current) {
         clearInterval(player2Instance.current.qualityCheckInterval);
         player2Instance.current.destroy();
+        player2Instance.current = null;
       }
-      player1Instance.current = null;
-      player2Instance.current = null;
     };
   }, []);
 
   return (
     <div id="previews">
+      <Script
+        src="https://www.youtube.com/iframe_api"
+        strategy="lazyOnload"
+        onLoad={loadYouTubeAPI}
+      />
+
       <div className="container-fluid">
         <div className="previewsText">
           <h1 ref={previewsTextRef}>Previews</h1>
         </div>
       </div>
+
       <div ref={video1}>
         <div className="container-fluid">
           <h2 className="text-center featured-heading mb-5 mt-5">Mods Video</h2>
@@ -184,4 +182,4 @@ const Videos = () => {
   );
 };
 
-export default Videos;
+export default Previews;

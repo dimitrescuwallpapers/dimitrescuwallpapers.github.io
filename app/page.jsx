@@ -10,7 +10,7 @@ import CastleDimitrescuSection from "@/components/main_page_components/castle";
 import AiCharacters from "@/components/main_page_components/aicharacters";
 import StoriesSection from "@/components/main_page_components/stories";
 import ModsSection from "@/components/main_page_components/mods";
-import Videos from "@/components/main_page_components/videos";
+import Previews from "@/components/main_page_components/previews";
 
 const twittercardimg = `https://dimitrescuwallpapers.vercel.app${DanielaMain.src}`;
 
@@ -90,7 +90,7 @@ const HomePage = () => {
         <AiCharacters/>
         <StoriesSection />
         <ModsSection/>
-        <Videos />
+        <Previews />
       </main>
       <Footer />
       <ScrollToTopButton />
