@@ -10,6 +10,10 @@ import AutoScrollToTop from "@/components/auto_scroll_to_top";
 import { ReactLenis } from "@/components/lenis";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
+export const metadata = {
+  manifest: "/manifest.json",
+};
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
