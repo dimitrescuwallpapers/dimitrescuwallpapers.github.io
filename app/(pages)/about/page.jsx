@@ -113,7 +113,7 @@ const AboutPage = () => {
                   <i className="pt-3 bi bi-chevron-right" />{" "}
                   <strong>Contact</strong>
                 </li>
-                <p className="py-2">danieladimitrescu1@proton.me</p>
+                <p className="py-2">dexbtho@proton.me</p>
               </div>
             </div>
           </div>

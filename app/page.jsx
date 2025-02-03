@@ -81,15 +81,22 @@ const HomePage = () => {
 
   return (
     <>
+      <style>
+        {`
+          body {
+            overflow: hidden !important;
+          }
+        `}
+      </style>
       <JsonLd item={websiteSchema} />
       <HomeNavbar />
       <Carousel />
       <main id="main">
-        <FeaturedSection/>
+        <FeaturedSection />
         <CastleDimitrescuSection />
-        <AiCharacters/>
+        <AiCharacters />
         <StoriesSection />
-        <ModsSection/>
+        <ModsSection />
         <Previews />
       </main>
       <Footer />
