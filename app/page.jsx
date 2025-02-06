@@ -83,8 +83,8 @@ const HomePage = () => {
     <>
       <style>
         {`
-          body {
-            overflow: hidden !important;
+          ::-webkit-scrollbar {
+            display: none; /* Hides scrollbar */
           }
         `}
       </style>
