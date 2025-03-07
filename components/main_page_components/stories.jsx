@@ -8,13 +8,13 @@ import ForbiddenBlood from "@/img/stories/forbidden-blood.webp";
 import NetherLove from "@/img/stories/nether-love.webp";
 import SilentThirst from "@/img/stories/silent-thirst.webp";
 import SecretRomance from "@/img/stories/secret-romance.webp";
+import BoundByTheNight from "@/img/stories/bound-by-the-night.webp";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(useGSAP);
 gsap.registerPlugin(ScrollTrigger);
-
 const StoriesSection = () => {
   const storiesTextRef = useRef(null);
 
@@ -101,6 +101,35 @@ const StoriesSection = () => {
                 <Image
                   alt="Chosen Love"
                   src={ChosenLove}
+                  className="w-100 h-100 img-fluid"
+                  loading="lazy"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+        <div className="story-slide">
+          <h3 className="text-center gallery-headings chosen-love">
+            Bound By The Night
+            <br />
+            Daniela Dimitrescu x Male Reader
+          </h3>
+          <div className="featured-item">
+            <Image
+              alt="Bound By The Night"
+              src={BoundByTheNight}
+              className="w-100 h-100 img-fluid"
+              loading="lazy"
+            />
+            <div className="align-items-center d-flex justify-content-center featured-links">
+              <a
+                href="https://www.wattpad.com/story/390870565-bound-by-the-night-daniela-dimitrescu-x-male"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Image
+                  alt="Bound By The Night"
+                  src={BoundByTheNight}
                   className="w-100 h-100 img-fluid"
                   loading="lazy"
                 />
