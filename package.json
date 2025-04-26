@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
     "generate-sitemap": "node generate-sitemap.js",
@@ -20,7 +20,7 @@
     "imagesloaded": "^5.0.0",
     "lenis": "^1.1.18",
     "masonry-layout": "^4.2.2",
-    "next": "14.2.14",
+    "next": "^15.3.1",
     "react": "^18",
     "react-dom": "^18",
     "react-schemaorg": "^2.0.0",

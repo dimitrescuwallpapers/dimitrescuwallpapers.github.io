@@ -1,12 +1,7 @@
-import dynamic from "next/dynamic";
 import { JsonLd } from "react-schemaorg";
 import Preloader from "@/components/preloader";
 import CassandraMain from "@/img/gallery/Cassandra-Dimitrescu/Hoody/Portraits/Cassandra-Bride-White.jpg";
-
-const Lightboxandmasonary = dynamic(
-  () => import("@/components/Lightboxandmasonary"),
-  { ssr: false }
-);
+import Lightboxandmasonary from "@/components/LightboxandmasonaryClient";
 
 const githubRepoUrl = `https://api.github.com/repos/dimitrescuwallpapers/Cassandra-Portraits/contents/Portraits/Crown/Bride-Dress-White`;
 const personalAccessToken = process.env.GITHUB_TOKEN;

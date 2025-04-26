@@ -1,12 +1,7 @@
-import dynamic from "next/dynamic";
 import { JsonLd } from "react-schemaorg";
 import Preloader from "@/components/preloader";
 import CassandraMain from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Landscapes/Cassandra-Pink.jpg";
-
-const Lightboxandmasonary = dynamic(
-  () => import("@/components/Lightboxandmasonary"),
-  { ssr: false }
-);
+import Lightboxandmasonary from "@/components/LightboxandmasonaryClient";
 
 const githubRepoUrl = `https://api.github.com/repos/dimitrescuwallpapers/Cassandra-Landscapes/contents/Long-Hairs/Pink-Dress`;
 const personalAccessToken = process.env.GITHUB_TOKEN;

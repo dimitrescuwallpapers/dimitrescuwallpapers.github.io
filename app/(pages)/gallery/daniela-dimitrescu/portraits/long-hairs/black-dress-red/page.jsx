@@ -1,12 +1,7 @@
-import dynamic from "next/dynamic";
 import { JsonLd } from "react-schemaorg";
 import Preloader from "@/components/preloader";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Portraits/Daniela-Black-Red.jpg";
-
-const Lightboxandmasonary = dynamic(
-  () => import("@/components/Lightboxandmasonary"),
-  { ssr: false }
-);
+import Lightboxandmasonary from "@/components/LightboxandmasonaryClient";
 
 const githubRepoUrl = `https://api.github.com/repos/dimitrescuwallpapers/Daniela-Portraits/contents/Portraits/Long-Hairs/Black-Dress-Red`;
 const personalAccessToken = process.env.GITHUB_TOKEN;

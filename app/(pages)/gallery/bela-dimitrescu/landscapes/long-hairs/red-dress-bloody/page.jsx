@@ -1,12 +1,7 @@
-import dynamic from "next/dynamic";
 import { JsonLd } from "react-schemaorg";
 import Preloader from "@/components/preloader";
 import BelaMain from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Landscapes/Bela-Red-Bloody.jpg";
-
-const Lightboxandmasonary = dynamic(
-  () => import("@/components/Lightboxandmasonary"),
-  { ssr: false }
-);
+import Lightboxandmasonary from "@/components/LightboxandmasonaryClient";
 
 const githubRepoUrl = `https://api.github.com/repos/dimitrescuwallpapers/Bela-Landscapes/contents/Long-Hairs/Red-Dress-Bloody`;
 const personalAccessToken = process.env.GITHUB_TOKEN;

@@ -1,12 +1,7 @@
-import dynamic from "next/dynamic";
 import { JsonLd } from "react-schemaorg";
 import Preloader from "@/components/preloader";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Crown/Landscapes/Daniela-Pink.jpg";
-
-const Lightboxandmasonary = dynamic(
-  () => import("@/components/Lightboxandmasonary"),
-  { ssr: false }
-);
+import Lightboxandmasonary from "@/components/LightboxandmasonaryClient";
 
 const githubRepoUrl = `https://api.github.com/repos/dimitrescuwallpapers/Daniela-Landscapes/contents/Crown/Pink-Dress`;
 const personalAccessToken = process.env.GITHUB_TOKEN;
