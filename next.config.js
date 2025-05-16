@@ -13,7 +13,7 @@ const withPWA = require("@ducanh2912/next-pwa").default({
       // Cache all main pages permanently
       {
         urlPattern: /^https:\/\/dimitrescuwallpapers\.vercel\.app\/$/,
-        handler: "CacheFirst",
+        handler: "NetworkFirst",
         options: {
           cacheName: "main-page-cache",
           expiration: {
@@ -28,6 +28,9 @@ const withPWA = require("@ducanh2912/next-pwa").default({
         handler: "StaleWhileRevalidate",
         options: {
           cacheName: "static-resources",
+          expiration: {
+            maxEntries: 50,
+          },
         },
       },
       {
@@ -35,6 +38,9 @@ const withPWA = require("@ducanh2912/next-pwa").default({
         handler: "CacheFirst",
         options: {
           cacheName: "image-cache",
+          expiration: {
+            maxEntries: 50,
+          },
         },
       },
     ],
@@ -48,6 +54,9 @@ const nextConfig = {
       config.devtool = false; // Disable source maps
     }
     return config;
+  },
+  turbopack: {
+    resolveExtensions: [".mdx", ".tsx", ".ts", ".jsx", ".js", ".json"],
   },
 };
 

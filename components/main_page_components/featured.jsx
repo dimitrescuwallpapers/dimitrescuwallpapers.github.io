@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Bela1 from "@/img/gallery/Bela-Dimitrescu/Featured/Bela-1.jpg";
@@ -23,77 +22,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
+import HoverArrow from "@/components/main_page_components/arrow";
 gsap.registerPlugin(useGSAP);
 gsap.registerPlugin(ScrollTrigger);
 
 const FeaturedSection = () => {
-  useEffect(() => {
-    let elements = document.querySelectorAll(".exploretext");
-
-    elements.forEach((element) => {
-      let innerText = element.getAttribute("data-text") || element.innerText;
-      element.setAttribute("data-text", innerText);
-      element.innerHTML = "";
-
-      let textContainer = document.createElement("div");
-      textContainer.classList.add("block");
-
-      for (let letter of innerText) {
-        let span = document.createElement("span");
-        span.innerText = letter.trim() === "" ? "\xa0" : letter;
-        span.classList.add("letter");
-        textContainer.appendChild(span);
-      }
-
-      element.appendChild(textContainer);
-      element.appendChild(textContainer.cloneNode(true));
-    });
-
-    let mq = gsap.matchMedia();
-
-    gsap.fromTo(
-      ".exploretext .letter",
-      { y: "0%" },
-      {
-        y: "-100%",
-        duration: 0.6,
-        ease: "cubic-bezier(0.76, 0, 0.024, 1)",
-        stagger: 0.03,
-        scrollTrigger: {
-          trigger: ".textcontainer",
-          start: "top 65%",
-          end: "top 65%",
-          toggleActions: "play none none none",
-          scrub: true,
-        },
-      }
-    );
-
-    mq.add("(max-width: 991px)", () => {
-      gsap.fromTo(
-        ".exploretext .letter",
-        { y: "0%" },
-        {
-          y: "-100%",
-          duration: 0.6,
-          ease: "cubic-bezier(0.76, 0, 0.024, 1)",
-          stagger: 0.03,
-          scrollTrigger: {
-            trigger: ".textcontainer",
-            start: "top 5%",
-            end: "top 5%",
-            toggleActions: "play none none none",
-            scrub: true,
-          },
-        }
-      );
-    });
-
-    return () => {
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-    };
-  }, []);
-
   const featuredtextRef = useRef(null);
   const bela1 = useRef(null);
   const cassandra1 = useRef(null);
@@ -873,11 +806,7 @@ const FeaturedSection = () => {
           </div>
         </div>
       </section>
-      <div className="text-center textcontainer">
-        <Link href="/gallery" className="exploretext mx-auto">
-          Explore our photo gallery
-        </Link>
-      </div>
+      <HoverArrow />
     </>
   );
 };
