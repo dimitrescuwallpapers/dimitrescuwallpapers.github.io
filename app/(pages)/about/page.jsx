@@ -91,14 +91,14 @@ const AboutPage = () => {
                 </li>
                 <p className="py-1">
                   Just a Gamer And Web Developer Who Extremely Got Attracted To
-                  Dimitrescu Daughters Specially Daniela Dimitrescu ♥️
+                  Dimitrescu Daughters Specially Daniela Dimitrescu 💓
                 </p>
                 <li>
                   <i className="pt-3 bi bi-chevron-right" />{" "}
                   <strong>Site Motivation</strong>
                 </li>
                 <p className="py-2">
-                  I Created This Website In Love of Daniela Dimitrescu ♥️
+                  I Created This Website In Love of Daniela Dimitrescu 🖤✨
                 </p>
                 <li>
                   <i className="pt-3 bi bi-chevron-right" />{" "}

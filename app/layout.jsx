@@ -9,6 +9,7 @@ import AOSInitializer from "@/components/aos_and_bootstrap_initializer";
 import AutoScrollToTop from "@/components/auto_scroll_to_top";
 import { ReactLenis } from "@/components/lenis";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 export const metadata = {
   manifest: "/manifest.json",
@@ -18,6 +19,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
+        <SpeedInsights />
         <AOSInitializer />
         <AutoScrollToTop />
         <ReactLenis

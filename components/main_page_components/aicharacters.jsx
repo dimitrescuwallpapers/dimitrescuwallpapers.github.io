@@ -26,7 +26,7 @@ const AiCharacters = () => {
         trigger: ".aiText",
         start: "top 100%",
         end: "top -150%",
-        scrub: 4,
+        scrub: 2,
       },
     });
 
