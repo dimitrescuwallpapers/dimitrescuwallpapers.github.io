@@ -1081,7 +1081,77 @@ a {
   overflow: hidden;
 }
 
-@media (min-width: 1172px) and (max-width: 1769px) {
+@media (min-width: 1906px) and (max-width: 2048px) {
+  .haunting-love {
+    margin-bottom: 2.7rem !important;
+  }
+
+  .chosen-love {
+    margin-bottom: 2.7rem !important;
+  }
+
+  .forbidden-blood {
+    margin-bottom: 2.7rem !important;
+  }
+
+  .bound-by-the-night {
+    margin-bottom: 2.7rem !important;
+  }
+
+  .silent-thirst {
+    margin-bottom: 2.7rem !important;
+  }
+}
+
+@media (min-width: 1757px) and (max-width: 1906px) {
+  .silent-thirst {
+    margin-bottom: 2.7rem !important;
+  }
+}
+
+@media (min-width: 1172px) and (max-width: 1357px) {
+  .haunting-love {
+    margin-bottom: 2.7rem !important;
+  }
+
+  .chosen-love {
+    margin-bottom: 2.7rem !important;
+  }
+
+  .bound-by-the-night {
+    margin-bottom: 2.7rem !important;
+  }
+
+  .forbidden-blood {
+    margin-bottom: 2.7rem !important;
+  }
+
+  .silent-thirst {
+    margin-bottom: 2.7rem !important;
+  }
+}
+
+@media (min-width: 1172px) and (max-width: 1267px) {
+  .bound-by-the-night {
+    margin-bottom: 0.7rem !important;
+  }
+}
+
+@media (min-width: 1172px) and (max-width: 1215px) {
+  .silent-thirst {
+    margin-bottom: 4.7rem !important;
+  }
+
+  .nether-love {
+    margin-bottom: 2.7rem !important;
+  }
+
+  .secret-romance {
+    margin-bottom: 2.7rem !important;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1172px) {
   .haunting-love {
     margin-bottom: 2.7rem !important;
   }
@@ -1097,43 +1167,23 @@ a {
   .silent-thirst {
     margin-bottom: 2.7rem !important;
   }
-}
-
-@media (min-width: 768px) and (max-width: 1172px) {
-  .haunting-love {
-    margin-bottom: 2.7rem !important;
-  }
-
-  .chosen-love {
-    margin-bottom: 2.7rem !important;
-  }
-
-  .forbidden-blood {
-    margin-bottom: 2.7rem !important;
-  }
 
   .silent-thirst {
+    margin-bottom: 4.7rem !important;
+  }
+
+  .nether-love {
+    margin-bottom: 2.7rem !important;
+  }
+
+  .secret-romance {
     margin-bottom: 2.7rem !important;
   }
 }
 
-@media (min-width: 768px) and (max-width: 1649px) {
+@media (min-width: 900px) and (max-width: 1123px) {
   .haunting-love {
-    margin-bottom: 0rem !important;
-  }
-
-  .chosen-love {
-    margin-bottom: 0rem !important;
-  }
-
-  .forbidden-blood {
-    margin-bottom: 0rem !important;
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1522px) {
-  .silent-thirst {
-    margin-bottom: 13px !important;
+    margin-bottom: 0.7rem !important;
   }
 }
 
@@ -1146,17 +1196,7 @@ a {
     margin-bottom: 0.7rem !important;
   }
 
-  .forbidden-blood {
-    margin-bottom: 0.7rem !important;
-  }
-}
-
-@media screen and (max-width: 1029px) {
-  .haunting-love {
-    margin-bottom: 0.7rem !important;
-  }
-
-  .chosen-love {
+  .bound-by-the-night {
     margin-bottom: 0.7rem !important;
   }
 
@@ -1175,12 +1215,6 @@ a {
   }
 
   .forbidden-blood {
-    margin-bottom: 2.3rem !important;
-  }
-}
-
-@media (min-width: 362px) and (max-width: 428px) {
-  .silent-thirst {
     margin-bottom: 2.3rem !important;
   }
 }
@@ -1498,15 +1532,27 @@ a {
   overflow: hidden;
 }
 
+.stories-container {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+
 .horizontal-sliders {
   display: flex;
   flex-wrap: no-wrap;
   width: 165%;
   overflow-x: hidden;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 800px !important;
 }
 
 .story-slide {
   width: 80%;
+  height: auto;
+  min-height: 600px;
+  margin-top: 4rem;
   padding-left: 4rem;
   padding-top: 6rem;
 }
@@ -1515,9 +1561,31 @@ a {
   margin-left: 10rem;
 }
 
-@media screen and (max-width: 768px) {
+.story-slide .featured-item {
+  height: auto;
+  max-height: none;
+}
+
+.story-slide .featured-item img {
+  object-fit: contain;
+  max-height: none;
+}
+
+/* Override GSAP inline styles */
+.horizontal-sliders[style*="height"] {
+  height: auto !important;
+  max-height: none !important;
+}
+
+.story-slide[style*="height"] {
+  height: auto !important;
+  max-height: none !important;
+}
+
+@media screen and (max-width: 900px) {
   .horizontal-sliders {
     width: 550%;
+    min-height: 600px !important;
   }
 
   .firststory {
@@ -1527,6 +1595,8 @@ a {
 
   .story-slide {
     width: 100%;
+    height: auto;
+    min-height: 500px;
     padding-top: 8rem;
   }
 }

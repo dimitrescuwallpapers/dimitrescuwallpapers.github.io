@@ -49,207 +49,209 @@ const StoriesSection = () => {
       <div className="storiesText">
         <h1 ref={storiesTextRef}>Stories</h1>
       </div>
-      <div className="horizontal-sliders">
-        <div className="firststory story-slide">
-          <h3 className="text-center gallery-headings haunting-love">
-            A Haunting Love
-            <br />
-            Daniela Dimitrescu x Male Reader
-          </h3>
-          <div className="featured-item">
-            <Image
-              alt="A Haunting Love"
-              src={HauntingLove}
-              className="w-100 h-100 img-fluid"
-              loading="lazy"
-            />
-            <div className="align-items-center d-flex justify-content-center featured-links">
-              <a
-                href="https://www.wattpad.com/story/350865251-a-haunting-love-daniela-dimitrescu-x-male-reader"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Image
-                  alt="A Haunting Love"
-                  src={HauntingLove}
-                  className="w-100 h-100 img-fluid"
-                  loading="lazy"
-                />
-              </a>
+      <div className="stories-container">
+        <div className="horizontal-sliders">
+          <div className="firststory story-slide">
+            <h3 className="text-center gallery-headings haunting-love">
+              A Haunting Love
+              <br />
+              Daniela Dimitrescu x Male Reader
+            </h3>
+            <div className="featured-item">
+              <Image
+                alt="A Haunting Love"
+                src={HauntingLove}
+                className="w-100 h-100 img-fluid"
+                loading="lazy"
+              />
+              <div className="align-items-center d-flex justify-content-center featured-links">
+                <a
+                  href="https://www.wattpad.com/story/350865251-a-haunting-love-daniela-dimitrescu-x-male-reader"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Image
+                    alt="A Haunting Love"
+                    src={HauntingLove}
+                    className="w-100 h-100 img-fluid"
+                    loading="lazy"
+                  />
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-        <div className="story-slide">
-          <h3 className="text-center gallery-headings chosen-love">
-            Chosen Love
-            <br />
-            Daniela Dimitrescu x Male Reader
-          </h3>
-          <div className="featured-item">
-            <Image
-              alt="Chosen Love"
-              src={ChosenLove}
-              className="w-100 h-100 img-fluid"
-              loading="lazy"
-            />
-            <div className="align-items-center d-flex justify-content-center featured-links">
-              <a
-                href="https://www.wattpad.com/story/356304145-chosen-love-daniela-x-male-reader"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Image
-                  alt="Chosen Love"
-                  src={ChosenLove}
-                  className="w-100 h-100 img-fluid"
-                  loading="lazy"
-                />
-              </a>
+          <div className="story-slide">
+            <h3 className="text-center gallery-headings chosen-love">
+              Chosen Love
+              <br />
+              Daniela Dimitrescu x Male Reader
+            </h3>
+            <div className="featured-item">
+              <Image
+                alt="Chosen Love"
+                src={ChosenLove}
+                className="w-100 h-100 img-fluid"
+                loading="lazy"
+              />
+              <div className="align-items-center d-flex justify-content-center featured-links">
+                <a
+                  href="https://www.wattpad.com/story/356304145-chosen-love-daniela-x-male-reader"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Image
+                    alt="Chosen Love"
+                    src={ChosenLove}
+                    className="w-100 h-100 img-fluid"
+                    loading="lazy"
+                  />
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-        <div className="story-slide">
-          <h3 className="text-center gallery-headings chosen-love">
-            Bound By The Night
-            <br />
-            Daniela Dimitrescu x Male Reader
-          </h3>
-          <div className="featured-item">
-            <Image
-              alt="Bound By The Night"
-              src={BoundByTheNight}
-              className="w-100 h-100 img-fluid"
-              loading="lazy"
-            />
-            <div className="align-items-center d-flex justify-content-center featured-links">
-              <a
-                href="https://www.wattpad.com/story/390870565-bound-by-the-night-daniela-dimitrescu-x-male"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Image
-                  alt="Bound By The Night"
-                  src={BoundByTheNight}
-                  className="w-100 h-100 img-fluid"
-                  loading="lazy"
-                />
-              </a>
+          <div className="story-slide">
+            <h3 className="text-center gallery-headings bound-by-the-night">
+              Bound By The Night
+              <br />
+              Daniela Dimitrescu x Male Reader
+            </h3>
+            <div className="featured-item">
+              <Image
+                alt="Bound By The Night"
+                src={BoundByTheNight}
+                className="w-100 h-100 img-fluid"
+                loading="lazy"
+              />
+              <div className="align-items-center d-flex justify-content-center featured-links">
+                <a
+                  href="https://www.wattpad.com/story/390870565-bound-by-the-night-daniela-dimitrescu-x-male"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Image
+                    alt="Bound By The Night"
+                    src={BoundByTheNight}
+                    className="w-100 h-100 img-fluid"
+                    loading="lazy"
+                  />
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-        <div className="story-slide">
-          <h3 className="text-center gallery-headings forbidden-blood">
-            Forbidden Blood
-            <br />
-            Daniela Dimitrescu x Male Reader
-          </h3>
-          <div className="featured-item">
-            <Image
-              alt="Forbidden Blood"
-              src={ForbiddenBlood}
-              className="w-100 h-100 img-fluid"
-              loading="lazy"
-            />
-            <div className="align-items-center d-flex justify-content-center featured-links">
-              <a
-                href="https://www.wattpad.com/story/348173542-forbidden-blood-daniela-x-male-reader"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Image
-                  alt="Forbidden Blood"
-                  src={ForbiddenBlood}
-                  className="w-100 h-100 img-fluid"
-                  loading="lazy"
-                />
-              </a>
+          <div className="story-slide">
+            <h3 className="text-center gallery-headings forbidden-blood">
+              Forbidden Blood
+              <br />
+              Daniela Dimitrescu x Male Reader
+            </h3>
+            <div className="featured-item">
+              <Image
+                alt="Forbidden Blood"
+                src={ForbiddenBlood}
+                className="w-100 h-100 img-fluid"
+                loading="lazy"
+              />
+              <div className="align-items-center d-flex justify-content-center featured-links">
+                <a
+                  href="https://www.wattpad.com/story/348173542-forbidden-blood-daniela-x-male-reader"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Image
+                    alt="Forbidden Blood"
+                    src={ForbiddenBlood}
+                    className="w-100 h-100 img-fluid"
+                    loading="lazy"
+                  />
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-        <div className="story-slide">
-          <h3 className="text-center gallery-headings silent-thirst">
-            Silent Thirst
-            <br />
-            Bela Dimitrescu x Male Reader
-          </h3>
-          <div className="featured-item">
-            <Image
-              alt="Silent Thirst"
-              src={SilentThirst}
-              className="w-100 h-100 img-fluid"
-              loading="lazy"
-            />
-            <div className="align-items-center d-flex justify-content-center featured-links">
-              <a
-                href="https://www.wattpad.com/story/356192964-silent-thirst-bela-x-male-reader"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Image
-                  alt="Silent Thirst"
-                  src={SilentThirst}
-                  className="w-100 h-100 img-fluid"
-                  loading="lazy"
-                />
-              </a>
+          <div className="story-slide">
+            <h3 className="text-center gallery-headings silent-thirst">
+              Silent Thirst
+              <br />
+              Bela Dimitrescu x Male Reader
+            </h3>
+            <div className="featured-item">
+              <Image
+                alt="Silent Thirst"
+                src={SilentThirst}
+                className="w-100 h-100 img-fluid"
+                loading="lazy"
+              />
+              <div className="align-items-center d-flex justify-content-center featured-links">
+                <a
+                  href="https://www.wattpad.com/story/356192964-silent-thirst-bela-x-male-reader"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Image
+                    alt="Silent Thirst"
+                    src={SilentThirst}
+                    className="w-100 h-100 img-fluid"
+                    loading="lazy"
+                  />
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-        <div className="story-slide">
-          <h3 className="text-center gallery-headings nether-love">
-            Nether Love
-            <br />
-            Cassandra Dimitrescu x Male Reader
-          </h3>
-          <div className="featured-item">
-            <Image
-              alt="Nether Love"
-              src={NetherLove}
-              className="w-100 h-100 img-fluid"
-              loading="lazy"
-            />
-            <div className="align-items-center d-flex justify-content-center featured-links">
-              <a
-                href="https://www.wattpad.com/story/359609925-nether-love-cassandra-x-male-reader"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Image
-                  alt="Nether Love"
-                  src={NetherLove}
-                  className="w-100 h-100 img-fluid"
-                  loading="lazy"
-                />
-              </a>
+          <div className="story-slide">
+            <h3 className="text-center gallery-headings nether-love">
+              Nether Love
+              <br />
+              Cassandra Dimitrescu x Male Reader
+            </h3>
+            <div className="featured-item">
+              <Image
+                alt="Nether Love"
+                src={NetherLove}
+                className="w-100 h-100 img-fluid"
+                loading="lazy"
+              />
+              <div className="align-items-center d-flex justify-content-center featured-links">
+                <a
+                  href="https://www.wattpad.com/story/359609925-nether-love-cassandra-x-male-reader"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Image
+                    alt="Nether Love"
+                    src={NetherLove}
+                    className="w-100 h-100 img-fluid"
+                    loading="lazy"
+                  />
+                </a>
+              </div>
             </div>
           </div>
-        </div>
-        <div className="story-slide">
-          <h3 className="text-center gallery-headings secret-romance">
-            Secret Romance
-            <br />
-            Cassandra Dimitrescu x Male Reader
-          </h3>
-          <div className="featured-item">
-            <Image
-              alt="Secret Romance"
-              src={SecretRomance}
-              className="w-100 h-100 img-fluid"
-              loading="lazy"
-            />
-            <div className="align-items-center d-flex justify-content-center featured-links">
-              <a
-                href="https://www.wattpad.com/story/341080979-secret-romance-male-oc-x-cassandra-dimitrescu"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Image
-                  alt="Secret Romance"
-                  src={SecretRomance}
-                  className="w-100 h-100 img-fluid"
-                  loading="lazy"
-                />
-              </a>
+          <div className="story-slide">
+            <h3 className="text-center gallery-headings secret-romance">
+              Secret Romance
+              <br />
+              Cassandra Dimitrescu x Male Reader
+            </h3>
+            <div className="featured-item">
+              <Image
+                alt="Secret Romance"
+                src={SecretRomance}
+                className="w-100 h-100 img-fluid"
+                loading="lazy"
+              />
+              <div className="align-items-center d-flex justify-content-center featured-links">
+                <a
+                  href="https://www.wattpad.com/story/341080979-secret-romance-male-oc-x-cassandra-dimitrescu"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Image
+                    alt="Secret Romance"
+                    src={SecretRomance}
+                    className="w-100 h-100 img-fluid"
+                    loading="lazy"
+                  />
+                </a>
+              </div>
             </div>
           </div>
         </div>
