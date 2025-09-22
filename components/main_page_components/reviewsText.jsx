@@ -4,7 +4,7 @@ import Arrow from "@/img/arrow.png";
 import gsap from "gsap";
 import Link from "next/link";
 
-const HoverArrow = () => {
+const ReviewsText = () => {
   let arrowref = useRef(null);
   const tl = useRef(null);
 
@@ -69,7 +69,7 @@ const HoverArrow = () => {
         ease: "cubic-bezier(0.76, 0, 0.024, 1)",
         stagger: 0.03,
         scrollTrigger: {
-          trigger: ".textcontainer",
+          trigger: ".reviewtextcontainer",
           start: "top 65%",
           end: "top 65%",
           toggleActions: "play none none none",
@@ -88,7 +88,7 @@ const HoverArrow = () => {
           ease: "cubic-bezier(0.76, 0, 0.024, 1)",
           stagger: 0.03,
           scrollTrigger: {
-            trigger: ".textcontainer",
+            trigger: ".reviewtextcontainer",
             start: "top 5%",
             end: "top 5%",
             toggleActions: "play none none none",
@@ -104,16 +104,16 @@ const HoverArrow = () => {
   }, []);
 
   return (
-    <div className="text-center textcontainer">
+    <div className="text-center reviewtextcontainer">
       <Link
-        href="/gallery"
+        href="/reviews"
         className="exploretext mx-auto"
-        data-text="Explore our photo gallery"
+        data-text="See all reviews"
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         onMouseMove={handleMouseMove}
-      >
-        Explore our photo gallery
+        >
+          See all reviews
       </Link>
       <img
         ref={arrowref}
@@ -134,4 +134,4 @@ const HoverArrow = () => {
   );
 };
 
-export default HoverArrow;
+export default ReviewsText;

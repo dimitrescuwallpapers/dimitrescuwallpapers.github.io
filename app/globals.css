@@ -1225,8 +1225,16 @@ a {
 
 /* Explore Text */
 
-.textcontainer {
+.exploretextcontainer {
   margin-top: 8rem !important;
+  height: 200px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.reviewtextcontainer {
   height: 200px !important;
   display: flex;
   flex-direction: column;
@@ -1247,10 +1255,14 @@ a {
     font-size: 3.5rem !important;
   }
 
-  .textcontainer {
+  .exploretextcontainer {
     height: 90px !important;
     margin-top: 5rem !important;
     margin-bottom: 5rem !important;
+  }
+
+  .reviewtextcontainer {
+    height: 90px !important;
   }
 }
 
@@ -1374,7 +1386,8 @@ a {
 .aiText,
 .storiesText,
 .modsText,
-.previewsText {
+.previewsText,
+.reviewsText {
   width: 100%;
   max-width: 100vw;
   height: 70vh;
@@ -1452,13 +1465,25 @@ a {
   font-style: italic;
 }
 
+.reviewsText>h1 {
+  font-size: 13vw;
+  font-family: mint;
+  text-transform: uppercase;
+  display: inline-block;
+  position: relative;
+  left: -70%;
+  font-weight: 500;
+  font-style: italic;
+}
+
 @media screen and (max-width: 768px) {
 
   .castleText,
   .featuredText,
   .aiText,
   .storiesText,
-  .modsText {
+  .modsText,
+  .reviewsText {
     height: 13vh;
     margin-bottom: 1.5rem;
   }
@@ -1489,6 +1514,10 @@ a {
 
   .previewsText>h1 {
     left: 85%;
+  }
+
+  .reviewsText>h1 {
+    left: -70%;
   }
 
   #mods {
@@ -1606,9 +1635,9 @@ a {
 }
 
 /*--------------------------------------------------------------
-# Testimonials Section
+# Reviews Section
 --------------------------------------------------------------*/
-.testimonials .testimonial-item {
+.reviews .review-item {
   background-color: var(--surface-color);
   box-shadow: 0px 0 20px rgba(0, 0, 0, 0.1);
   box-sizing: content-box;
@@ -1621,79 +1650,79 @@ a {
   transition: 0.3s;
 }
 
-.testimonials .testimonial-item .stars {
+.reviews .review-item .stars {
   margin-bottom: 15px;
 }
 
-.testimonials .testimonial-item .stars i {
+.reviews .review-item .stars i {
   color: #ffc107;
   margin: 0 1px;
 }
 
-.testimonials .testimonial-item .testimonial-img {
+.reviews .review-item .review-img {
   width: 90px;
   border-radius: 50%;
   border: 4px solid var(--background-color);
   margin: 0 auto;
 }
 
-.testimonials .testimonial-item h3 {
+.reviews .review-item h3 {
   font-size: 18px;
   font-weight: bold;
   margin: 10px 0 5px 0;
 }
 
-.testimonials .testimonial-item h4 {
+.reviews .review-item h4 {
   font-size: 14px;
   color: color-mix(in srgb, var(--default-color), transparent 40%);
   margin: 0;
 }
 
-.testimonials .testimonial-item p {
+.reviews .review-item p {
   font-style: italic;
   margin: 0 auto 15px auto;
 }
 
-.testimonials .swiper-wrapper {
+.reviews .swiper-wrapper {
   height: auto;
 }
 
-.testimonials .swiper-pagination {
+.reviews .swiper-pagination {
   margin-top: 20px;
   position: relative;
 }
 
-.testimonials .swiper-pagination .swiper-pagination-bullet {
+.reviews .swiper-pagination .swiper-pagination-bullet {
   width: 12px;
   height: 12px;
   background-color: color-mix(in srgb, var(--default-color), transparent 85%);
   opacity: 1;
 }
 
-.testimonials .swiper-pagination .swiper-pagination-bullet-active {
+.reviews .swiper-pagination .swiper-pagination-bullet-active {
   background-color: var(--accent-color);
 }
 
-.testimonials .swiper-slide {
+.reviews .swiper-slide {
   opacity: 0.3;
 }
 
 @media (max-width: 1199px) {
-  .testimonials .swiper-slide-active {
+  .reviews .swiper-slide-active {
     opacity: 1;
   }
 
-  .testimonials .swiper-pagination {
+  .reviews .swiper-pagination {
     margin-top: 0;
   }
 
-  .testimonials .testimonial-item {
+  .reviews .review-item {
     margin: 40px 20px;
   }
 }
 
 @media (min-width: 1200px) {
-  .testimonials .swiper-slide-next {
+  .reviews .swiper-slide-next {
     opacity: 1;
     transform: scale(1.12);
   }

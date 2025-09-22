@@ -22,7 +22,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
-import HoverArrow from "@/components/main_page_components/arrow";
+import GalleryText from "@/components/main_page_components/galleryText";
 gsap.registerPlugin(useGSAP);
 gsap.registerPlugin(ScrollTrigger);
 
@@ -806,7 +806,7 @@ const FeaturedSection = () => {
           </div>
         </div>
       </section>
-      <HoverArrow />
+      <GalleryText />
     </>
   );
 };
