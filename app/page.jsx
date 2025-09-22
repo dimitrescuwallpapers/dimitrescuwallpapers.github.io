@@ -11,6 +11,7 @@ import AiCharacters from "@/components/main_page_components/aicharacters";
 import StoriesSection from "@/components/main_page_components/stories";
 import ModsSection from "@/components/main_page_components/mods";
 import Previews from "@/components/main_page_components/previews";
+import Testimonials from "@/components/main_page_components/testimonials";
 
 const twittercardimg = `https://dimitrescuwallpapers.vercel.app${DanielaMain.src}`;
 
@@ -98,6 +99,7 @@ const HomePage = () => {
         <StoriesSection />
         <ModsSection />
         <Previews />
+        <Testimonials />
       </main>
       <Footer />
       <ScrollToTopButton />

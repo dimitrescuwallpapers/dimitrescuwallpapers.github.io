@@ -10,33 +10,38 @@ import AutoScrollToTop from "@/components/auto_scroll_to_top";
 import { ReactLenis } from "@/components/lenis";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { auth } from "@/auth";
+import { SessionProvider } from "next-auth/react";
 
 export const metadata = {
   manifest: "/manifest.json",
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const session = await auth();
   return (
-    <html lang="en">
-      <body>
-        <SpeedInsights />
-        <AOSInitializer />
-        <AutoScrollToTop />
-        <ReactLenis
-          root
-          options={{
-            lerp: 0.05,
-            smooth: true,
-            duration: 1.2,
-            mouseMultiplier: 1.2,
-            touchMultiplier: 1.2,
-            smoothTouch: true,
-          }}
-        >
-          {children}
-        </ReactLenis>
-        <GoogleAnalytics gaId="G-9MXVMCW59Z" />
-      </body>
-    </html>
+    <SessionProvider session={session}>
+      <html lang="en">
+        <body>
+          <SpeedInsights />
+          <AOSInitializer />
+          <AutoScrollToTop />
+          <ReactLenis
+            root
+            options={{
+              lerp: 0.05,
+              smooth: true,
+              duration: 1.2,
+              mouseMultiplier: 1.2,
+              touchMultiplier: 1.2,
+              smoothTouch: true,
+            }}
+          >
+            {children}
+          </ReactLenis>
+          <GoogleAnalytics gaId="G-9MXVMCW59Z" />
+        </body>
+      </html>
+    </SessionProvider>
   );
 }
