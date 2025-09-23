@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Logo from '@/img/Logo.webp';
 import Link from 'next/link';
 import Image from 'next/image';
