@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getToken } from "next-auth/jwt";
 
-const protectedRoutes = ["/reviews/submit"];
+const protectedRoutes = ["/write-a-review"];
 
 export default async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;

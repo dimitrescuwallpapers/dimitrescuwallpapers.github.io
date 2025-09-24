@@ -21,7 +21,7 @@ const ReviewsText = () => {
   const handleMouseLeave = () => {
     tl.current.reverse();
   };
-  
+
   const handleMouseMove = (e) => {
     setPos({ x: e.clientX, y: e.clientY });
   };
@@ -72,8 +72,8 @@ const ReviewsText = () => {
         stagger: 0.03,
         scrollTrigger: {
           trigger: ".reviewtextcontainer",
-          start: "top 65%",
-          end: "top 65%",
+          start: "top 80%",
+          end: "top 80%",
           toggleActions: "play none none none",
           scrub: true,
         },
@@ -114,8 +114,8 @@ const ReviewsText = () => {
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         onMouseMove={handleMouseMove}
-        >
-          See all reviews
+      >
+        See all reviews
       </Link>
       <img
         ref={arrowref}

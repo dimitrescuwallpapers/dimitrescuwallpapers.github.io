@@ -1,20 +1,25 @@
 "use client";
 
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination } from "swiper/modules";
+import { Autoplay, Navigation } from "swiper/modules";
 import ReviewsText from "@/components/main_page_components/reviewsText";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(useGSAP);
 gsap.registerPlugin(ScrollTrigger);
 
 import "swiper/css";
-import "swiper/css/pagination";
+import "swiper/css/navigation";
 
 const Reviews = () => {
   const reviewsTextRef = useRef(null);
+  const swiperRef = useRef(null);
+  const [reviews, setReviews] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [totalSlides, setTotalSlides] = useState(0);
 
   useGSAP(() => {
     gsap.to(reviewsTextRef.current, {
@@ -28,50 +33,89 @@ const Reviews = () => {
     });
   });
 
-  const reviews = [
-    {
-      id: 1,
-      name: "Alexandra Dimitrescu",
-      role: "Gaming Enthusiast",
-      text: "These wallpapers are absolutely stunning! The quality and attention to detail in each image captures the essence of the Dimitrescu family perfectly. I've been using them for months and they never get old.",
-      image: "",
-    },
-    {
-      id: 2,
-      name: "Marcus Resident",
-      role: "RE Village Fan",
-      text: "As a huge Resident Evil fan, I was blown away by this collection. The wallpapers are high-quality and perfectly showcase the elegance and mystery of the Dimitrescu daughters. Highly recommended!",
-      image: "",
-    },
-    {
-      id: 3,
-      name: "Elena Castle",
-      role: "Digital Artist",
-      text: "The artistic quality of these wallpapers is exceptional. Each one tells a story and brings the world of Resident Evil Village to life on my desktop. The variety and quality are unmatched.",
-      image: "",
-    },
-    {
-      id: 4,
-      name: "Victor Village",
-      role: "Gaming Content Creator",
-      text: "I've been using these wallpapers for my gaming setup and they look incredible. The resolution is perfect for multiple monitors and the dark aesthetic fits perfectly with my gaming room.",
-      image: "",
-    },
-    {
-      id: 5,
-      name: "Isabella Gothic",
-      role: "Wallpaper Collector",
-      text: "This is hands down the best collection of Dimitrescu wallpapers I've found. The curation is excellent and each wallpaper is a masterpiece. My devices have never looked better!",
-      image: "",
-    },
-  ];
+  useEffect(() => {
+    const fetchReviews = async () => {
+      try {
+        const response = await fetch("/api/reviews");
+        if (response.ok) {
+          const data = await response.json();
+          setReviews(data);
+        } else {
+          console.error("Failed to fetch reviews");
+        }
+      } catch (error) {
+        console.error("Error fetching reviews:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
 
-  const renderStars = () => {
+    fetchReviews();
+  }, []);
+
+  const renderStars = (rating = 5) => {
     return (
-      <div className="stars">
-        {[...Array(5)].map((_, index) => (
-          <i key={index} className="bi bi-star-fill"></i>
-        ))}
+      <div className="stars-container">
+        <div className="stars">
+          {[...Array(5)].map((_, index) => (
+            <i
+              key={index}
+              className={`bi bi-star${index < rating ? "-fill" : ""}`}
+            ></i>
+          ))}
+        </div>
+        <span className="rating-text">{rating}/5</span>
+      </div>
+    );
+  };
+
+  // Custom pagination logic - show max 7 dots
+  const renderCustomPagination = () => {
+    if (totalSlides <= 1) return null;
+
+    const maxDots = 7;
+    const dots = [];
+
+    if (totalSlides <= maxDots) {
+      // Show all dots if total slides is less than max
+      for (let i = 0; i < totalSlides; i++) {
+        dots.push(
+          <button
+            key={i}
+            className={`custom-pagination-dot ${
+              i === currentSlide ? "active" : ""
+            }`}
+            onClick={() => swiperRef.current?.swiper?.slideTo(i)}
+          />
+        );
+      }
+    } else {
+      // Show limited dots with current position indicator
+      const startDot = Math.max(0, currentSlide - Math.floor(maxDots / 2));
+      const endDot = Math.min(totalSlides - 1, startDot + maxDots - 1);
+
+      // Adjust start if we're near the end
+      const adjustedStart = Math.max(0, endDot - maxDots + 1);
+
+      for (let i = adjustedStart; i <= endDot; i++) {
+        dots.push(
+          <button
+            key={i}
+            className={`custom-pagination-dot ${
+              i === currentSlide ? "active" : ""
+            }`}
+            onClick={() => swiperRef.current?.swiper?.slideTo(i)}
+          />
+        );
+      }
+    }
+
+    return (
+      <div className="custom-pagination">
+        <div className="pagination-dots">{dots}</div>
+        <div className="pagination-info">
+          {currentSlide + 1} / {totalSlides}
+        </div>
       </div>
     );
   };
@@ -83,7 +127,8 @@ const Reviews = () => {
           <h1 ref={reviewsTextRef}>Reviews</h1>
         </div>
         <Swiper
-          modules={[Autoplay, Pagination]}
+          ref={swiperRef}
+          modules={[Autoplay, Navigation]}
           loop={true}
           speed={600}
           autoplay={{
@@ -91,8 +136,15 @@ const Reviews = () => {
           }}
           slidesPerView="auto"
           centeredSlides={true}
-          pagination={{
-            clickable: true,
+          navigation={{
+            nextEl: ".swiper-button-next-custom",
+            prevEl: ".swiper-button-prev-custom",
+          }}
+          onSlideChange={(swiper) => {
+            setCurrentSlide(swiper.realIndex);
+          }}
+          onSwiper={(swiper) => {
+            setTotalSlides(swiper.slides.length);
           }}
           breakpoints={{
             320: {
@@ -108,28 +160,75 @@ const Reviews = () => {
           }}
           className="reviews-swiper"
         >
-          {reviews.map((review) => (
-            <SwiperSlide key={review.id}>
-              <div className="review-item">
-                {renderStars()}
-                <p>{review.text}</p>
-                <div className="profile mt-auto">
-                  <img
-                    src={review.image}
-                    className="review-img"
-                    alt={review.name}
-                    onError={(e) => {
-                      e.target.src =
-                        "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzIiIGZpbGw9IiM2MzY2RjEiLz4KPHN2ZyB4PSIyMCIgeT0iMjAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj4KPHBhdGggZD0iTTEyIDEyQzE0LjIwOTEgMTIgMTYgMTAuMjA5MSAxNiA4QzE2IDUuNzkwODYgMTQuMjA5MSA0IDEyIDRDOS43OTA4NiA0IDggNS43OTA4NiA4IDhDOCAxMC4yMDkxIDkuNzkwODYgMTIgMTIgMTJaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTIgMTRDOC42ODYyOSAxNCA2IDE2LjY4NjMgNiAyMEgxOEMxOCAxNi42ODYzIDE1LjMxMzcgMTQgMTIgMTRaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4KPC9zdmc+";
-                    }}
-                  />
-                  <h3>{review.name}</h3>
-                  <h4>{review.role}</h4>
+          {loading ? (
+            <SwiperSlide>
+              <div className="review-item review-skeleton">
+                <div className="skeleton-stars"></div>
+                <div className="skeleton-text"></div>
+                <div className="skeleton-text short"></div>
+                <div className="skeleton-profile">
+                  <div className="skeleton-avatar"></div>
+                  <div className="skeleton-name"></div>
+                  <div className="skeleton-role"></div>
                 </div>
               </div>
             </SwiperSlide>
-          ))}
+          ) : reviews.length > 0 ? (
+            reviews.map((review) => (
+              <SwiperSlide key={review.id}>
+                <div className="review-item review-card">
+                  <div className="review-header">
+                    {renderStars(review.rating)}
+                  </div>
+                  <div className="review-content">
+                    <p className="review-text">"{review.review}"</p>
+                  </div>
+                  <div className="profile">
+                    <div className="avatar-container">
+                      <img
+                        src={review.image || ""}
+                        className="review-img"
+                        alt={review.name}
+                        onError={(e) => {
+                          e.target.src =
+                            "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzIiIGZpbGw9IiM2MzY2RjEiLz4KPHN2ZyB4PSIyMCIgeT0iMjAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj4KPHBhdGggZD0iTTEyIDEyQzE0LjIwOTEgMTIgMTYgMTAuMjA5MSAxNiA4QzE2IDUuNzkwODYgMTQuMjA5MSA0IDEyIDRDOS43OTA4NiA0IDggNS43OTA4NiA4IDhDOCAxMC4yMDkxIDkuNzkwODYgMTIgMTIgMTJaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTIgMTRDOC42ODYyOSAxNCA2IDE2LjY4NjMgNiAyMEgxOEMxOCAxNi42ODYzIDE1LjMxMzcgMTQgMTIgMTRaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4KPC9zdmc+";
+                        }}
+                      />
+                      <div className="avatar-border"></div>
+                    </div>
+                    <div className="profile-info">
+                      <h3 className="reviewer-name">{review.name}</h3>
+                      <h4 className="reviewer-role">{review.role}</h4>
+                    </div>
+                  </div>
+                </div>
+              </SwiperSlide>
+            ))
+          ) : (
+            <SwiperSlide>
+              <div className="review-item review-empty">
+                <div className="empty-state">
+                  <i className="bi bi-chat-quote"></i>
+                  <p>No reviews available at the moment.</p>
+                </div>
+              </div>
+            </SwiperSlide>
+          )}
         </Swiper>
+
+        {/* Custom Navigation Controls */}
+        <div className="swiper-navigation-custom">
+          <button className="swiper-button-prev-custom">
+            <i className="bi bi-chevron-left"></i>
+          </button>
+          <button className="swiper-button-next-custom">
+            <i className="bi bi-chevron-right"></i>
+          </button>
+        </div>
+
+        {/* Custom Pagination */}
+        {renderCustomPagination()}
+
         <ReviewsText />
       </div>
     </section>

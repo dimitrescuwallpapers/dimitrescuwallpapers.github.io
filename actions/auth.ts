@@ -1,9 +1,9 @@
 "use server";
 
-import { signIn, signOut } from "@/auth";
+import { signIn } from "@/auth";
 import { revalidatePath } from "next/cache";
 
 export const login = async (provider: string) => {
-  await signIn(provider, { redirectTo: "/" });
-  revalidatePath("/")
+  await signIn(provider, { redirectTo: "/write-a-review" });
+  revalidatePath("/write-a-review")
 };

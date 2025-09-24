@@ -72,8 +72,8 @@ const ReviewsText = () => {
         stagger: 0.03,
         scrollTrigger: {
           trigger: ".reviewtextcontainer",
-          start: "top 65%",
-          end: "top 65%",
+          start: "top 80%",
+          end: "top 80%",
           toggleActions: "play none none none",
           scrub: true,
         },
