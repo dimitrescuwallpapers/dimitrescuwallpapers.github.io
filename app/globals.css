@@ -1242,7 +1242,7 @@ a {
   justify-content: center;
 }
 
-.exploretext {
+.exploretext, .reviewtext {
   text-decoration: none !important;
   font-family: Krooner !important;
   font-size: 7.5rem !important;
@@ -1251,7 +1251,7 @@ a {
 }
 
 @media screen and (max-width: 426px) {
-  .exploretext {
+  .exploretext, .reviewtext {
     font-size: 3.5rem !important;
   }
 
@@ -1266,11 +1266,11 @@ a {
   }
 }
 
-.exploretext .block:last-child {
+.exploretext .block:last-child, .reviewtext .block:last-child {
   color: #ceb88f !important;
 }
 
-.exploretext .letter {
+.exploretext .letter, .reviewtext .letter {
   display: inline-block !important;
   transition: transform 0.6s cubic-bezier(0.76, 0, 0.024, 1) !important;
 }

@@ -11,35 +11,67 @@ const ReviewsText = () => {
   const tl = useRef(null);
 
   const [visible, setVisible] = useState(false);
-  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const [pos, setPos] = useState({ x: -1000, y: -1000 });
+  const [refreshKey, setRefreshKey] = useState(Date.now());
 
-  const handleMouseEnter = () => {
+  const handleMouseEnter = (e) => {
+    setPos({ x: e.clientX, y: e.clientY });
     setVisible(true);
-    tl.current.play();
+    if (tl.current) {
+      tl.current.play();
+    }
   };
 
   const handleMouseLeave = () => {
-    tl.current.reverse();
+    if (tl.current) {
+      tl.current.reverse();
+    }
   };
 
   const handleMouseMove = (e) => {
     setPos({ x: e.clientX, y: e.clientY });
   };
 
+  // Force refresh when route changes
   useEffect(() => {
-    // Arrow Animation
-    tl.current = gsap.timeline({
-      paused: true,
-      onReverseComplete: () => setVisible(false),
-    });
-    tl.current.fromTo(
-      arrowref.current,
-      { rotation: -90, scale: 0 },
-      { rotation: 0, scale: 1, duration: 0.5, ease: "power2.out" }
-    );
+    const handleRouteChange = () => {
+      setRefreshKey(Date.now());
+      setVisible(false);
+      setPos({ x: -1000, y: -1000 });
+    };
 
-    // Text Reveal Animation
-    let elements = document.querySelectorAll(".exploretext");
+    const handlePopState = () => {
+      handleRouteChange();
+    };
+
+    window.addEventListener("popstate", handlePopState);
+
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, []);
+
+  useEffect(() => {
+    const initAnimation = () => {
+      if (arrowref.current && !tl.current) {
+        tl.current = gsap.timeline({
+          paused: true,
+          onReverseComplete: () => setVisible(false),
+        });
+        tl.current.fromTo(
+          arrowref.current,
+          { rotation: -90, scale: 0 },
+          { rotation: 0, scale: 1, duration: 0.5, ease: "power2.out" }
+        );
+      }
+    };
+
+    const timer = setTimeout(initAnimation, 50);
+    return () => clearTimeout(timer);
+  }, [refreshKey]);
+
+  useEffect(() => {
+    let elements = document.querySelectorAll(".reviewtext");
 
     elements.forEach((element) => {
       let innerText = element.getAttribute("data-text") || element.innerText;
@@ -63,7 +95,7 @@ const ReviewsText = () => {
     let mq = gsap.matchMedia();
 
     gsap.fromTo(
-      ".exploretext .letter",
+      ".reviewtext .letter",
       { y: "0%" },
       {
         y: "-100%",
@@ -82,7 +114,7 @@ const ReviewsText = () => {
 
     mq.add("(max-width: 991px)", () => {
       gsap.fromTo(
-        ".exploretext .letter",
+        ".reviewtext .letter",
         { y: "0%" },
         {
           y: "-100%",
@@ -103,13 +135,13 @@ const ReviewsText = () => {
     return () => {
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
     };
-  }, []);
+  }, [refreshKey]);
 
   return (
-    <div className="text-center reviewtextcontainer">
+    <div key={refreshKey} className="text-center reviewtextcontainer">
       <Link
         href="/reviews"
-        className="exploretext mx-auto"
+        className="reviewtext mx-auto"
         data-text="See all reviews"
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
