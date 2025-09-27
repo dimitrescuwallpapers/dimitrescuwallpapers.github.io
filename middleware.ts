@@ -9,8 +9,10 @@ export default async function middleware(request: NextRequest) {
   const session = await getToken({
     req: request,
     secret: process.env.AUTH_SECRET,
-    secureCookie: process.env.NODE_ENV === "production",
+    secureCookie: true, // Always true for HTTPS
   });
+
+  console.log("👤 Session:", session);
 
   // Redirect authenticated users away from login page
   if (session && pathname === "/login") {
