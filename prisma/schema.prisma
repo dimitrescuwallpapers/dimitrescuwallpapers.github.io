@@ -91,3 +91,12 @@ model Review {
 
   @@map("reviews")
 }
+
+model RateLimit {
+  ip          String   @id
+  count       Int      @default(1)
+  resetTime   DateTime
+  lastRequest DateTime @default(now())
+
+  @@map("rate_limits")
+}

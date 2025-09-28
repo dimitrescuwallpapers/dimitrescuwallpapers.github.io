@@ -1242,7 +1242,8 @@ a {
   justify-content: center;
 }
 
-.exploretext, .reviewtext {
+.exploretext,
+.reviewtext {
   text-decoration: none !important;
   font-family: Krooner !important;
   font-size: 7.5rem !important;
@@ -1251,7 +1252,9 @@ a {
 }
 
 @media screen and (max-width: 426px) {
-  .exploretext, .reviewtext {
+
+  .exploretext,
+  .reviewtext {
     font-size: 3.5rem !important;
   }
 
@@ -1266,11 +1269,13 @@ a {
   }
 }
 
-.exploretext .block:last-child, .reviewtext .block:last-child {
+.exploretext .block:last-child,
+.reviewtext .block:last-child {
   color: #ceb88f !important;
 }
 
-.exploretext .letter, .reviewtext .letter {
+.exploretext .letter,
+.reviewtext .letter {
   display: inline-block !important;
   transition: transform 0.6s cubic-bezier(0.76, 0, 0.024, 1) !important;
 }
@@ -2389,7 +2394,7 @@ a {
 }
 
 .btn-primary {
-  background: linear-gradient(45deg, var(--color-primary), #ceb88f);
+  background: linear-gradient(45deg, var(--color-primary), var(--accent-color));
   border: none;
   border-radius: 25px;
   padding: 0.75rem 2rem;
@@ -2397,12 +2402,35 @@ a {
   text-transform: uppercase;
   letter-spacing: 1px;
   transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  color: #000 !important;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
 }
 
 .btn-primary:hover {
   background: linear-gradient(45deg, #665433, var(--color-primary));
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(139, 117, 77, 0.4);
+  box-shadow: 0 8px 20px rgba(139, 117, 77, 0.4);
+}
+
+.btn-primary i {
+  font-size: 1rem;
+  margin-right: 0.5rem;
 }
 
 .btn-primary:disabled {
@@ -2431,5 +2459,136 @@ a {
   .review-form-container {
     padding: 1.5rem;
     margin: 0 1rem;
+  }
+}
+
+/* Review Already Submitted Styles */
+.review-already-submitted {
+  padding: 3rem 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.submitted-icon {
+  margin-bottom: 1.5rem;
+}
+
+.submitted-icon i {
+  font-size: 4rem;
+  color: var(--color-primary);
+  background: linear-gradient(45deg, var(--color-primary), var(--accent-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 4px 8px rgba(139, 117, 77, 0.3));
+  animation: pulse-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-glow {
+  0% {
+    filter: drop-shadow(0 4px 8px rgba(139, 117, 77, 0.3));
+  }
+
+  100% {
+    filter: drop-shadow(0 6px 12px rgba(206, 184, 143, 0.5));
+  }
+}
+
+.submitted-title {
+  font-family: var(--font-primary);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--default-color);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+}
+
+.submitted-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-primary), var(--accent-color), var(--color-primary));
+  border-radius: 1px;
+}
+
+.submitted-message {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  font-style: italic;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.submitted-divider {
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(139, 117, 77, 0.5), transparent);
+  margin: 2rem auto;
+}
+
+.review-already-submitted .btn-primary {
+  background: linear-gradient(45deg, var(--color-primary), var(--accent-color));
+  border: none;
+  border-radius: 25px;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  color: #000 !important;
+}
+
+.review-already-submitted .btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.review-already-submitted .btn-primary:hover::before {
+  left: 100%;
+}
+
+.review-already-submitted .btn-primary:hover {
+  background: linear-gradient(45deg, #665433, var(--color-primary));
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(139, 117, 77, 0.4);
+}
+
+.review-already-submitted .btn-primary i {
+  font-size: 1rem;
+  margin-right: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .review-already-submitted {
+    padding: 2rem 1rem;
+  }
+
+  .submitted-icon i {
+    font-size: 3rem;
+  }
+
+  .submitted-title {
+    font-size: 1.5rem;
+  }
+
+  .submitted-message {
+    font-size: 1rem;
   }
 }

@@ -7,13 +7,13 @@ const twittercardimg = `https://dimitrescuwallpapers.vercel.app${DanielaMain.src
 
 export const generateMetadata = () => {
   return {
-    title: "Write a Review - Dimitrescu Wallpapers",
+    title: "Dimitrescu Wallpapers - Write a Review",
     description:
       "Share your experience with our Dimitrescu wallpapers collection. Write a review and help other users discover the best Resident Evil Village wallpapers featuring Bela, Cassandra, and Daniela Dimitrescu.",
     keywords:
       "Write Review, Dimitrescu Wallpapers Review, Resident Evil Village Wallpapers, Bela Dimitrescu, Cassandra Dimitrescu, Daniela Dimitrescu, Wallpaper Review",
     openGraph: {
-      title: "Write a Review - Dimitrescu Wallpapers",
+      title: "Dimitrescu Wallpapers - Write a Review",
       description:
         "Share your experience with our Dimitrescu wallpapers collection. Write a review and help other users discover the best Resident Evil Village wallpapers featuring Bela, Cassandra, and Daniela Dimitrescu.",
       images: [
@@ -29,7 +29,7 @@ export const generateMetadata = () => {
     twitter: {
       card: "summary_large_image",
       site: "@DimitrescuWallpapers",
-      title: "Write a Review - Dimitrescu Wallpapers",
+      title: "Dimitrescu Wallpapers - Write a Review",
       description:
         "Share your experience with our Dimitrescu wallpapers collection. Write a review and help other users discover the best Resident Evil Village wallpapers featuring Bela, Cassandra, and Daniela Dimitrescu.",
       images: [twittercardimg],
@@ -54,7 +54,7 @@ const WriteReview = () => {
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Write a Review - Dimitrescu Wallpapers",
+    name: "Dimitrescu Wallpapers - Write a Review",
     url: "https://dimitrescuwallpapers.vercel.app/write-a-review",
     description:
       "Share your experience with our Dimitrescu wallpapers collection. Write a review and help other users discover the best Resident Evil Village wallpapers featuring Bela, Cassandra, and Daniela Dimitrescu.",
