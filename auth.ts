@@ -1,6 +1,7 @@
 import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
 import Github from "next-auth/providers/github";
+import Discord from "next-auth/providers/discord"
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import { PrismaClient } from "@prisma/client";
 
@@ -10,9 +11,9 @@ export const { handlers, signIn, auth } = NextAuth({
   secret: process.env.AUTH_SECRET,
   adapter: PrismaAdapter(prisma),
   session: { strategy: "jwt" },
-  providers: [Google, Github],
+  providers: [Google, Github, Discord],
   callbacks: {
-    async signIn({ user, account, profile }) {
+    async signIn({ user, account }) {
       // Allow sign in if user already exists with this email
       if (user.email) {
         const existingUser = await prisma.user.findUnique({

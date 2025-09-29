@@ -2227,6 +2227,18 @@ a {
   transform: translateY(-2px);
 }
 
+.discord-btn {
+  background: #24292e;
+  color: #fff;
+  border: 1px solid #24292e;
+}
+
+.discord-btn:hover {
+  background: #1a1e22;
+  box-shadow: 0 4px 12px rgba(36, 41, 46, 0.3);
+  transform: translateY(-2px);
+}
+
 .btn-icon {
   flex-shrink: 0;
   transition: transform 0.3s ease;
