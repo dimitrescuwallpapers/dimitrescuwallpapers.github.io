@@ -70,13 +70,11 @@ const Preloader = ({ images = [] }) => {
         img.src = src;
 
         img.onload = () => {
-          console.log(`Image loaded: ${src}`);
           updateProgress();
           resolve();
         };
 
         img.onerror = () => {
-          console.log(`Failed to load image: ${src}`);
           updateProgress();
           resolve();
         };
@@ -84,7 +82,6 @@ const Preloader = ({ images = [] }) => {
     });
 
     Promise.all(imagePromises).then(() => {
-      console.log("All images loaded, starting animations");
       checkPageComplete();
     });
 
