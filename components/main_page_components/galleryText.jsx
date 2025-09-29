@@ -1,42 +1,76 @@
-import React, { useState, useEffect, useRef } from "react";
+"use client";
+
+import { useState, useEffect, useRef } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Arrow from "@/img/arrow.png";
 import gsap from "gsap";
 import Link from "next/link";
 
-const HoverArrow = () => {
+const GalleryText = () => {
   let arrowref = useRef(null);
   const tl = useRef(null);
 
   const [visible, setVisible] = useState(false);
-  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const [pos, setPos] = useState({ x: -1000, y: -1000 });
+  const [refreshKey, setRefreshKey] = useState(Date.now());
 
-  const handleMouseEnter = () => {
+  const handleMouseEnter = (e) => {
+    setPos({ x: e.clientX, y: e.clientY });
     setVisible(true);
-    tl.current.play();
+    if (tl.current) {
+      tl.current.play();
+    }
   };
 
   const handleMouseLeave = () => {
-    tl.current.reverse();
+    if (tl.current) {
+      tl.current.reverse();
+    }
   };
-  
+
   const handleMouseMove = (e) => {
     setPos({ x: e.clientX, y: e.clientY });
   };
 
+  // Force refresh when route changes
   useEffect(() => {
-    // Arrow Animation
-    tl.current = gsap.timeline({
-      paused: true,
-      onReverseComplete: () => setVisible(false),
-    });
-    tl.current.fromTo(
-      arrowref.current,
-      { rotation: -90, scale: 0 },
-      { rotation: 0, scale: 1, duration: 0.5, ease: "power2.out" }
-    );
+    const handleRouteChange = () => {
+      setRefreshKey(Date.now());
+      setVisible(false);
+      setPos({ x: -1000, y: -1000 });
+    };
 
-    // Text Reveal Animation
+    const handlePopState = () => {
+      handleRouteChange();
+    };
+
+    window.addEventListener("popstate", handlePopState);
+
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, []);
+
+  useEffect(() => {
+    const initAnimation = () => {
+      if (arrowref.current && !tl.current) {
+        tl.current = gsap.timeline({
+          paused: true,
+          onReverseComplete: () => setVisible(false),
+        });
+        tl.current.fromTo(
+          arrowref.current,
+          { rotation: -90, scale: 0 },
+          { rotation: 0, scale: 1, duration: 0.5, ease: "power2.out" }
+        );
+      }
+    };
+
+    const timer = setTimeout(initAnimation, 50);
+    return () => clearTimeout(timer);
+  }, [refreshKey]);
+
+  useEffect(() => {
     let elements = document.querySelectorAll(".exploretext");
 
     elements.forEach((element) => {
@@ -69,7 +103,7 @@ const HoverArrow = () => {
         ease: "cubic-bezier(0.76, 0, 0.024, 1)",
         stagger: 0.03,
         scrollTrigger: {
-          trigger: ".textcontainer",
+          trigger: ".exploretextcontainer",
           start: "top 65%",
           end: "top 65%",
           toggleActions: "play none none none",
@@ -88,7 +122,7 @@ const HoverArrow = () => {
           ease: "cubic-bezier(0.76, 0, 0.024, 1)",
           stagger: 0.03,
           scrollTrigger: {
-            trigger: ".textcontainer",
+            trigger: ".exploretextcontainer",
             start: "top 5%",
             end: "top 5%",
             toggleActions: "play none none none",
@@ -101,10 +135,10 @@ const HoverArrow = () => {
     return () => {
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
     };
-  }, []);
+  }, [refreshKey]);
 
   return (
-    <div className="text-center textcontainer">
+    <div key={refreshKey} className="text-center exploretextcontainer">
       <Link
         href="/gallery"
         className="exploretext mx-auto"
@@ -134,4 +168,4 @@ const HoverArrow = () => {
   );
 };
 
-export default HoverArrow;
+export default GalleryText;

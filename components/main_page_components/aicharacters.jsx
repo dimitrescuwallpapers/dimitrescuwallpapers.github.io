@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import Image from "next/image";
 import BelaAI from "@/img/ai-characters/Bela-Dimitrescu.webp";
 import CassandraAI from "@/img/ai-characters/Cassandra-Dimitrescu.webp";

@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Bela1 from "@/img/gallery/Bela-Dimitrescu/Featured/Bela-1.jpg";
@@ -22,7 +21,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
-import HoverArrow from "@/components/main_page_components/arrow";
+import GalleryText from "@/components/main_page_components/galleryText";
 gsap.registerPlugin(useGSAP);
 gsap.registerPlugin(ScrollTrigger);
 
@@ -806,7 +805,7 @@ const FeaturedSection = () => {
           </div>
         </div>
       </section>
-      <HoverArrow />
+      <GalleryText />
     </>
   );
 };
