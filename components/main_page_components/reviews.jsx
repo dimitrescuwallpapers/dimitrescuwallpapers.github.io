@@ -16,32 +16,24 @@ import "swiper/css/navigation";
 const ProfileImage = ({ src, alt, fallbackSrc, className = "review-img" }) => {
   const [imageSrc, setImageSrc] = useState(src);
   const [retryCount, setRetryCount] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
   const maxRetries = 2;
 
   const handleError = () => {
     if (retryCount < maxRetries) {
       // Retry loading the original image
       setRetryCount((prev) => prev + 1);
-      setIsLoading(true);
       // Force reload by adding a cache-busting parameter
       setImageSrc(`${src}?retry=${retryCount + 1}&t=${Date.now()}`);
     } else {
       // Use fallback after max retries
       setImageSrc(fallbackSrc);
-      setIsLoading(false);
     }
-  };
-
-  const handleLoad = () => {
-    setIsLoading(false);
   };
 
   // Reset when src prop changes
   useEffect(() => {
     setImageSrc(src);
     setRetryCount(0);
-    setIsLoading(true);
   }, [src]);
 
   return (
@@ -50,11 +42,6 @@ const ProfileImage = ({ src, alt, fallbackSrc, className = "review-img" }) => {
       className={className}
       alt={alt}
       onError={handleError}
-      onLoad={handleLoad}
-      style={{
-        opacity: isLoading ? 0.7 : 1,
-        transition: "opacity 0.3s ease",
-      }}
     />
   );
 };
