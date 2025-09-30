@@ -13,6 +13,52 @@ gsap.registerPlugin(ScrollTrigger);
 import "swiper/css";
 import "swiper/css/navigation";
 
+const ProfileImage = ({ src, alt, fallbackSrc, className = "review-img" }) => {
+  const [imageSrc, setImageSrc] = useState(src);
+  const [retryCount, setRetryCount] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
+  const maxRetries = 2;
+
+  const handleError = () => {
+    if (retryCount < maxRetries) {
+      // Retry loading the original image
+      setRetryCount((prev) => prev + 1);
+      setIsLoading(true);
+      // Force reload by adding a cache-busting parameter
+      setImageSrc(`${src}?retry=${retryCount + 1}&t=${Date.now()}`);
+    } else {
+      // Use fallback after max retries
+      setImageSrc(fallbackSrc);
+      setIsLoading(false);
+    }
+  };
+
+  const handleLoad = () => {
+    setIsLoading(false);
+  };
+
+  // Reset when src prop changes
+  useEffect(() => {
+    setImageSrc(src);
+    setRetryCount(0);
+    setIsLoading(true);
+  }, [src]);
+
+  return (
+    <img
+      src={imageSrc}
+      className={className}
+      alt={alt}
+      onError={handleError}
+      onLoad={handleLoad}
+      style={{
+        opacity: isLoading ? 0.7 : 1,
+        transition: "opacity 0.3s ease",
+      }}
+    />
+  );
+};
+
 const Reviews = () => {
   const reviewsTextRef = useRef(null);
   const swiperRef = useRef(null);
@@ -185,14 +231,10 @@ const Reviews = () => {
                   </div>
                   <div className="profile">
                     <div className="avatar-container">
-                      <img
-                        src={review.image || ""}
-                        className="review-img"
+                      <ProfileImage
+                        src={review.image}
                         alt={review.name}
-                        onError={(e) => {
-                          e.target.src =
-                            "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzIiIGZpbGw9IiM2MzY2RjEiLz4KPHN2ZyB4PSIyMCIgeT0iMjAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj4KPHBhdGggZD0iTTEyIDEyQzE0LjIwOTEgMTIgMTYgMTAuMjA5MSAxNiA4QzE2IDUuNzkwODYgMTQuMjA5MSA0IDEyIDRDOS43OTA4NiA0IDggNS43OTA4NiA4IDhDOCAxMC4yMDkxIDkuNzkwODYgMTIgMTIgMTJaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTIgMTRDOC42ODYyOSAxNCA2IDE2LjY4NjMgNiAyMEgxOEMxOCAxNi42ODYzIDE1LjMxMzcgMTQgMTIgMTRaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4KPC9zdmc+";
-                        }}
+                        fallbackSrc="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzIiIGZpbGw9IiM2MzY2RjEiLz4KPHN2ZyB4PSIyMCIgeT0iMjAiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIj4KPHBhdGggZD0iTTEyIDEyQzE0LjIwOTEgMTIgMTYgMTAuMjA5MSAxNiA4QzE2IDUuNzkwODYgMTQuMjA5MSA0IDEyIDRDOS43OTA4NiA0IDggNS43OTA4NiA4IDhDOCAxMC4yMDkxIDkuNzkwODYgMTIgMTIgMTJaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTIgMTRDOC42ODYyOSAxNCA2IDE2LjY4NjMgNiAyMEgxOEMxOCAxNi42ODYzIDE1LjMxMzcgMTQgMTIgMTRaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4KPC9zdmc+"
                       />
                       <div className="avatar-border"></div>
                     </div>

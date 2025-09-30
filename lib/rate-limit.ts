@@ -96,8 +96,3 @@ export const reviewRateLimit = (request: NextRequest) => rateLimit({
   windowMs: 5 * 60 * 1000, // 5 minutes
   maxRequests: 2 // 2 review attempts per 5 minutes (allows for 1 retry)
 }, request);
-
-export const generalRateLimit = (request: NextRequest) => rateLimit({
-  windowMs: 60 * 1000, // 1 minute
-  maxRequests: 60 // 60 requests per minute
-}, request);

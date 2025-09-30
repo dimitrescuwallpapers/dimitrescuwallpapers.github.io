@@ -18,6 +18,7 @@ const WriteReviewForm = () => {
   const [submitMessage, setSubmitMessage] = useState("");
   const [hasExistingReview, setHasExistingReview] = useState(false);
   const [isCheckingReview, setIsCheckingReview] = useState(true);
+  const [retryAfter, setRetryAfter] = useState(null);
 
   // Check if user already has a review
   const checkExistingReview = async () => {
@@ -53,6 +54,26 @@ const WriteReviewForm = () => {
       setIsCheckingReview(false);
     }
   }, [session]);
+
+  // Countdown timer for rate limiting
+  useEffect(() => {
+    if (retryAfter && retryAfter > 0) {
+      console.log("Starting countdown timer with:", retryAfter, "seconds");
+      const timer = setInterval(() => {
+        setRetryAfter((prev) => {
+          console.log("Countdown tick:", prev, "seconds remaining");
+          if (prev <= 1) {
+            console.log("Countdown finished, clearing message");
+            setSubmitMessage("");
+            return null;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+
+      return () => clearInterval(timer);
+    }
+  }, [retryAfter]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -158,8 +179,28 @@ const WriteReviewForm = () => {
           setSubmitMessage(
             "You have already submitted a review. Each user can only submit one review."
           );
+          setRetryAfter(null);
           return;
         }
+
+        // Handle rate limiting (429 status)
+        if (response.status === 429) {
+          const waitTime = data.retryAfter || 0;
+          console.log("Rate limit triggered, wait time:", waitTime, "seconds");
+          setRetryAfter(waitTime);
+          setSubmitMessage(
+            `Too many requests. Please wait before trying again.`
+          );
+          return;
+        }
+
+        // Handle security alerts specifically
+        if (data.securityAlert) {
+          setSubmitMessage(data.message || data.error);
+          setRetryAfter(null);
+          return;
+        }
+
         throw new Error(data.error || "Failed to submit review");
       }
 
@@ -191,10 +232,17 @@ const WriteReviewForm = () => {
         <div className="row justify-content-center">
           <div className="col-lg-8 col-md-10">
             <div className="review-form-container text-center">
-              <div className="spinner-border text-primary" role="status">
-                <span className="visually-hidden">Loading...</span>
+              <div className="review-status-checking">
+                <div className="status-spinner">
+                  <div className="spinner-ring"></div>
+                  <div className="spinner-ring"></div>
+                  <div className="spinner-ring"></div>
+                </div>
+                <h4 className="status-title">Checking Review Status</h4>
+                <p className="status-message">
+                  Please wait while we check your review history...
+                </p>
               </div>
-              <p className="mt-3">Checking your review status...</p>
             </div>
           </div>
         </div>
@@ -315,12 +363,25 @@ const WriteReviewForm = () => {
                     submitMessage.includes("error") ||
                     submitMessage.includes("already submitted") ||
                     submitMessage.includes("Please fill") ||
-                    submitMessage.includes("must be at least")
+                    submitMessage.includes("must be at least") ||
+                    submitMessage.includes("SECURITY ALERT") ||
+                    submitMessage.includes("Too many requests")
                       ? "alert-danger"
                       : "alert-success"
                   } mb-3`}
                 >
                   {submitMessage}
+                  {retryAfter && retryAfter > 0 && (
+                    <div className="mt-2">
+                      <div className="countdown-display">
+                        <i className="bi bi-clock me-1"></i>
+                        <strong>
+                          Time remaining: {Math.floor(retryAfter / 60)}{" "}
+                          minute(s) {retryAfter % 60} second(s)
+                        </strong>
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -328,7 +389,7 @@ const WriteReviewForm = () => {
                 <button
                   type="submit"
                   className="btn btn-primary btn-lg px-5"
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || (retryAfter && retryAfter > 0)}
                 >
                   {isSubmitting ? (
                     <>
@@ -338,6 +399,11 @@ const WriteReviewForm = () => {
                         aria-hidden="true"
                       ></span>
                       Submitting...
+                    </>
+                  ) : retryAfter && retryAfter > 0 ? (
+                    <>
+                      <i className="bi bi-clock me-2"></i>
+                      Rate Limited
                     </>
                   ) : (
                     "Submit Review"

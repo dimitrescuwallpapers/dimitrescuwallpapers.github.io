@@ -71,7 +71,7 @@ const ReviewsText = () => {
   }, [refreshKey]);
 
   useEffect(() => {
-    let elements = document.querySelectorAll(".exploretext");
+    let elements = document.querySelectorAll(".reviewtext");
 
     elements.forEach((element) => {
       let innerText = element.getAttribute("data-text") || element.innerText;
@@ -95,7 +95,7 @@ const ReviewsText = () => {
     let mq = gsap.matchMedia();
 
     gsap.fromTo(
-      ".exploretext .letter",
+      ".reviewtext .letter",
       { y: "0%" },
       {
         y: "-100%",
@@ -114,7 +114,7 @@ const ReviewsText = () => {
 
     mq.add("(max-width: 991px)", () => {
       gsap.fromTo(
-        ".exploretext .letter",
+        ".reviewtext .letter",
         { y: "0%" },
         {
           y: "-100%",
@@ -141,7 +141,7 @@ const ReviewsText = () => {
     <div key={refreshKey} className="text-center reviewtextcontainer">
       <Link
         href="/write-a-review"
-        className="exploretext mx-auto"
+        className="reviewtext mx-auto"
         data-text="Write a Review"
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
