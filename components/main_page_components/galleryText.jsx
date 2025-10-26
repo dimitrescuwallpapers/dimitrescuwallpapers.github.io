@@ -72,6 +72,7 @@ const GalleryText = () => {
 
   useEffect(() => {
     let elements = document.querySelectorAll(".exploretext");
+    let triggers = [];
 
     elements.forEach((element) => {
       let innerText = element.getAttribute("data-text") || element.innerText;
@@ -94,7 +95,7 @@ const GalleryText = () => {
 
     let mq = gsap.matchMedia();
 
-    gsap.fromTo(
+    const trigger1 = gsap.fromTo(
       ".exploretext .letter",
       { y: "0%" },
       {
@@ -111,9 +112,10 @@ const GalleryText = () => {
         },
       }
     );
+    triggers.push(trigger1.scrollTrigger);
 
     mq.add("(max-width: 991px)", () => {
-      gsap.fromTo(
+      const trigger2 = gsap.fromTo(
         ".exploretext .letter",
         { y: "0%" },
         {
@@ -130,10 +132,14 @@ const GalleryText = () => {
           },
         }
       );
+      triggers.push(trigger2.scrollTrigger);
     });
 
     return () => {
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+      triggers.forEach((trigger) => {
+        if (trigger) trigger.kill();
+      });
+      mq.kill();
     };
   }, [refreshKey]);
 
