@@ -106,8 +106,6 @@ const Carousel = () => {
       id="carouselExampleInterval"
       className="carousel slide"
       data-bs-ride="carousel"
-      data-aos="fade-up"
-      data-aos-delay={150}
     >
       <div className="carousel-inner">
         {/* Daniela Dimitrescu */}

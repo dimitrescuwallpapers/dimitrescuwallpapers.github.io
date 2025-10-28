@@ -1,17 +1,6 @@
 import { JsonLd } from "react-schemaorg";
-import Footer from "@/components/footer";
-import Preloader from "@/components/preloader";
-import ScrollToTopButton from "@/components/scroll_to_top";
-import HomeNavbar from "@/components/home_navbar";
-import Carousel from "@/components/main_page_components/carousel";
+import HomePageMaster from "@/components/home_page_master";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Daniela-Main.jpg";
-import FeaturedSection from "@/components/main_page_components/featured";
-import CastleDimitrescuSection from "@/components/main_page_components/castle";
-import AiCharacters from "@/components/main_page_components/aicharacters";
-import StoriesSection from "@/components/main_page_components/stories";
-import ModsSection from "@/components/main_page_components/mods";
-import Previews from "@/components/main_page_components/previews";
-import Reviews from "@/components/main_page_components/reviews";
 
 const twittercardimg = `https://dimitrescuwallpapers.vercel.app${DanielaMain.src}`;
 
@@ -90,20 +79,7 @@ const HomePage = () => {
         `}
       </style>
       <JsonLd item={websiteSchema} />
-      <HomeNavbar />
-      <Carousel />
-      <main id="main">
-        <FeaturedSection />
-        <CastleDimitrescuSection />
-        <AiCharacters />
-        <StoriesSection />
-        <ModsSection />
-        <Previews />
-        <Reviews />
-      </main>
-      <Footer />
-      <ScrollToTopButton />
-      <Preloader />
+      <HomePageMaster />
     </>
   );
 };
