@@ -24,6 +24,7 @@ const Preloader = ({ images = [] }) => {
         preloaderElement.classList.add("start-animations");
         setTimeout(() => {
           setPreloaderVisible(false);
+          document.body.classList.remove("preloader-active");
           ScrollTrigger.refresh();
         }, 600);
       }, 700);
@@ -46,6 +47,10 @@ const Preloader = ({ images = [] }) => {
   };
 
   useEffect(() => {
+    window.scrollTo(0, 0);
+
+    document.body.classList.add("preloader-active");
+
     if (images.length === 0) {
       checkPageComplete();
       return;
@@ -87,6 +92,7 @@ const Preloader = ({ images = [] }) => {
 
     return () => {
       window.removeEventListener("load", handleHidePreloader);
+      document.body.classList.remove("preloader-active");
     };
   }, [images]);
 

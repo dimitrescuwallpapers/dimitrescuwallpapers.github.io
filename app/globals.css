@@ -9,6 +9,10 @@ body {
   overflow-x: hidden;
 }
 
+body.preloader-active {
+  overflow: hidden;
+}
+
 a,
 a:hover {
   text-decoration: none !important;
@@ -397,7 +401,7 @@ a {
 }
 
 #carouselExampleInterval {
-  margin-top: 100px !important;
+  padding-top: 100px !important;
 }
 
 .header .logo img {
