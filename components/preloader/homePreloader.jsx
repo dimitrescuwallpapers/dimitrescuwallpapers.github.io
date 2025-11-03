@@ -1,12 +1,11 @@
 "use client";
 
-import styles from "./style.module.css";
+import "./style.css";
 import { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { slideUp } from "./anim";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-gsap.registerPlugin(useGSAP);
 import Image from "next/image";
 import Logo from "@/img/Logo-HighRes.png";
 
@@ -42,7 +41,7 @@ export default function Index() {
       variants={slideUp}
       initial="initial"
       exit="exit"
-      className={styles.introduction}
+      className="introduction"
     >
       {dimension.width > 0 && (
         <>
@@ -61,85 +60,119 @@ export default function Index() {
 }
 
 function MaskText() {
-  const dimitrescuRef = useRef(null);
-  const wallpapersRef = useRef(null);
+  const dimitrescuTextRef = useRef(null);
+  const wallpapersTextRef = useRef(null);
   const logoRef = useRef(null);
-  const [dimitrescuInView, setDimitrescuInView] = useState(false);
-  const [wallpapersInView, setWallpapersInView] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setDimitrescuInView(true);
-      setWallpapersInView(true);
-    }, 500);
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  const dimitrescuAnimation = {
-    initial: { y: "170%", x: "25%" },
-    enter: {
-      y: "0%",
-      x: "25%",
-      transition: {
-        duration: 0.75,
-        ease: [0.33, 1, 0.68, 1],
-      },
-    },
-  };
-
-  const wallpapersAnimation = {
-    initial: { y: "170%", x: "45%" },
-    enter: {
-      y: "0%",
-      x: "45%",
-      transition: {
-        duration: 0.75,
-        ease: [0.33, 1, 0.68, 1],
-      },
-    },
-  };
 
   useGSAP(() => {
-    gsap.from(logoRef.current, {
-      x: "-480%",
-      duration: 2,
-      rotate: 360,
-      ease: "power2.out",
-      transformOrigin: "center center",
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 991px)", () => {
+      gsap.from(logoRef.current, {
+        x: "-480%",
+        duration: 2,
+        rotate: 360,
+        ease: "power2.out",
+        transformOrigin: "center center",
+      });
+
+      if (dimitrescuTextRef.current) {
+        gsap.fromTo(
+          dimitrescuTextRef.current,
+          { y: "170%", x: "25%" },
+          {
+            y: "0%",
+            x: "25%",
+            duration: 0.75,
+            ease: [0.33, 1, 0.68, 1],
+            delay: 0.5,
+          }
+        );
+      }
+
+      if (wallpapersTextRef.current) {
+        gsap.fromTo(
+          wallpapersTextRef.current,
+          { y: "170%", x: "45%" },
+          {
+            y: "0%",
+            x: "45%",
+            duration: 0.75,
+            ease: [0.33, 1, 0.68, 1],
+            delay: 0.55,
+          }
+        );
+      }
     });
+
+    // Mobile
+    mm.add("(max-width: 1000px)", () => {
+      gsap.from(logoRef.current, {
+        scale: 0,
+        rotate: -360,
+        duration: 1.2,
+        ease: "power2.out",
+        transformOrigin: "center center",
+      });
+
+      if (dimitrescuTextRef.current) {
+        gsap.set(dimitrescuTextRef.current, { y: "170%", x: "0%" });
+        gsap.fromTo(
+          dimitrescuTextRef.current,
+          { y: "170%", x: "0%" },
+          {
+            y: "0%",
+            x: "0%",
+            duration: 0.75,
+            ease: [0.33, 1, 0.68, 1],
+            delay: 0.5,
+          }
+        );
+      }
+
+      if (wallpapersTextRef.current) {
+        gsap.set(wallpapersTextRef.current, { y: "170%", x: "0%" });
+        gsap.fromTo(
+          wallpapersTextRef.current,
+          { y: "170%", x: "0%" },
+          {
+            y: "0%",
+            x: "0%",
+            duration: 0.75,
+            ease: [0.33, 1, 0.68, 1],
+            delay: 0.6,
+          }
+        );
+      }
+    });
+
+    return () => mm.revert();
   });
 
   return (
-    <div className={styles.body}>
-      <div ref={logoRef} className={styles.logoContainer}>
+    <div className="body">
+      <div ref={logoRef} className="logoContainer">
         <Image
           src={Logo}
           alt="Dimitrescu Logo"
           fill
           priority
-          className={styles.logoImage}
+          className="logoImage"
         />
       </div>
-      <div ref={dimitrescuRef} className={styles.lineMask}>
-        <motion.p
-          variants={dimitrescuAnimation}
-          initial="initial"
-          animate={dimitrescuInView ? "enter" : "initial"}
-          className="preloaderText"
-        >
-          Dimitrescu
-        </motion.p>
-      </div>
-      <div ref={wallpapersRef} className={styles.lineMask}>
-        <motion.p
-          variants={wallpapersAnimation}
-          initial="initial"
-          animate={wallpapersInView ? "enter" : "initial"}
-          className="preloaderText"
-        >
-          Wallpapers
-        </motion.p>
+
+      <div className="text-container">
+        <div className="lineMask">
+          <p ref={dimitrescuTextRef} className="preloaderText">
+            Dimitrescu
+          </p>
+        </div>
+
+        <div className="lineMask">
+          <p ref={wallpapersTextRef} className="preloaderText">
+            Wallpapers
+          </p>
+        </div>
       </div>
     </div>
   );

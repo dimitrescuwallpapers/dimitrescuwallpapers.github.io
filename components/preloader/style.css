@@ -80,7 +80,7 @@
 }
 
 .preloaderText {
-    font-weight: 700;
+    font-weight: 400;
     font-family: MeaCulpa, serif;
     color: #ffffff;
     position: relative;
@@ -99,6 +99,63 @@
     z-index: 2;
     width: 38vh;
     height: 38vh;
+}
+
+@media (max-width: 1400px) {
+    .logoContainer {
+        right: 70%;
+    }
+
+    .lineMask {
+        margin-left: -25%;
+    }
+}
+
+@media (max-width: 990px) {
+    .body {
+        justify-content: flex-start;
+        padding-top: 50vh;
+        align-items: center;
+    }
+
+    .logoContainer {
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -80%);
+        position: absolute;
+        width: 75vw;
+    }
+
+    .text-container {
+        width: 100%;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0 20px;
+        box-sizing: border-box;
+    }
+
+    .lineMask {
+        overflow: hidden;
+        width: 100%;
+        margin-left: 0;
+        justify-content: center;
+        padding: 0 10px;
+        box-sizing: border-box;
+        margin-bottom: 0;
+        height: 2.5em;
+    }
+
+    .lineMask:not(:first-child) {
+        margin-top: 1rem;
+    }
+
+    .lineMask p {
+        font-size: 16vw;
+        width: auto;
+        white-space: nowrap;
+    }
 }
 
 .logoImage {

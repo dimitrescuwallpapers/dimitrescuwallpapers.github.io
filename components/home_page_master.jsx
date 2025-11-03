@@ -46,7 +46,7 @@ const HomePageMaster = () => {
         initial="initial"
         animate={!isLoading ? "animate" : ""}
       >
-        <HomeNavbar />
+        {!isLoading && <HomeNavbar />}
         <Carousel />
         <main id="main">
           <FeaturedSection />
