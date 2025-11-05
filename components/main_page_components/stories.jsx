@@ -16,31 +16,82 @@ gsap.registerPlugin(useGSAP);
 gsap.registerPlugin(ScrollTrigger);
 const StoriesSection = () => {
   const storiesTextRef = useRef(null);
+  const scrollTriggerInstances = useRef([]);
 
   useGSAP(() => {
-    gsap.to(storiesTextRef.current, {
-      x: "-231%",
-      scrollTrigger: {
-        trigger: ".storiesText",
-        start: "top 100%",
-        end: "top -150%",
-        scrub: 2,
-      },
-    });
+    // Wait for preloader to finish and page to be ready
+    const initScrollTriggers = () => {
+      // Small delay to ensure DOM is fully ready
+      setTimeout(() => {
+        ScrollTrigger.refresh();
+      }, 100);
 
-    let sections = gsap.utils.toArray(".story-slide");
+      const textTrigger = gsap.to(storiesTextRef.current, {
+        x: "-231%",
+        scrollTrigger: {
+          trigger: ".storiesText",
+          start: "top 100%",
+          end: "top -150%",
+          scrub: 2,
+          invalidateOnRefresh: true,
+        },
+      });
+      scrollTriggerInstances.current.push(textTrigger.scrollTrigger);
 
-    gsap.to(sections, {
-      xPercent: -100 * (sections.length - 1),
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".horizontal-sliders",
-        pin: true,
-        pinSpacing: true,
-        scrub: 1,
-        end: "+=3000",
-      },
-    });
+      let sections = gsap.utils.toArray(".story-slide");
+
+      const sliderTrigger = gsap.to(sections, {
+        xPercent: -100 * (sections.length - 1),
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".horizontal-sliders",
+          pin: true,
+          pinSpacing: true,
+          scrub: 1,
+          end: "+=3000",
+          invalidateOnRefresh: true,
+        },
+      });
+      scrollTriggerInstances.current.push(sliderTrigger.scrollTrigger);
+    };
+
+    // Check if preloader is still active
+    const checkPreloader = () => {
+      const preloader = document.querySelector(".introduction");
+      const isVisible =
+        preloader &&
+        (preloader.offsetParent !== null ||
+          window.getComputedStyle(preloader).display !== "none");
+
+      if (isVisible) {
+        // Preloader is still visible, wait a bit more
+        setTimeout(checkPreloader, 100);
+      } else {
+        // Preloader is gone, wait a bit for exit animation to complete, then initialize
+        setTimeout(() => {
+          initScrollTriggers();
+        }, 300);
+      }
+    };
+
+    // Start checking after a short delay to allow initial render
+    setTimeout(checkPreloader, 200);
+
+    // Refresh on window resize
+    const handleResize = () => {
+      ScrollTrigger.refresh();
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      
+      scrollTriggerInstances.current.forEach((trigger) => {
+        if (trigger) trigger.kill();
+      });
+      scrollTriggerInstances.current = [];
+    };
   });
 
   return (

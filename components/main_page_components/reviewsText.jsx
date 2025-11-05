@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Arrow from "@/img/arrow.png";
 import gsap from "gsap";
 import Link from "next/link";
