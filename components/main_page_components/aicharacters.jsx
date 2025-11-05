@@ -7,30 +7,34 @@ import DanielaAI from "@/img/ai-characters/Daniela-Dimitrescu.webp";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-gsap.registerPlugin(useGSAP);
+import { useScrollTriggerAfterPreloader } from "@/hooks/useScrollTriggerAfterPreloader";
 gsap.registerPlugin(ScrollTrigger);
 const AiCharacters = () => {
   const aiTextRef = useRef(null);
   const bela = useRef(null);
   const cassandra = useRef(null);
   const daniela = useRef(null);
+  const scrollTriggerInstances = useRef([]);
+  const matchMediaRef = useRef(null);
 
-  let mm = gsap.matchMedia();
-
-  useGSAP(() => {
-    gsap.to(aiTextRef.current, {
+  const initScrollTriggers = () => {
+    const textTrigger = gsap.to(aiTextRef.current, {
       x: "157%",
       scrollTrigger: {
         trigger: ".aiText",
         start: "top 100%",
         end: "top -150%",
         scrub: 2,
+        invalidateOnRefresh: true,
       },
     });
+    scrollTriggerInstances.current.push(textTrigger.scrollTrigger);
+
+    let mm = gsap.matchMedia();
+    matchMediaRef.current = mm;
 
     mm.add("(min-width: 991px)", () => {
-      gsap.from(bela.current, {
+      const belaTrigger = gsap.from(bela.current, {
         scale: 0.5,
         duration: 0.1,
         ease: "power1.out",
@@ -39,12 +43,14 @@ const AiCharacters = () => {
           start: "top 100%",
           end: "top 0%",
           scrub: 1,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(belaTrigger.scrollTrigger);
     });
 
     mm.add("(max-width: 991px)", () => {
-      gsap.from(bela.current, {
+      const belaMobileTrigger = gsap.from(bela.current, {
         scale: 0.3,
         duration: 0.7,
         ease: "power3.out",
@@ -53,12 +59,14 @@ const AiCharacters = () => {
           start: "top 95%",
           end: "top 60%",
           scrub: 5,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(belaMobileTrigger.scrollTrigger);
     });
 
     mm.add("(min-width: 991px)", () => {
-      gsap.from(cassandra.current, {
+      const cassandraTrigger = gsap.from(cassandra.current, {
         scale: 0.5,
         duration: 0.1,
         ease: "power1.out",
@@ -67,12 +75,14 @@ const AiCharacters = () => {
           start: "top 100%",
           end: "top 0%",
           scrub: 1,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(cassandraTrigger.scrollTrigger);
     });
 
     mm.add("(max-width: 991px)", () => {
-      gsap.from(cassandra.current, {
+      const cassandraMobileTrigger = gsap.from(cassandra.current, {
         scale: 0.3,
         duration: 1,
         ease: "power3.out",
@@ -81,12 +91,14 @@ const AiCharacters = () => {
           start: "top 95%",
           end: "top 60%",
           scrub: 5,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(cassandraMobileTrigger.scrollTrigger);
     });
 
     mm.add("(min-width: 991px)", () => {
-      gsap.from(daniela.current, {
+      const danielaTrigger = gsap.from(daniela.current, {
         scale: 0.5,
         duration: 0.1,
         ease: "power1.out",
@@ -95,12 +107,14 @@ const AiCharacters = () => {
           start: "top 100%",
           end: "top 0%",
           scrub: 1,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(danielaTrigger.scrollTrigger);
     });
 
     mm.add("(max-width: 991px)", () => {
-      gsap.from(daniela.current, {
+      const danielaMobileTrigger = gsap.from(daniela.current, {
         scale: 0.3,
         duration: 0.7,
         ease: "power3.out",
@@ -109,10 +123,26 @@ const AiCharacters = () => {
           start: "top 100%",
           end: "top 90%",
           scrub: 5,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(danielaMobileTrigger.scrollTrigger);
     });
-  });
+
+    // Return cleanup function
+    return () => {
+      scrollTriggerInstances.current.forEach((trigger) => {
+        if (trigger) trigger.kill();
+      });
+      scrollTriggerInstances.current = [];
+      if (matchMediaRef.current) {
+        matchMediaRef.current.kill();
+        matchMediaRef.current = null;
+      }
+    };
+  };
+
+  useScrollTriggerAfterPreloader(initScrollTriggers);
 
   return (
     <section className="featured" id="ai-characters">

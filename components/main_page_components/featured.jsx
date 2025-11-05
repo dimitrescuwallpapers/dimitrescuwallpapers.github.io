@@ -20,9 +20,8 @@ import Daniela5 from "@/img/gallery/Daniela-Dimitrescu/Featured/Daniela-5.jpg";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
+import { useScrollTriggerAfterPreloader } from "@/hooks/useScrollTriggerAfterPreloader";
 import GalleryText from "@/components/main_page_components/galleryText";
-gsap.registerPlugin(useGSAP);
 gsap.registerPlugin(ScrollTrigger);
 
 const FeaturedSection = () => {
@@ -42,24 +41,29 @@ const FeaturedSection = () => {
   const bela5 = useRef(null);
   const cassandra5 = useRef(null);
   const daniela5 = useRef(null);
+  const scrollTriggerInstances = useRef([]);
+  const matchMediaRef = useRef(null);
 
-  let mm = gsap.matchMedia();
-
-  useGSAP(() => {
-    gsap.to(featuredtextRef.current, {
+  const initScrollTriggers = () => {
+    const textTrigger = gsap.to(featuredtextRef.current, {
       x: "190%",
       scrollTrigger: {
         trigger: ".featuredText",
         start: "top 100%",
         end: "top -150%",
         scrub: 2,
+        invalidateOnRefresh: true,
       },
     });
+    scrollTriggerInstances.current.push(textTrigger.scrollTrigger);
+
+    let mm = gsap.matchMedia();
+    matchMediaRef.current = mm;
 
     // Bela
 
     mm.add("(min-width: 991px)", () => {
-      gsap.from(bela1.current, {
+      const trigger = gsap.from(bela1.current, {
         x: "-60%",
         y: "-2%",
         duration: 0.1,
@@ -69,12 +73,14 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top 0%",
           scrub: 1,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     mm.add("(min-width: 991px)", () => {
-      gsap.from(bela2.current, {
+      const trigger = gsap.from(bela2.current, {
         x: "-60%",
         y: "-2%",
         duration: 0.1,
@@ -84,12 +90,14 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top 0%",
           scrub: 1,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     mm.add("(min-width: 991px)", () => {
-      gsap.from(bela3.current, {
+      const trigger = gsap.from(bela3.current, {
         x: "-60%",
         y: "-2%",
         duration: 0.1,
@@ -99,12 +107,14 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top 0%",
           scrub: 1,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     mm.add("(min-width: 991px)", () => {
-      gsap.from(bela4.current, {
+      const trigger = gsap.from(bela4.current, {
         x: "-60%",
         y: "-2%",
         duration: 0.1,
@@ -114,12 +124,14 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top 0%",
           scrub: 1,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     mm.add("(min-width: 991px)", () => {
-      gsap.from(bela5.current, {
+      const trigger = gsap.from(bela5.current, {
         x: "-60%",
         y: "-2%",
         duration: 0.1,
@@ -129,14 +141,16 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top 0%",
           scrub: 1,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     // Bela Mobile
 
     mm.add("(max-width: 991px)", () => {
-      gsap.from(bela1.current, {
+      const trigger = gsap.from(bela1.current, {
         x: "-100%",
         y: "-10%",
         duration: 1,
@@ -146,12 +160,14 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top -10%",
           scrub: 2,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     mm.add("(max-width: 991px)", () => {
-      gsap.from(bela2.current, {
+      const trigger = gsap.from(bela2.current, {
         x: "-100%",
         y: "-10%",
         duration: 1,
@@ -161,12 +177,14 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top -10%",
           scrub: 2,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     mm.add("(max-width: 991px)", () => {
-      gsap.from(bela3.current, {
+      const trigger = gsap.from(bela3.current, {
         x: "-100%",
         y: "-10%",
         duration: 1,
@@ -176,12 +194,14 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top -10%",
           scrub: 2,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     mm.add("(max-width: 991px)", () => {
-      gsap.from(bela4.current, {
+      const trigger = gsap.from(bela4.current, {
         x: "-100%",
         y: "-10%",
         duration: 1,
@@ -191,12 +211,14 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top -10%",
           scrub: 2,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     mm.add("(max-width: 991px)", () => {
-      gsap.from(bela5.current, {
+      const trigger = gsap.from(bela5.current, {
         x: "-100%",
         y: "-10%",
         duration: 1,
@@ -206,14 +228,16 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top -10%",
           scrub: 2,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     // Cassandra
 
     mm.add("(min-width: 991px)", () => {
-      gsap.from(cassandra1.current, {
+      const trigger = gsap.from(cassandra1.current, {
         y: "2%",
         duration: 0.1,
         ease: "power1.out",
@@ -222,12 +246,14 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top 0%",
           scrub: 1,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     mm.add("(min-width: 991px)", () => {
-      gsap.from(cassandra2.current, {
+      const trigger = gsap.from(cassandra2.current, {
         y: "9%",
         duration: 0.1,
         ease: "power1.out",
@@ -236,12 +262,14 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top 0%",
           scrub: 1,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     mm.add("(min-width: 991px)", () => {
-      gsap.from(cassandra3.current, {
+      const trigger = gsap.from(cassandra3.current, {
         y: "9%",
         duration: 0.1,
         ease: "power1.out",
@@ -250,12 +278,14 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top 0%",
           scrub: 1,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     mm.add("(min-width: 991px)", () => {
-      gsap.from(cassandra4.current, {
+      const trigger = gsap.from(cassandra4.current, {
         y: "9%",
         duration: 0.1,
         ease: "power1.out",
@@ -264,12 +294,14 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top 0%",
           scrub: 1,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     mm.add("(min-width: 991px)", () => {
-      gsap.from(cassandra5.current, {
+      const trigger = gsap.from(cassandra5.current, {
         y: "9%",
         duration: 0.1,
         ease: "power1.out",
@@ -278,14 +310,16 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top 0%",
           scrub: 1,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     // Cassandra Mobile
 
     mm.add("(max-width: 991px)", () => {
-      gsap.from(cassandra1.current, {
+      const trigger = gsap.from(cassandra1.current, {
         x: "100%",
         y: "-10%",
         duration: 1,
@@ -295,12 +329,14 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top -10%",
           scrub: 2,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     mm.add("(max-width: 991px)", () => {
-      gsap.from(cassandra2.current, {
+      const trigger = gsap.from(cassandra2.current, {
         x: "100%",
         y: "-10%",
         duration: 1,
@@ -310,12 +346,14 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top -10%",
           scrub: 2,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     mm.add("(max-width: 991px)", () => {
-      gsap.from(cassandra3.current, {
+      const trigger = gsap.from(cassandra3.current, {
         x: "100%",
         y: "-10%",
         duration: 1,
@@ -325,12 +363,14 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top -10%",
           scrub: 2,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     mm.add("(max-width: 991px)", () => {
-      gsap.from(cassandra4.current, {
+      const trigger = gsap.from(cassandra4.current, {
         x: "100%",
         y: "-10%",
         duration: 1,
@@ -340,12 +380,14 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top -10%",
           scrub: 2,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     mm.add("(max-width: 991px)", () => {
-      gsap.from(cassandra5.current, {
+      const trigger = gsap.from(cassandra5.current, {
         x: "100%",
         y: "-10%",
         duration: 1,
@@ -355,14 +397,16 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top -10%",
           scrub: 2,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     // Daniela
 
     mm.add("(min-width: 991px)", () => {
-      gsap.from(daniela1.current, {
+      const trigger = gsap.from(daniela1.current, {
         x: "60%",
         y: "-2%",
         duration: 0.1,
@@ -372,12 +416,14 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top 0%",
           scrub: 1,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     mm.add("(min-width: 991px)", () => {
-      gsap.from(daniela2.current, {
+      const trigger = gsap.from(daniela2.current, {
         x: "60%",
         y: "-2%",
         duration: 0.1,
@@ -387,12 +433,14 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top 0%",
           scrub: 1,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     mm.add("(min-width: 991px)", () => {
-      gsap.from(daniela3.current, {
+      const trigger = gsap.from(daniela3.current, {
         x: "60%",
         y: "-2%",
         duration: 0.1,
@@ -402,12 +450,14 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top 0%",
           scrub: 1,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     mm.add("(min-width: 991px)", () => {
-      gsap.from(daniela4.current, {
+      const trigger = gsap.from(daniela4.current, {
         x: "60%",
         y: "-2%",
         duration: 0.1,
@@ -417,12 +467,14 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top 0%",
           scrub: 1,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     mm.add("(min-width: 991px)", () => {
-      gsap.from(daniela5.current, {
+      const trigger = gsap.from(daniela5.current, {
         x: "60%",
         y: "-2%",
         duration: 0.1,
@@ -432,14 +484,16 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top 0%",
           scrub: 1,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     // Daniela Mobile
 
     mm.add("(max-width: 991px)", () => {
-      gsap.from(daniela1.current, {
+      const trigger = gsap.from(daniela1.current, {
         y: "10%",
         duration: 1,
         ease: "power3.out",
@@ -448,12 +502,14 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top -10%",
           scrub: 2,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     mm.add("(max-width: 991px)", () => {
-      gsap.from(daniela2.current, {
+      const trigger = gsap.from(daniela2.current, {
         y: "15%",
         duration: 1,
         ease: "power3.out",
@@ -462,12 +518,14 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top -10%",
           scrub: 2,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     mm.add("(max-width: 991px)", () => {
-      gsap.from(daniela3.current, {
+      const trigger = gsap.from(daniela3.current, {
         y: "15%",
         duration: 1,
         ease: "power3.out",
@@ -476,12 +534,14 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top -10%",
           scrub: 2,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     mm.add("(max-width: 991px)", () => {
-      gsap.from(daniela4.current, {
+      const trigger = gsap.from(daniela4.current, {
         y: "15%",
         duration: 1,
         ease: "power3.out",
@@ -490,12 +550,14 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top -10%",
           scrub: 2,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
 
     mm.add("(max-width: 991px)", () => {
-      gsap.from(daniela5.current, {
+      const trigger = gsap.from(daniela5.current, {
         y: "15%",
         duration: 1,
         ease: "power3.out",
@@ -504,10 +566,26 @@ const FeaturedSection = () => {
           start: "top 100%",
           end: "top -10%",
           scrub: 2,
+          invalidateOnRefresh: true,
         },
       });
+      scrollTriggerInstances.current.push(trigger.scrollTrigger);
     });
-  });
+
+    // Return cleanup function
+    return () => {
+      scrollTriggerInstances.current.forEach((trigger) => {
+        if (trigger) trigger.kill();
+      });
+      scrollTriggerInstances.current = [];
+      if (matchMediaRef.current) {
+        matchMediaRef.current.kill();
+        matchMediaRef.current = null;
+      }
+    };
+  };
+
+  useScrollTriggerAfterPreloader(initScrollTriggers);
 
   return (
     <>

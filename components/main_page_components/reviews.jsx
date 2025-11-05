@@ -6,8 +6,7 @@ import ReviewsText from "@/components/main_page_components/reviewsText";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef, useState, useEffect } from "react";
-import { useGSAP } from "@gsap/react";
-gsap.registerPlugin(useGSAP);
+import { useScrollTriggerAfterPreloader } from "@/hooks/useScrollTriggerAfterPreloader";
 gsap.registerPlugin(ScrollTrigger);
 
 import "swiper/css";
@@ -37,12 +36,7 @@ const ProfileImage = ({ src, alt, fallbackSrc, className = "review-img" }) => {
   }, [src]);
 
   return (
-    <img
-      src={imageSrc}
-      className={className}
-      alt={alt}
-      onError={handleError}
-    />
+    <img src={imageSrc} className={className} alt={alt} onError={handleError} />
   );
 };
 
@@ -53,18 +47,31 @@ const Reviews = () => {
   const [loading, setLoading] = useState(true);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [totalSlides, setTotalSlides] = useState(0);
+  const scrollTriggerInstances = useRef([]);
 
-  useGSAP(() => {
-    gsap.to(reviewsTextRef.current, {
+  const initScrollTriggers = () => {
+    const textTrigger = gsap.to(reviewsTextRef.current, {
       x: "231%",
       scrollTrigger: {
         trigger: ".reviewsText",
         start: "top 100%",
         end: "top -150%",
         scrub: 2,
+        invalidateOnRefresh: true,
       },
     });
-  });
+    scrollTriggerInstances.current.push(textTrigger.scrollTrigger);
+
+    // Return cleanup function
+    return () => {
+      scrollTriggerInstances.current.forEach((trigger) => {
+        if (trigger) trigger.kill();
+      });
+      scrollTriggerInstances.current = [];
+    };
+  };
+
+  useScrollTriggerAfterPreloader(initScrollTriggers);
 
   useEffect(() => {
     const fetchReviews = async () => {

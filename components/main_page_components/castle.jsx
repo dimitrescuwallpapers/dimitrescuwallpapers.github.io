@@ -9,8 +9,7 @@ import Castledimitrescu4 from "@/img/Castle-Dimitrescu/Featured4.jpg";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-gsap.registerPlugin(useGSAP);
+import { useScrollTriggerAfterPreloader } from "@/hooks/useScrollTriggerAfterPreloader";
 gsap.registerPlugin(ScrollTrigger);
 
 const CastleDimitrescuSection = () => {
@@ -23,19 +22,22 @@ const CastleDimitrescuSection = () => {
   const img4 = useRef(null);
   const img4div = useRef(null);
   const castletextRef = useRef(null);
+  const scrollTriggerInstances = useRef([]);
 
-  useGSAP(() => {
-    gsap.to(castletextRef.current, {
+  const initScrollTriggers = () => {
+    const textTrigger = gsap.to(castletextRef.current, {
       x: "-150%",
       scrollTrigger: {
         trigger: ".castleText",
         start: "top 100%",
         end: "top -150%",
         scrub: 2,
+        invalidateOnRefresh: true,
       },
     });
+    scrollTriggerInstances.current.push(textTrigger.scrollTrigger);
 
-    gsap.to(img1.current, {
+    const img1Trigger = gsap.to(img1.current, {
       scale: 0.9,
       rotate: 8,
       scrollTrigger: {
@@ -43,10 +45,12 @@ const CastleDimitrescuSection = () => {
         start: "top 30%",
         end: "top 0%",
         scrub: 2,
+        invalidateOnRefresh: true,
       },
     });
+    scrollTriggerInstances.current.push(img1Trigger.scrollTrigger);
 
-    gsap.to(img2.current, {
+    const img2Trigger = gsap.to(img2.current, {
       scale: 0.9,
       rotate: -8,
       scrollTrigger: {
@@ -54,10 +58,12 @@ const CastleDimitrescuSection = () => {
         start: "top 30%",
         end: "top 0%",
         scrub: 2,
+        invalidateOnRefresh: true,
       },
     });
+    scrollTriggerInstances.current.push(img2Trigger.scrollTrigger);
 
-    gsap.to(img3.current, {
+    const img3Trigger = gsap.to(img3.current, {
       scale: 0.9,
       rotate: 17,
       scrollTrigger: {
@@ -65,10 +71,12 @@ const CastleDimitrescuSection = () => {
         start: "top 30%",
         end: "top 0%",
         scrub: 2,
+        invalidateOnRefresh: true,
       },
     });
+    scrollTriggerInstances.current.push(img3Trigger.scrollTrigger);
 
-    gsap.to(img4.current, {
+    const img4Trigger = gsap.to(img4.current, {
       scale: 0.9,
       rotate: -17,
       scrollTrigger: {
@@ -76,9 +84,21 @@ const CastleDimitrescuSection = () => {
         start: "top 30%",
         end: "top 0%",
         scrub: 2,
+        invalidateOnRefresh: true,
       },
     });
-  });
+    scrollTriggerInstances.current.push(img4Trigger.scrollTrigger);
+
+    // Return cleanup function
+    return () => {
+      scrollTriggerInstances.current.forEach((trigger) => {
+        if (trigger) trigger.kill();
+      });
+      scrollTriggerInstances.current = [];
+    };
+  };
+
+  useScrollTriggerAfterPreloader(initScrollTriggers);
 
   return (
     <section className="featured">

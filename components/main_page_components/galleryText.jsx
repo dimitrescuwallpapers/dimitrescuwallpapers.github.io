@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useScrollTriggerAfterPreloader } from "@/hooks/useScrollTriggerAfterPreloader";
 import Arrow from "@/img/arrow.png";
 import gsap from "gsap";
 import Link from "next/link";
@@ -70,7 +70,7 @@ const GalleryText = () => {
     return () => clearTimeout(timer);
   }, [refreshKey]);
 
-  useEffect(() => {
+  const initScrollTriggers = () => {
     let elements = document.querySelectorAll(".exploretext");
     let triggers = [];
 
@@ -109,6 +109,7 @@ const GalleryText = () => {
           end: "top 65%",
           toggleActions: "play none none none",
           scrub: true,
+          invalidateOnRefresh: true,
         },
       }
     );
@@ -129,19 +130,23 @@ const GalleryText = () => {
             end: "top 5%",
             toggleActions: "play none none none",
             scrub: true,
+            invalidateOnRefresh: true,
           },
         }
       );
       triggers.push(trigger2.scrollTrigger);
     });
 
+    // Return cleanup function
     return () => {
       triggers.forEach((trigger) => {
         if (trigger) trigger.kill();
       });
       mq.kill();
     };
-  }, [refreshKey]);
+  };
+
+  useScrollTriggerAfterPreloader(initScrollTriggers);
 
   return (
     <div key={refreshKey} className="text-center exploretextcontainer">
