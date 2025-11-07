@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useScrollLock } from "@/hooks/useScrollLock";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,6 +12,9 @@ const Preloader = ({ images = [] }) => {
   const [progress, setProgress] = useState(0);
   const [showPercentage, setShowPercentage] = useState(true);
   const preloaderRef = useRef(null);
+
+  // Prevent scrolling while preloader is active
+  useScrollLock(isPreloaderVisible);
 
   const handleHidePreloader = () => {
     if (preloaderRef.current) {
@@ -47,8 +51,6 @@ const Preloader = ({ images = [] }) => {
   };
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-
     document.body.classList.add("preloader-active");
 
     if (images.length === 0) {

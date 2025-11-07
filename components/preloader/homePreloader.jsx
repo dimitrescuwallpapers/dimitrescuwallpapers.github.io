@@ -8,9 +8,13 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import Image from "next/image";
 import Logo from "@/img/Logo-HighRes.png";
+import { useScrollLock } from "@/hooks/useScrollLock";
 
 export default function Index() {
   const [dimension, setDimension] = useState({ width: 0, height: 0 });
+
+  // Prevent scrolling while preloader is active
+  useScrollLock();
 
   useEffect(() => {
     setDimension({ width: window.innerWidth, height: window.innerHeight });
