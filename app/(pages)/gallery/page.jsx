@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { JsonLd } from "react-schemaorg";
-import Preloader from "@/components/preloader";
+import RouteTransition from "@/components/preloader/RouteTransition";
 import Bela from "@/img/gallery/Bela-Dimitrescu/Bela.webp";
 import Cassandra from "@/img/gallery/Cassandra-Dimitrescu/Cassandra.webp";
 import Daniela from "@/img/gallery/Daniela-Dimitrescu/Daniela.webp";
@@ -72,9 +72,9 @@ const GalleryPage = () => {
   };
 
   return (
-    <>
+    <RouteTransition isRouteChange={true} text="Gallery">
       <JsonLd item={websiteSchema} />
-      <main id="main" data-aos="fade-up" data-aos-delay={150}>
+      <main id="main">
         {/* ======= End Page Header ======= */}
         <div className="page-header d-flex align-items-center">
           <div className="container position-relative">
@@ -162,10 +162,9 @@ const GalleryPage = () => {
             </div>
           </div>
         </section>
+        {/* End #main */}
       </main>
-      {/* End #main */}
-      <Preloader />
-    </>
+    </RouteTransition>
   );
 };
 
