@@ -3,7 +3,7 @@
 import "./style.css";
 import { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
-import { slideUp, slideUpFromBottom } from "./anim";
+import { slideUpFromBottom } from "./anim";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import Image from "next/image";
@@ -21,20 +21,20 @@ export default function Index({ isRouteChange = false, text }) {
     setDimension({ width: window.innerWidth, height: window.innerHeight });
   }, []);
 
-  // Auto-trigger exit animation for route changes
+  // Auto-trigger exit animation for both initial load and route changes
   useEffect(() => {
+    // Go to animate state immediately
+    const animateTimer = setTimeout(() => {
+      setAnimationState("animate");
+    }, 100);
+
+    // After showing the text, trigger exit
+    const exitTimer = setTimeout(() => {
+      setAnimationState("exit");
+    }, 1800);
+
+    // Unmount after exit animation completes (only for route changes)
     if (isRouteChange) {
-      // Go to animate state immediately
-      const animateTimer = setTimeout(() => {
-        setAnimationState("animate");
-      }, 100);
-
-      // After showing the text, trigger exit
-      const exitTimer = setTimeout(() => {
-        setAnimationState("exit");
-      }, 1800); // Show text for a bit
-
-      // Unmount after exit animation completes
       const unmountTimer = setTimeout(() => {
         setAnimationState("complete");
       }, 3400); // Exit animation duration + delay
@@ -45,6 +45,11 @@ export default function Index({ isRouteChange = false, text }) {
         clearTimeout(unmountTimer);
       };
     }
+
+    return () => {
+      clearTimeout(animateTimer);
+      clearTimeout(exitTimer);
+    };
   }, [isRouteChange]);
 
   // Default paths (bottom downward) - adjusted for SVG offset of 500px upward
@@ -94,14 +99,18 @@ export default function Index({ isRouteChange = false, text }) {
       d: initialPathTop,
       transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1] },
     },
+    animate: {
+      d: initialPathTop, // Keep curved during animate phase
+      transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1] },
+    },
     exit: {
       d: targetPathTop,
       transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1], delay: 0.3 },
     },
   };
 
-  // Different animation variants for route change
-  const slideVariant = isRouteChange ? slideUpFromBottom : slideUp;
+  // Use slideUpFromBottom for both initial load and route changes
+  const slideVariant = slideUpFromBottom;
 
   // Don't render if animation is complete for route changes
   if (isRouteChange && animationState === "complete") {
@@ -112,7 +121,7 @@ export default function Index({ isRouteChange = false, text }) {
     <motion.div
       variants={slideVariant}
       initial="initial"
-      animate={isRouteChange ? animationState : undefined}
+      animate={animationState}
       exit="exit"
       className="introduction"
     >
@@ -125,7 +134,11 @@ export default function Index({ isRouteChange = false, text }) {
               variants={curveTop}
               initial="initial"
               animate={
-                isRouteChange && animationState === "exit" ? "exit" : undefined
+                animationState === "exit"
+                  ? "exit"
+                  : animationState === "animate"
+                  ? "animate"
+                  : undefined
               }
               exit="exit"
             ></motion.path>
@@ -135,12 +148,10 @@ export default function Index({ isRouteChange = false, text }) {
               variants={curveBottom}
               initial="initial"
               animate={
-                isRouteChange
-                  ? animationState === "exit"
-                    ? "exit"
-                    : animationState === "animate"
-                    ? "animate"
-                    : undefined
+                animationState === "exit"
+                  ? "exit"
+                  : animationState === "animate"
+                  ? "animate"
                   : undefined
               }
               exit="exit"

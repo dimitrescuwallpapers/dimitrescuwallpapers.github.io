@@ -1,4 +1,4 @@
-import Preloader from "@/components/preloader";
+import RouteTransition from "@/components/preloader/RouteTransition";
 import { JsonLd } from "react-schemaorg";
 import Aboutimg from "@/img/about-img.webp";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Daniela-Main.jpg";
@@ -68,9 +68,9 @@ const AboutPage = () => {
   };
 
   return (
-    <>
+    <RouteTransition isRouteChange={true} text="About">
       <JsonLd item={websiteSchema} />
-      <main id="main" data-aos="fade-up" data-aos-delay={150}>
+      <main id="main">
         {/* ======= About Section ======= */}
         <section id="about" className="about">
           <div id="about" className="container">
@@ -121,8 +121,7 @@ const AboutPage = () => {
         {/* End About Section */}
       </main>
       {/* End #main */}
-      <Preloader />
-    </>
+    </RouteTransition>
   );
 };
 
