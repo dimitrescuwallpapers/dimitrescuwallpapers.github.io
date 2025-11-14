@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { JsonLd } from "react-schemaorg";
-import RouteTransition from "@/components/preloader/RouteTransition";
+import PreloaderWrapper from "@/components/preloader/PreloaderWrapper";
 import Bela from "@/img/gallery/Bela-Dimitrescu/Bela.webp";
 import Cassandra from "@/img/gallery/Cassandra-Dimitrescu/Cassandra.webp";
 import Daniela from "@/img/gallery/Daniela-Dimitrescu/Daniela.webp";
@@ -72,7 +72,7 @@ const GalleryPage = () => {
   };
 
   return (
-    <RouteTransition isRouteChange={true} text="Gallery">
+    <PreloaderWrapper isRouteChange={true} text="Gallery">
       <JsonLd item={websiteSchema} />
       <main id="main">
         {/* ======= End Page Header ======= */}
@@ -164,7 +164,7 @@ const GalleryPage = () => {
         </section>
         {/* End #main */}
       </main>
-    </RouteTransition>
+    </PreloaderWrapper>
   );
 };
 

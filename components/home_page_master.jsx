@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Footer from "@/components/footer";
-import Preloader from "@/components/preloader/homePreloader";
+import Preloader from "@/components/preloader/preloader";
 import ScrollToTopButton from "@/components/scroll_to_top";
 import HomeNavbar from "@/components/home_navbar";
 import Carousel from "@/components/main_page_components/carousel";

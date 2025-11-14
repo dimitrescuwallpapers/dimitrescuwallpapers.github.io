@@ -1,21 +1,35 @@
 "use client";
 
 import "./style.css";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useMemo } from "react";
 import { motion } from "framer-motion";
-import { slideUpFromBottom } from "./anim";
+import { slideUpFromBottom, slideUpFromBottomHomepage } from "./anim";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import Image from "next/image";
 import Logo from "@/img/Logo-HighRes.webp";
 import { useScrollLock } from "@/hooks/useScrollLock";
 
+// Animation timing constants (in milliseconds)
+const TIMING = {
+  ANIMATE_DELAY: 100,
+  EXIT_DELAY: 1800,
+  UNMOUNT_DELAY: 3400,
+};
+
+// SVG configuration
+const SVG_CONFIG = {
+  OFFSET: 500,
+  CURVE_DEPTH: 300,
+};
+
 export default function Index({ isRouteChange = false, text }) {
   const [dimension, setDimension] = useState({ width: 0, height: 0 });
   const [animationState, setAnimationState] = useState("initial");
 
-  // Prevent scrolling while preloader is active
-  useScrollLock();
+  // Only prevent scrolling while preloader is actually visible
+  const shouldLockScroll = animationState !== "complete";
+  useScrollLock(shouldLockScroll);
 
   useEffect(() => {
     setDimension({ width: window.innerWidth, height: window.innerHeight });
@@ -23,21 +37,19 @@ export default function Index({ isRouteChange = false, text }) {
 
   // Auto-trigger exit animation for both initial load and route changes
   useEffect(() => {
-    // Go to animate state immediately
     const animateTimer = setTimeout(() => {
       setAnimationState("animate");
-    }, 100);
+    }, TIMING.ANIMATE_DELAY);
 
-    // After showing the text, trigger exit
     const exitTimer = setTimeout(() => {
       setAnimationState("exit");
-    }, 1800);
+    }, TIMING.EXIT_DELAY);
 
     // Unmount after exit animation completes (only for route changes)
     if (isRouteChange) {
       const unmountTimer = setTimeout(() => {
         setAnimationState("complete");
-      }, 3400); // Exit animation duration + delay
+      }, TIMING.UNMOUNT_DELAY);
 
       return () => {
         clearTimeout(animateTimer);
@@ -52,65 +64,77 @@ export default function Index({ isRouteChange = false, text }) {
     };
   }, [isRouteChange]);
 
-  // Default paths (bottom downward) - adjusted for SVG offset of 500px upward
-  const initialPath = `M0 500 L${dimension.width} 500 L${dimension.width} ${
-    dimension.height + 500
-  } Q${dimension.width / 2} ${dimension.height + 800} 0 ${
-    dimension.height + 500
-  }  L0 500`;
+  // Memoize SVG path calculations for performance
+  const paths = useMemo(() => {
+    const { width, height } = dimension;
+    const { OFFSET, CURVE_DEPTH } = SVG_CONFIG;
 
-  const targetPath = `M0 500 L${dimension.width} 500 L${dimension.width} ${
-    dimension.height + 500
-  } Q${dimension.width / 2} ${dimension.height + 500} 0 ${
-    dimension.height + 500
-  }  L0 500`;
+    return {
+      // Bottom downward curve paths
+      initialPath: `M0 ${OFFSET} L${width} ${OFFSET} L${width} ${
+        height + OFFSET
+      } Q${width / 2} ${height + OFFSET + CURVE_DEPTH} 0 ${
+        height + OFFSET
+      } L0 ${OFFSET}`,
 
-  // ⬆️ Top upward curve - adjusted for SVG offset of 500px upward
-  const initialPathTop = `M0 ${dimension.height + 500} L${dimension.width} ${
-    dimension.height + 500
-  } L${dimension.width} 500 Q${dimension.width / 2} 270 0 500 L0 ${
-    dimension.height + 500
-  }`;
+      targetPath: `M0 ${OFFSET} L${width} ${OFFSET} L${width} ${
+        height + OFFSET
+      } Q${width / 2} ${height + OFFSET} 0 ${height + OFFSET} L0 ${OFFSET}`,
 
-  const targetPathTop = `M0 ${dimension.height + 500} L${dimension.width} ${
-    dimension.height + 500
-  } L${dimension.width} 500 Q${dimension.width / 2} 500 0 500 L0 ${
-    dimension.height + 500
-  }`;
+      // Top upward curve paths
+      initialPathTop: `M0 ${height + OFFSET} L${width} ${
+        height + OFFSET
+      } L${width} ${OFFSET} Q${width / 2} ${OFFSET - 230} 0 ${OFFSET} L0 ${
+        height + OFFSET
+      }`,
 
-  // Motion variants
-  const curveBottom = {
-    initial: {
-      d: initialPath,
-      transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1] },
-    },
-    animate: {
-      d: initialPath, // Keep curved during animate phase (route changes)
-      transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1] },
-    },
-    exit: {
-      d: targetPath,
-      transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1], delay: 0.3 },
-    },
-  };
+      targetPathTop: `M0 ${height + OFFSET} L${width} ${
+        height + OFFSET
+      } L${width} ${OFFSET} Q${width / 2} ${OFFSET} 0 ${OFFSET} L0 ${
+        height + OFFSET
+      }`,
+    };
+  }, [dimension]);
 
-  const curveTop = {
-    initial: {
-      d: initialPathTop,
-      transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1] },
-    },
-    animate: {
-      d: initialPathTop, // Keep curved during animate phase
-      transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1] },
-    },
-    exit: {
-      d: targetPathTop,
-      transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1], delay: 0.3 },
-    },
-  };
+  // Memoize curve animation variants for performance
+  const curveVariants = useMemo(() => {
+    const ease = [0.76, 0, 0.24, 1];
 
-  // Use slideUpFromBottom for both initial load and route changes
-  const slideVariant = slideUpFromBottom;
+    return {
+      curveBottom: {
+        initial: {
+          d: paths.initialPath,
+          transition: { duration: 0.7, ease },
+        },
+        animate: {
+          d: paths.initialPath,
+          transition: { duration: 0.7, ease },
+        },
+        exit: {
+          d: paths.targetPath,
+          transition: { duration: 0.7, ease, delay: 0.3 },
+        },
+      },
+      curveTop: {
+        initial: {
+          d: paths.initialPathTop,
+          transition: { duration: 0.7, ease },
+        },
+        animate: {
+          d: paths.initialPathTop,
+          transition: { duration: 0.7, ease },
+        },
+        exit: {
+          d: paths.targetPathTop,
+          transition: { duration: 0.7, ease, delay: 0.3 },
+        },
+      },
+    };
+  }, [paths]);
+
+  const slideVariant = isRouteChange
+    ? slideUpFromBottom
+    : slideUpFromBottomHomepage;
 
   // Don't render if animation is complete for route changes
   if (isRouteChange && animationState === "complete") {
@@ -131,31 +155,31 @@ export default function Index({ isRouteChange = false, text }) {
           <svg>
             {/* Top upward curve */}
             <motion.path
-              variants={curveTop}
+              variants={curveVariants.curveTop}
               initial="initial"
               animate={
-                animationState === "exit"
-                  ? "exit"
-                  : animationState === "animate"
+                animationState === "animate"
                   ? "animate"
+                  : animationState === "exit"
+                  ? "exit"
                   : undefined
               }
               exit="exit"
-            ></motion.path>
+            />
 
             {/* Bottom downward curve */}
             <motion.path
-              variants={curveBottom}
+              variants={curveVariants.curveBottom}
               initial="initial"
               animate={
-                animationState === "exit"
-                  ? "exit"
-                  : animationState === "animate"
+                animationState === "animate"
                   ? "animate"
+                  : animationState === "exit"
+                  ? "exit"
                   : undefined
               }
               exit="exit"
-            ></motion.path>
+            />
           </svg>
         </>
       )}
@@ -227,7 +251,7 @@ function MaskText({ isRouteChange = false, text }) {
               x: "25%",
               duration: 0.75,
               ease: [0.33, 1, 0.68, 1],
-              delay: 0.5,
+              delay: 0.7,
             }
           );
         }
@@ -241,15 +265,16 @@ function MaskText({ isRouteChange = false, text }) {
               x: "45%",
               duration: 0.75,
               ease: [0.33, 1, 0.68, 1],
-              delay: 0.55,
+              delay: 0.7,
             }
           );
         }
       });
 
-      // Mobile
+      // Mobile animations
       mm.add("(max-width: 1000px)", () => {
         gsap.from(logoRef.current, {
+          delay: 1,
           scale: 0,
           rotate: -360,
           duration: 1.2,
@@ -267,7 +292,7 @@ function MaskText({ isRouteChange = false, text }) {
               x: "0%",
               duration: 0.75,
               ease: [0.33, 1, 0.68, 1],
-              delay: 0.5,
+              delay: 1,
             }
           );
         }
@@ -282,7 +307,7 @@ function MaskText({ isRouteChange = false, text }) {
               x: "0%",
               duration: 0.75,
               ease: [0.33, 1, 0.68, 1],
-              delay: 0.6,
+              delay: 1,
             }
           );
         }

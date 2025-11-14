@@ -1,4 +1,4 @@
-import RouteTransition from "@/components/preloader/RouteTransition";
+import PreloaderWrapper from "@/components/preloader/PreloaderWrapper";
 import { JsonLd } from "react-schemaorg";
 import Aboutimg from "@/img/about-img.webp";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Daniela-Main.jpg";
@@ -68,7 +68,7 @@ const AboutPage = () => {
   };
 
   return (
-    <RouteTransition isRouteChange={true} text="About">
+    <PreloaderWrapper isRouteChange={true} text="About">
       <JsonLd item={websiteSchema} />
       <main id="main">
         {/* ======= About Section ======= */}
@@ -90,8 +90,9 @@ const AboutPage = () => {
                   <strong>About</strong>
                 </li>
                 <p className="py-1">
-                  Just a Gamer And Web Developer Who Extremely Got Attracted To
-                  Dimitrescu Daughters Specially Daniela Dimitrescu 💓
+                  Just a Gamer And Software Developer Who Got Extremely
+                  Attracted To Dimitrescu Daughters, Especially Daniela
+                  Dimitrescu 💓
                 </p>
                 <li>
                   <i className="pt-3 bi bi-chevron-right" />{" "}
@@ -121,7 +122,7 @@ const AboutPage = () => {
         {/* End About Section */}
       </main>
       {/* End #main */}
-    </RouteTransition>
+    </PreloaderWrapper>
   );
 };
 
