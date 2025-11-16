@@ -2,8 +2,8 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import HomePreloader from "./preloader";
-import { usePreloader } from "@/contexts/PreloaderContext";
+import Preloader from "./Preloader";
+import { usePreloader } from "@/components/preloader/PreloaderContext";
 
 // Content animation config
 const CONTENT_CONFIG = {
@@ -20,16 +20,35 @@ export default function PreloaderWrapper({
   // When navigating via PreloaderLink, the context preloader is shown instead
 }) {
   const { hidePreloader } = usePreloader();
+
+  // Helper to safely check sessionStorage
+  const getSessionStorage = (key) => {
+    if (typeof window === "undefined") return null;
+    return sessionStorage.getItem(key);
+  };
+
   // Check if we're navigating from header - if so, skip showing preloader
   const [isHeaderNavigation, setIsHeaderNavigation] = useState(() => {
-    if (typeof window !== "undefined") {
-      return sessionStorage.getItem("headerNavigation") === "true";
-    }
-    return false;
+    return getSessionStorage("headerNavigation") === "true";
   });
-  const [isLoading, setIsLoading] = useState(
-    isRouteChange && !isHeaderNavigation
-  );
+
+  // For home page (isRouteChange=false), show preloader on initial load unless navigating from header
+  // For route change pages, show preloader unless navigating from header
+  const [isLoading, setIsLoading] = useState(() => {
+    // If navigating from header, skip local preloader (global one is already shown)
+    if (isHeaderNavigation) {
+      return false;
+    }
+
+    // Show preloader for home page on initial load, or for route change pages
+    if (!isRouteChange) {
+      // Home page: check if it's initial load
+      return !getSessionStorage("hasNavigated");
+    }
+
+    // Route change pages: show preloader
+    return true;
+  });
 
   useEffect(() => {
     // If navigating from header, hide global preloader and clear flag
@@ -49,22 +68,25 @@ export default function PreloaderWrapper({
       return () => clearTimeout(hideTimer);
     }
 
-    if (isRouteChange) {
-      // Trigger content animation after preloader starts exiting
-      const timer = setTimeout(() => {
-        setIsLoading(false);
-      }, CONTENT_CONFIG.REVEAL_DELAY);
+    // Trigger content animation after preloader starts exiting
+    // Works for both home page and route change pages
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+      if (!isRouteChange && typeof window !== "undefined") {
+        sessionStorage.setItem("hasNavigated", "true");
+      }
+    }, CONTENT_CONFIG.REVEAL_DELAY);
 
-      return () => clearTimeout(timer);
-    }
+    return () => clearTimeout(timer);
   }, [isRouteChange, isHeaderNavigation, hidePreloader]);
 
   // Memoize content animation config
+  // Apply animation for both home page and route change pages
   const contentAnim = useMemo(
     () => ({
       initial: {
-        y: isRouteChange ? CONTENT_CONFIG.INITIAL_Y_OFFSET : 0,
-        opacity: isRouteChange ? 0 : 1,
+        y: CONTENT_CONFIG.INITIAL_Y_OFFSET,
+        opacity: 0,
       },
       animate: {
         y: 0,
@@ -76,14 +98,21 @@ export default function PreloaderWrapper({
         },
       },
     }),
-    [isRouteChange]
+    []
   );
+
+  // Determine if this is a direct access (not from PreloaderLink)
+  const isDirectAccess = !isHeaderNavigation;
 
   return (
     <>
       <AnimatePresence mode="wait">
         {isLoading && (
-          <HomePreloader isRouteChange={isRouteChange} text={text} />
+          <Preloader
+            isRouteChange={isRouteChange}
+            text={text}
+            isDirectAccess={isDirectAccess}
+          />
         )}
       </AnimatePresence>
 

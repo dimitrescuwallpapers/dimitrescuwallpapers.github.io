@@ -1,5 +1,13 @@
 import { JsonLd } from "react-schemaorg";
-import HomePageMaster from "@/components/home_page_master";
+import PreloaderWrapper from "@/components/preloader/PreloaderWrapper";
+import Carousel from "@/components/main_page_components/carousel";
+import FeaturedSection from "@/components/main_page_components/featured";
+import CastleDimitrescuSection from "@/components/main_page_components/castle";
+import AiCharacters from "@/components/main_page_components/aicharacters";
+import StoriesSection from "@/components/main_page_components/stories";
+import ModsSection from "@/components/main_page_components/mods";
+import Previews from "@/components/main_page_components/previews";
+import Reviews from "@/components/main_page_components/reviews";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Daniela-Main.jpg";
 
 const twittercardimg = `https://dimitrescuwallpapers.vercel.app${DanielaMain.src}`;
@@ -70,7 +78,7 @@ const HomePage = () => {
   };
 
   return (
-    <>
+    <PreloaderWrapper isRouteChange={false} text="">
       <style>
         {`
           ::-webkit-scrollbar {
@@ -79,8 +87,17 @@ const HomePage = () => {
         `}
       </style>
       <JsonLd item={websiteSchema} />
-      <HomePageMaster />
-    </>
+      <Carousel />
+      <main id="main">
+        <FeaturedSection />
+        <CastleDimitrescuSection />
+        <AiCharacters />
+        <StoriesSection />
+        <ModsSection />
+        <Previews />
+        <Reviews />
+      </main>
+    </PreloaderWrapper>
   );
 };
 

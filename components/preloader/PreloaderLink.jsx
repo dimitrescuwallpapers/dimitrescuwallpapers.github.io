@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { usePreloader } from "@/contexts/PreloaderContext";
+import { usePreloader } from "@/components/preloader/PreloaderContext";
 
 const PreloaderLink = ({
   href,
@@ -25,18 +25,22 @@ const PreloaderLink = ({
     if (shouldShowPreloader && href && href.startsWith("/")) {
       e.preventDefault();
 
-      // Generate preloader text from href if not provided
+      // Generate preloader text: empty string for home (full preloader),
+      // provided text, or auto-generated from URL path (e.g., "/gallery" → "Gallery")
       const text =
-        preloaderText ||
-        href
-          .split("/")
-          .filter(Boolean)
-          .map(
-            (word) =>
-              word.charAt(0).toUpperCase() + word.slice(1).replace(/-/g, " ")
-          )
-          .join(" ") ||
-        "Loading";
+        href === "/"
+          ? ""
+          : preloaderText ||
+            href
+              .split("/")
+              .filter(Boolean)
+              .map(
+                (word) =>
+                  word.charAt(0).toUpperCase() +
+                  word.slice(1).replace(/-/g, " ")
+              )
+              .join(" ") ||
+            "Loading";
 
       // Mark that we're navigating from this link (so PreloaderWrapper knows to skip)
       if (typeof window !== "undefined") {

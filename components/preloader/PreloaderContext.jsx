@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useState } from "react";
 import { AnimatePresence } from "framer-motion";
-import HomePreloader from "@/components/preloader/preloader";
+import Preloader from "@/components/preloader/Preloader";
 
 const PreloaderContext = createContext(null);
 
@@ -28,6 +28,10 @@ export const PreloaderProvider = ({ children }) => {
     setPreloaderText("");
   };
 
+  // For home page (empty text), show full preloader (isRouteChange=false)
+  // For other pages, show route change preloader (isRouteChange=true)
+  const isRouteChange = preloaderText !== "";
+
   return (
     <PreloaderContext.Provider
       value={{ showPreloader, hidePreloader, isPreloaderActive }}
@@ -35,7 +39,7 @@ export const PreloaderProvider = ({ children }) => {
       {children}
       <AnimatePresence mode="wait">
         {isPreloaderActive && (
-          <HomePreloader isRouteChange={true} text={preloaderText} />
+          <Preloader isRouteChange={isRouteChange} text={preloaderText} />
         )}
       </AnimatePresence>
     </PreloaderContext.Provider>

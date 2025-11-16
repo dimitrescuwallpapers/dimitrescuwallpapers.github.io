@@ -7,12 +7,15 @@ import "./globals.css";
 // Components
 import AOSInitializer from "@/components/aos_and_bootstrap_initializer";
 import AutoScrollToTop from "@/components/auto_scroll_to_top";
+import ScrollToTopButton from "@/components/scroll_to_top";
+import Header from "@/components/header";
+import Footer from "@/components/footer";
 import { ReactLenis } from "@/components/lenis";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { auth } from "@/auth";
 import { SessionProvider } from "next-auth/react";
-import PreloaderProviderWrapper from "@/components/PreloaderProviderWrapper";
+import PreloaderProviderWrapper from "@/components/preloader/PreloaderProviderWrapper";
 
 export const metadata = {
   manifest: "/manifest.json",
@@ -28,6 +31,7 @@ export default async function RootLayout({ children }) {
           <AOSInitializer />
           <AutoScrollToTop />
           <PreloaderProviderWrapper>
+            <Header />
             <ReactLenis
               root
               options={{
@@ -41,6 +45,8 @@ export default async function RootLayout({ children }) {
             >
               {children}
             </ReactLenis>
+            <Footer />
+            <ScrollToTopButton />
           </PreloaderProviderWrapper>
           <GoogleAnalytics gaId="G-9MXVMCW59Z" />
         </body>

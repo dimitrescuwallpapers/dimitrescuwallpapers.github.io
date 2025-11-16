@@ -2,9 +2,8 @@
 
 import { useState, useEffect } from "react";
 import Logo from "@/img/Logo.webp";
-import Link from "next/link";
 import Image from "next/image";
-import PreloaderLink from "@/components/PreloaderLink";
+import PreloaderLink from "@/components/preloader/PreloaderLink";
 
 const Header = () => {
   const [isNavActive, setIsNavActive] = useState(false);
@@ -54,22 +53,17 @@ const Header = () => {
   return (
     <header id="header" className="header d-flex align-items-center fixed-top">
       <div className="container-fluid d-flex align-items-center justify-content-between">
-        <Link href="/" className="logo d-flex align-items-center">
+        <PreloaderLink href="/" className="logo d-flex align-items-center">
           <Image src={Logo} width={40} height={40} alt="Logo" />
           <h1 className="nav-heading">Dimitrescu Wallpapers</h1>
-        </Link>
+        </PreloaderLink>
         <nav id="navbar" className="navbar mx-auto">
           <ul>
             <li>
-              <Link href="/">
-                Home
-              </Link>
+              <PreloaderLink href="/">Home</PreloaderLink>
             </li>
             <li>
-              <PreloaderLink
-                href="/gallery"
-                preloaderText="Gallery"
-              >
+              <PreloaderLink href="/gallery" preloaderText="Gallery">
                 Gallery
               </PreloaderLink>
             </li>
@@ -79,10 +73,7 @@ const Header = () => {
               </PreloaderLink>
             </li>
             <li>
-              <PreloaderLink
-                href="/about"
-                preloaderText="About"
-              >
+              <PreloaderLink href="/about" preloaderText="About">
                 About
               </PreloaderLink>
             </li>
