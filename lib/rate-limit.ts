@@ -1,5 +1,5 @@
-import { NextRequest } from 'next/server';
-import { prisma } from '@/lib/prisma';
+import { NextRequest } from "next/server";
+import { prisma } from "@/lib/prisma";
 
 interface RateLimitOptions {
   windowMs: number; // Time window in milliseconds
@@ -7,9 +7,9 @@ interface RateLimitOptions {
 }
 
 export async function rateLimit(options: RateLimitOptions, request: NextRequest): Promise<{ success: boolean; limit: number; remaining: number; resetTime: number }> {
-  const ip = request.headers.get('x-forwarded-for') || 
-             request.headers.get('x-real-ip') || 
-             'unknown';
+  const ip = request.headers.get("x-forwarded-for") || 
+             request.headers.get("x-real-ip") || 
+             "unknown";
   const now = new Date();
 
   try {
@@ -80,7 +80,7 @@ export async function rateLimit(options: RateLimitOptions, request: NextRequest)
       resetTime: existing.resetTime.getTime()
     };
   } catch (error) {
-    console.error('Rate limiting error:', error);
+    console.error("Rate limiting error:", error);
     // If database fails, allow the request (fail open)
     return {
       success: true,

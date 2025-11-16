@@ -2,10 +2,6 @@
 
 import { useEffect } from "react";
 
-/**
- * Prevents scrolling while active by locking body position
- * @param {boolean} isActive - Whether scroll lock is enabled (default: true)
- */
 export const useScrollLock = (isActive = true) => {
   useEffect(() => {
     if (!isActive) return;

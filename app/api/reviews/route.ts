@@ -1,31 +1,31 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { getToken } from 'next-auth/jwt';
-import { prisma } from '@/lib/prisma';
-import { reviewRateLimit } from '@/lib/rate-limit';
-import { InputValidator } from '@/lib/input-validator';
-import { VALIDATION_LIMITS } from '@/lib/security-patterns';
+import { NextRequest, NextResponse } from "next/server";
+import { getToken } from "next-auth/jwt";
+import { prisma } from "@/lib/prisma";
+import { reviewRateLimit } from "@/lib/rate-limit";
+import { InputValidator } from "@/lib/input-validator";
+import { VALIDATION_LIMITS } from "@/lib/security-patterns";
 
 // CORS configuration
 function getCorsHeaders(request: NextRequest) {
-  const origin = request.headers.get('origin');
+  const origin = request.headers.get("origin");
   
   // Allowed origins
   const allowedOrigins = [
-    'https://dimitrescuwallpapers.vercel.app', // Production
-    'http://localhost:3000', // Development
-    'https://app3000.localhost.com', // Development
+    "https://dimitrescuwallpapers.vercel.app", // Production
+    "http://localhost:3000", // Development
+    "https://app3000.localhost.com", // Development
   ];
   
   // Check if origin is allowed and ensure it's a string
   const allowedOrigin = (origin && allowedOrigins.includes(origin)) 
     ? origin 
-    : 'https://dimitrescuwallpapers.vercel.app';
+    : "https://dimitrescuwallpapers.vercel.app";
   
   return {
-    'Access-Control-Allow-Origin': allowedOrigin,
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-    'Access-Control-Max-Age': '86400',
+    "Access-Control-Allow-Origin": allowedOrigin,
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
+    "Access-Control-Max-Age": "86400",
   };
 }
 
@@ -48,7 +48,7 @@ export async function GET(request: NextRequest) {
         },
       },
       orderBy: {
-        createdAt: 'desc',
+        createdAt: "desc",
       },
     });
 
@@ -67,9 +67,9 @@ export async function GET(request: NextRequest) {
       headers: getCorsHeaders(request)
     });
   } catch (error) {
-    console.error('Error fetching reviews:', error);
+    console.error("Error fetching reviews:", error);
     return NextResponse.json(
-      { error: 'Failed to fetch reviews' },
+      { error: "Failed to fetch reviews" },
       { 
         status: 500,
         headers: getCorsHeaders(request)
@@ -82,10 +82,10 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     // Basic request size check (reviews shouldn't be huge)
-    const contentLength = request.headers.get('content-length');
+    const contentLength = request.headers.get("content-length");
     if (contentLength && parseInt(contentLength) > 10000) { // 10KB limit
       return NextResponse.json(
-        { error: 'Request too large' },
+        { error: "Request too large" },
         { 
           status: 413,
           headers: getCorsHeaders(request)
@@ -98,17 +98,17 @@ export async function POST(request: NextRequest) {
     if (!rateLimitResult.success) {
       return NextResponse.json(
         { 
-          error: 'Too many requests. Please try again later.',
+          error: "Too many requests. Please try again later.",
           retryAfter: Math.ceil((rateLimitResult.resetTime - Date.now()) / 1000)
         },
         { 
           status: 429,
           headers: {
             ...getCorsHeaders(request),
-            'Retry-After': Math.ceil((rateLimitResult.resetTime - Date.now()) / 1000).toString(),
-            'X-RateLimit-Limit': rateLimitResult.limit.toString(),
-            'X-RateLimit-Remaining': rateLimitResult.remaining.toString(),
-            'X-RateLimit-Reset': rateLimitResult.resetTime.toString()
+            "Retry-After": Math.ceil((rateLimitResult.resetTime - Date.now()) / 1000).toString(),
+            "X-RateLimit-Limit": rateLimitResult.limit.toString(),
+            "X-RateLimit-Remaining": rateLimitResult.remaining.toString(),
+            "X-RateLimit-Reset": rateLimitResult.resetTime.toString()
           }
         }
       );
@@ -121,9 +121,9 @@ export async function POST(request: NextRequest) {
       secureCookie: true,
     });
 
-    if (!token?.id || typeof token.id !== 'string') {
+    if (!token?.id || typeof token.id !== "string") {
       return NextResponse.json(
-        { error: 'Authentication required' },
+        { error: "Authentication required" },
         { 
           status: 401,
           headers: getCorsHeaders(request)
@@ -137,7 +137,7 @@ export async function POST(request: NextRequest) {
       body = await request.json();
     } catch (error) {
       return NextResponse.json(
-        { error: 'Invalid JSON in request body' },
+        { error: "Invalid JSON in request body" },
         { 
           status: 400,
           headers: getCorsHeaders(request)
@@ -148,9 +148,9 @@ export async function POST(request: NextRequest) {
     const { name, role, review, rating } = body;
 
     try {
-      const validatedName = InputValidator.validateText(name, 'Name', VALIDATION_LIMITS.NAME_MAX_LENGTH);
-      const validatedRole = InputValidator.validateText(role, 'Role', VALIDATION_LIMITS.ROLE_MAX_LENGTH);
-      const validatedReview = InputValidator.validateText(review, 'Review', VALIDATION_LIMITS.REVIEW_MAX_LENGTH);
+      const validatedName = InputValidator.validateText(name, "Name", VALIDATION_LIMITS.NAME_MAX_LENGTH);
+      const validatedRole = InputValidator.validateText(role, "Role", VALIDATION_LIMITS.ROLE_MAX_LENGTH);
+      const validatedReview = InputValidator.validateText(review, "Review", VALIDATION_LIMITS.REVIEW_MAX_LENGTH);
       const validatedRating = InputValidator.validateRating(rating);
 
       const existingReview = await prisma.review.findFirst({
@@ -161,7 +161,7 @@ export async function POST(request: NextRequest) {
 
       if (existingReview) {
         return NextResponse.json(
-          { error: 'You have already submitted a review. Each user can only submit one review.' },
+          { error: "You have already submitted a review. Each user can only submit one review." },
           { 
             status: 409,
             headers: getCorsHeaders(request)
@@ -181,7 +181,7 @@ export async function POST(request: NextRequest) {
 
       return NextResponse.json(
         { 
-          message: 'Review submitted successfully!',
+          message: "Review submitted successfully!",
           review: {
             id: newReview.id,
             name: newReview.name,
@@ -197,10 +197,10 @@ export async function POST(request: NextRequest) {
         }
       );
     } catch (validationError) {
-      const errorMessage = validationError instanceof Error ? validationError.message : 'Invalid input';
+      const errorMessage = validationError instanceof Error ? validationError.message : "Invalid input";
       
       // Check if this is a security alert
-      const isSecurityAlert = errorMessage.includes('SECURITY ALERT:');
+      const isSecurityAlert = errorMessage.includes("SECURITY ALERT:");
       
       return NextResponse.json(
         { 
@@ -214,9 +214,9 @@ export async function POST(request: NextRequest) {
       );
     }
   } catch (error) {
-    console.error('Error creating review:', error);
+    console.error("Error creating review:", error);
     return NextResponse.json(
-      { error: 'Failed to create review' },
+      { error: "Failed to create review" },
       { 
         status: 500,
         headers: getCorsHeaders(request)

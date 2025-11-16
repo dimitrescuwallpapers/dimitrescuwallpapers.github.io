@@ -3,11 +3,6 @@
 import { useEffect, useRef } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-/**
- * @param {Function} initCallback
- * @param {Object} options
- * @param {number} options.initDelay
- */
 export const useScrollTriggerAfterPreloader = (initCallback, options = {}) => {
   const { initDelay = 300 } = options;
   const isInitialized = useRef(false);

@@ -1,6 +1,6 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { getToken } from 'next-auth/jwt';
-import { prisma } from '@/lib/prisma';
+import { NextRequest, NextResponse } from "next/server";
+import { getToken } from "next-auth/jwt";
+import { prisma } from "@/lib/prisma";
 
 export async function GET(request: NextRequest) {
   try {
@@ -11,9 +11,9 @@ export async function GET(request: NextRequest) {
       secureCookie: true,
     });
 
-    if (!token?.id || typeof token.id !== 'string') {
+    if (!token?.id || typeof token.id !== "string") {
       return NextResponse.json(
-        { error: 'Authentication required' },
+        { error: "Authentication required" },
         { status: 401 }
       );
     }
@@ -40,7 +40,7 @@ export async function GET(request: NextRequest) {
 
   } catch {
     return NextResponse.json(
-      { error: 'Failed to check review status' },
+      { error: "Failed to check review status" },
       { status: 500 }
     );
   }
