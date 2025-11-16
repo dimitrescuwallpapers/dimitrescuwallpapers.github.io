@@ -12,6 +12,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { auth } from "@/auth";
 import { SessionProvider } from "next-auth/react";
+import PreloaderProviderWrapper from "@/components/PreloaderProviderWrapper";
 
 export const metadata = {
   manifest: "/manifest.json",
@@ -26,19 +27,21 @@ export default async function RootLayout({ children }) {
           <SpeedInsights />
           <AOSInitializer />
           <AutoScrollToTop />
-          <ReactLenis
-            root
-            options={{
-              lerp: 0.05,
-              smooth: true,
-              duration: 1.2,
-              mouseMultiplier: 1.2,
-              touchMultiplier: 1.2,
-              smoothTouch: true,
-            }}
-          >
-            {children}
-          </ReactLenis>
+          <PreloaderProviderWrapper>
+            <ReactLenis
+              root
+              options={{
+                lerp: 0.05,
+                smooth: true,
+                duration: 1.2,
+                mouseMultiplier: 1.2,
+                touchMultiplier: 1.2,
+                smoothTouch: true,
+              }}
+            >
+              {children}
+            </ReactLenis>
+          </PreloaderProviderWrapper>
           <GoogleAnalytics gaId="G-9MXVMCW59Z" />
         </body>
       </html>

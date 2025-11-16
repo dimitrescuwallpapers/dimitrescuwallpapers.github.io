@@ -1,96 +1,138 @@
 "use client";
 
-import { useState, useEffect } from 'react';
-import Logo from '@/img/Logo.webp';
-import Link from 'next/link';
-import Image from 'next/image';
+import { useState, useEffect } from "react";
+import Logo from "@/img/Logo.webp";
+import Link from "next/link";
+import Image from "next/image";
+import PreloaderLink from "@/components/PreloaderLink";
 
 const Header = () => {
-    const [isNavActive, setIsNavActive] = useState(false);
+  const [isNavActive, setIsNavActive] = useState(false);
 
-    const toggleNav = () => {
-        setIsNavActive((prev) => !prev);
-        document.body.classList.toggle('mobile-nav-active', !isNavActive);
+  const toggleNav = () => {
+    setIsNavActive((prev) => !prev);
+    document.body.classList.toggle("mobile-nav-active", !isNavActive);
+  };
+
+  const closeNav = () => {
+    setIsNavActive(false);
+    document.body.classList.remove("mobile-nav-active");
+  };
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (
+        isNavActive &&
+        !e.target.closest(".mobile-nav-toggle") &&
+        !e.target.closest(".navbar")
+      ) {
+        closeNav();
+      }
     };
 
-    const closeNav = () => {
-        setIsNavActive(false);
-        document.body.classList.remove('mobile-nav-active');
+    const handleNavLinkClick = () => {
+      if (isNavActive) {
+        closeNav();
+      }
     };
 
-    useEffect(() => {
-        const handleClickOutside = (e) => {
-            if (isNavActive && !e.target.closest('.mobile-nav-toggle') && !e.target.closest('.navbar')) {
-                closeNav();
-            }
-        };
+    document.addEventListener("click", handleClickOutside);
 
-        const handleNavLinkClick = () => {
-            if (isNavActive) {
-                closeNav();
-            }
-        };
+    const navLinks = document.querySelectorAll(".navbar a");
+    navLinks.forEach((link) => {
+      link.addEventListener("click", handleNavLinkClick);
+    });
 
-        document.addEventListener('click', handleClickOutside);
+    return () => {
+      document.removeEventListener("click", handleClickOutside);
+      navLinks.forEach((link) => {
+        link.removeEventListener("click", handleNavLinkClick);
+      });
+    };
+  }, [isNavActive]);
 
-        const navLinks = document.querySelectorAll('.navbar a');
-        navLinks.forEach(link => {
-            link.addEventListener('click', handleNavLinkClick);
-        });
-
-        return () => {
-            document.removeEventListener('click', handleClickOutside);
-            navLinks.forEach(link => {
-                link.removeEventListener('click', handleNavLinkClick);
-            });
-        };
-    }, [isNavActive]);
-
-    return (
-        <header id="header" className="header d-flex align-items-center fixed-top">
-            <div className="container-fluid d-flex align-items-center justify-content-between">
-                <Link href="/" className="logo d-flex align-items-center">
-                    <Image
-                        src={Logo}
-                        width={40}
-                        height={40}
-                        alt="Logo"
-                    />
-                    <h1 className="nav-heading">Dimitrescu Wallpapers</h1>
-                </Link>
-                <nav id="navbar" className="navbar mx-auto">
-                    <ul>
-                        <li><Link href="/">Home</Link></li>
-                        <li><Link href="/gallery">Gallery</Link></li>
-                        <li><Link href="/model-viewer">Model Viewer</Link></li>
-                        <li><Link href="/about">About</Link></li>
-                    </ul>
-                </nav>
-                <div className="header-social-links ms-auto">
-                    <a href="https://www.instagram.com/dexbtho/" target="_blank" rel="noopener noreferrer">
-                        <i className="bi bi-instagram" />
-                    </a>
-                    <a href="https://www.facebook.com/profile.php?id=61563851609156" target="_blank" rel="noopener noreferrer">
-                        <i className="bi bi-facebook" />
-                    </a>
-                    <a href="https://www.youtube.com/@DEXBTHO" target="_blank" rel="noopener noreferrer">
-                        <i className="bi bi-youtube" />
-                    </a>
-                    <a href="https://www.pinterest.com/DEXBTHO/" target="_blank" rel="noopener noreferrer">
-                        <i className="bi bi-pinterest" />
-                    </a>
-                </div>
-                <i
-                    className={`mobile-nav-toggle mobile-nav-show bi bi-list ${isNavActive ? 'd-none' : ''}`}
-                    onClick={toggleNav}
-                />
-                <i
-                    className={`mobile-nav-toggle mobile-nav-hide bi bi-x ${isNavActive ? '' : 'd-none'}`}
-                    onClick={toggleNav}
-                />
-            </div>
-        </header>
-    );
+  return (
+    <header id="header" className="header d-flex align-items-center fixed-top">
+      <div className="container-fluid d-flex align-items-center justify-content-between">
+        <Link href="/" className="logo d-flex align-items-center">
+          <Image src={Logo} width={40} height={40} alt="Logo" />
+          <h1 className="nav-heading">Dimitrescu Wallpapers</h1>
+        </Link>
+        <nav id="navbar" className="navbar mx-auto">
+          <ul>
+            <li>
+              <Link href="/">
+                Home
+              </Link>
+            </li>
+            <li>
+              <PreloaderLink
+                href="/gallery"
+                preloaderText="Gallery"
+              >
+                Gallery
+              </PreloaderLink>
+            </li>
+            <li>
+              <PreloaderLink href="/model-viewer" preloaderText="Model Viewer">
+                Model Viewer
+              </PreloaderLink>
+            </li>
+            <li>
+              <PreloaderLink
+                href="/about"
+                preloaderText="About"
+              >
+                About
+              </PreloaderLink>
+            </li>
+          </ul>
+        </nav>
+        <div className="header-social-links ms-auto">
+          <a
+            href="https://www.instagram.com/dexbtho/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i className="bi bi-instagram" />
+          </a>
+          <a
+            href="https://www.facebook.com/profile.php?id=61563851609156"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i className="bi bi-facebook" />
+          </a>
+          <a
+            href="https://www.youtube.com/@DEXBTHO"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i className="bi bi-youtube" />
+          </a>
+          <a
+            href="https://www.pinterest.com/DEXBTHO/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i className="bi bi-pinterest" />
+          </a>
+        </div>
+        <i
+          className={`mobile-nav-toggle mobile-nav-show bi bi-list ${
+            isNavActive ? "d-none" : ""
+          }`}
+          onClick={toggleNav}
+        />
+        <i
+          className={`mobile-nav-toggle mobile-nav-hide bi bi-x ${
+            isNavActive ? "" : "d-none"
+          }`}
+          onClick={toggleNav}
+        />
+      </div>
+    </header>
+  );
 };
 
 export default Header;
