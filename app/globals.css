@@ -251,6 +251,7 @@ a {
 .scroll-top:hover {
   background: #79797964 !important;
   color: #fff !important;
+  cursor: pointer !important;
 }
 
 .scroll-top.active {
