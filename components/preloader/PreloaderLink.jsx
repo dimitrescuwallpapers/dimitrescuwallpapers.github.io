@@ -1,12 +1,14 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
 import { usePreloader } from "@/components/preloader/PreloaderContext";
 
 const PreloaderLink = ({
   href,
   preloaderText,
+  preloaderText2,
+  preloaderText3,
   delay = 800,
   showPreloader: shouldShowPreloader = true,
   children,
@@ -14,7 +16,8 @@ const PreloaderLink = ({
   ...props
 }) => {
   const router = useRouter();
-  const { showPreloader } = usePreloader();
+  const pathname = usePathname();
+  const { showPreloader, hidePreloader } = usePreloader();
 
   const handleClick = (e) => {
     if (onClick) {
@@ -23,6 +26,20 @@ const PreloaderLink = ({
 
     // Only handle preloader for internal links
     if (shouldShowPreloader && href && href.startsWith("/")) {
+      // Check if we're already on the target route
+      const currentPath = pathname?.replace(/\/$/, "") || "";
+      const targetPath = href.replace(/\/$/, "");
+
+      // If already on the target route, don't show preloader or navigate
+      if (
+        currentPath === targetPath ||
+        (currentPath === "" && targetPath === "")
+      ) {
+        // Ensure any lingering preloader is hidden
+        hidePreloader();
+        return;
+      }
+
       e.preventDefault();
 
       // Generate preloader text: empty string for home (full preloader),
@@ -47,8 +64,8 @@ const PreloaderLink = ({
         sessionStorage.setItem("headerNavigation", "true");
       }
 
-      // Show preloader
-      showPreloader(text);
+      // Show preloader with optional text2 and text3
+      showPreloader(text, preloaderText2, preloaderText3);
 
       // Navigate after delay
       setTimeout(() => {

@@ -17,15 +17,21 @@ export const usePreloader = () => {
 export const PreloaderProvider = ({ children }) => {
   const [isPreloaderActive, setIsPreloaderActive] = useState(false);
   const [preloaderText, setPreloaderText] = useState("");
+  const [preloaderText2, setPreloaderText2] = useState("");
+  const [preloaderText3, setPreloaderText3] = useState("");
 
-  const showPreloader = (text = "") => {
+  const showPreloader = (text = "", text2 = "", text3 = "") => {
     setPreloaderText(text);
+    setPreloaderText2(text2);
+    setPreloaderText3(text3);
     setIsPreloaderActive(true);
   };
 
   const hidePreloader = () => {
     setIsPreloaderActive(false);
     setPreloaderText("");
+    setPreloaderText2("");
+    setPreloaderText3("");
   };
 
   // For home page (empty text), show full preloader (isRouteChange=false)
@@ -39,7 +45,12 @@ export const PreloaderProvider = ({ children }) => {
       {children}
       <AnimatePresence mode="wait">
         {isPreloaderActive && (
-          <Preloader isRouteChange={isRouteChange} text={preloaderText} />
+          <Preloader
+            isRouteChange={isRouteChange}
+            text={preloaderText}
+            text2={preloaderText2}
+            text3={preloaderText3}
+          />
         )}
       </AnimatePresence>
     </PreloaderContext.Provider>

@@ -5,7 +5,7 @@ import { useEffect, useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { slideUpFromBottom, slideUp } from "./anim";
 import { useScrollLock } from "@/hooks/useScrollLock";
-import HomePageText from "./HomePageText";
+import PreloaderText from "./PreloaderText";
 
 // Animation timing constants (in milliseconds)
 const TIMING = {
@@ -23,6 +23,8 @@ const SVG_CONFIG = {
 export default function Index({
   isRouteChange = false,
   text,
+  text2,
+  text3,
   isDirectAccess = false,
 }) {
   const [dimension, setDimension] = useState({ width: 0, height: 0 });
@@ -151,7 +153,12 @@ export default function Index({
     >
       {dimension.width > 0 && (
         <>
-          <HomePageText isRouteChange={isRouteChange} text={text} />
+          <PreloaderText
+            isRouteChange={isRouteChange}
+            text={text}
+            text2={text2}
+            text3={text3}
+          />
           <svg>
             {/* Top upward curve */}
             <motion.path

@@ -17,6 +17,8 @@ export default function PreloaderWrapper({
   children,
   isRouteChange = false,
   text, // Fallback preloader text - used when page is accessed directly (URL, refresh, browser back/forward)
+  text2, // Optional second text (shows after dot)
+  text3, // Optional third text (shows after second dot)
   // When navigating via PreloaderLink, the context preloader is shown instead
 }) {
   const { hidePreloader } = usePreloader();
@@ -111,6 +113,8 @@ export default function PreloaderWrapper({
           <Preloader
             isRouteChange={isRouteChange}
             text={text}
+            text2={text2}
+            text3={text3}
             isDirectAccess={isDirectAccess}
           />
         )}

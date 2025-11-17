@@ -1,7 +1,7 @@
-import Link from "next/link";
 import Image from "next/image";
 import { JsonLd } from "react-schemaorg";
 import PreloaderWrapper from "@/components/preloader/PreloaderWrapper";
+import PreloaderLink from "@/components/preloader/PreloaderLink";
 import Bela from "@/img/gallery/Bela-Dimitrescu/Bela.webp";
 import Cassandra from "@/img/gallery/Cassandra-Dimitrescu/Cassandra.webp";
 import Daniela from "@/img/gallery/Daniela-Dimitrescu/Daniela.webp";
@@ -102,14 +102,17 @@ const GalleryPage = () => {
                     alt=""
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/bela-dimitrescu">
+                    <PreloaderLink
+                      href="/gallery/bela-dimitrescu"
+                      preloaderText="Bela"
+                    >
                       <Image
                         src={Bela}
                         loading="lazy"
                         className="img-fluid w-100 h-100"
                         alt=""
                       />
-                    </Link>
+                    </PreloaderLink>
                   </div>
                 </div>
               </div>
@@ -125,14 +128,17 @@ const GalleryPage = () => {
                     alt=""
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu">
+                    <PreloaderLink
+                      href="/gallery/cassandra-dimitrescu"
+                      preloaderText="Cassandra"
+                    >
                       <Image
                         src={Cassandra}
                         loading="lazy"
                         className="img-fluid w-100 h-100"
                         alt=""
                       />
-                    </Link>
+                    </PreloaderLink>
                   </div>
                 </div>
               </div>
@@ -148,14 +154,17 @@ const GalleryPage = () => {
                     alt=""
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu">
+                    <PreloaderLink
+                      href="/gallery/daniela-dimitrescu"
+                      preloaderText="Daniela Dimitrescu"
+                    >
                       <Image
                         src={Daniela}
                         loading="lazy"
                         className="img-fluid w-100 h-100"
                         alt=""
                       />
-                    </Link>
+                    </PreloaderLink>
                   </div>
                 </div>
               </div>

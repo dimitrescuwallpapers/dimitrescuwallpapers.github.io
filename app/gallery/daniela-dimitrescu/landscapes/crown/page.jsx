@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { JsonLd } from "react-schemaorg";
-import Preloader from "@/components/preloader";
+import PreloaderWrapper from "@/components/preloader/PreloaderWrapper";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Crown/Landscapes/Daniela-Black.jpg";
 import DanielaBlack from "@/img/gallery/Daniela-Dimitrescu/Crown/Landscapes/Daniela-Black.jpg";
 import DanielaBlue from "@/img/gallery/Daniela-Dimitrescu/Crown/Landscapes/Daniela-Blue.jpg";
@@ -77,7 +77,12 @@ const DanielaDimitrescuLandscapes = () => {
   };
 
   return (
-    <>
+    <PreloaderWrapper
+      isRouteChange={true}
+      text="Daniela Dimitrescu"
+      text2="Crown"
+      text3="Landscapes"
+    >
       <JsonLd item={websiteSchema} />
       <main id="main" data-aos="fade-up" data-aos-delay={150}>
         {/* ======= End Page Header ======= */}
@@ -264,8 +269,7 @@ const DanielaDimitrescuLandscapes = () => {
         {/* End Gallery Section */}
       </main>
       {/* End #main */}
-      <Preloader />
-    </>
+    </PreloaderWrapper>
   );
 };
 

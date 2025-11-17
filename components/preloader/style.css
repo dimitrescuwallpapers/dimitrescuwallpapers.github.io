@@ -93,6 +93,13 @@
     width: auto;
 }
 
+/* Reduce spacing for dot line */
+.lineMask-dot {
+    height: 1em !important;
+    margin-bottom: -0.5em !important;
+    margin-top: -0.5em !important;
+}
+
 /* Center text-container for route changes */
 .body:not(:has(.logoContainer)) .text-container {
     display: flex;
@@ -118,6 +125,7 @@
     position: relative;
     z-index: 2;
     text-align: center;
+    transform: translateY(170%);
 }
 
 .logoContainer {
@@ -188,6 +196,16 @@
 
     .lineMask:not(:first-child) {
         margin-top: 1rem;
+    }
+
+    .lineMask-dot {
+        height: 1.2em !important;
+        margin-top: -0.3rem !important;
+        margin-bottom: -0.3rem !important;
+    }
+
+    .lineMask-dot p {
+        font-size: 16vw !important;
     }
 
     .lineMask p {
