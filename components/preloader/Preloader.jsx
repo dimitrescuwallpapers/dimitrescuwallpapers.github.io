@@ -1,7 +1,7 @@
 "use client";
 
 import "./style.css";
-import { useEffect, useState, useMemo, useRef, useCallback } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { slideUpFromBottom, slideUp } from "./anim";
 import { useScrollLock } from "@/hooks/useScrollLock";
@@ -26,88 +26,46 @@ export default function Index({
   text2,
   text3,
   isDirectAccess = false,
-  waitForReady = false,
-  readyToExit = false,
-  onExitComplete,
 }) {
   const [dimension, setDimension] = useState({ width: 0, height: 0 });
   const [animationState, setAnimationState] = useState("initial");
-  const [isComplete, setIsComplete] = useState(false);
-  const exitDelayTimerRef = useRef(null);
-  const exitTimerRef = useRef(null);
-
-  const EXIT_DURATION = TIMING.UNMOUNT_DELAY - TIMING.EXIT_DELAY;
 
   // Only prevent scrolling while preloader is actually visible
-  const shouldLockScroll = !isComplete;
+  const shouldLockScroll = animationState !== "complete";
   useScrollLock(shouldLockScroll);
 
   useEffect(() => {
     setDimension({ width: window.innerWidth, height: window.innerHeight });
   }, []);
 
-  // Trigger "animate" state shortly after mount
+  // Auto-trigger exit animation for both initial load and route changes
   useEffect(() => {
     const animateTimer = setTimeout(() => {
       setAnimationState("animate");
     }, TIMING.ANIMATE_DELAY);
 
-    return () => {
-      clearTimeout(animateTimer);
-    };
-  }, []);
-
-  const startExit = useCallback(() => {
-    if (exitTimerRef.current) {
-      return;
-    }
-
-    setAnimationState("exit");
-
-    exitTimerRef.current = setTimeout(() => {
-      setIsComplete(true);
-      if (onExitComplete) {
-        onExitComplete();
-      }
-      exitTimerRef.current = null;
-    }, EXIT_DURATION);
-  }, [EXIT_DURATION, onExitComplete]);
-
-  // Automatic exit for non-controlled preloader usages
-  useEffect(() => {
-    if (waitForReady) {
-      return;
-    }
-
-    exitDelayTimerRef.current = setTimeout(() => {
-      startExit();
+    const exitTimer = setTimeout(() => {
+      setAnimationState("exit");
     }, TIMING.EXIT_DELAY);
 
-    return () => {
-      if (exitDelayTimerRef.current) {
-        clearTimeout(exitDelayTimerRef.current);
-        exitDelayTimerRef.current = null;
-      }
-    };
-  }, [waitForReady, startExit]);
+    // Unmount after exit animation completes (only for route changes)
+    if (isRouteChange) {
+      const unmountTimer = setTimeout(() => {
+        setAnimationState("complete");
+      }, TIMING.UNMOUNT_DELAY);
 
-  // Controlled exit – wait for external signal before exiting
-  useEffect(() => {
-    if (!waitForReady || !readyToExit) {
-      return;
+      return () => {
+        clearTimeout(animateTimer);
+        clearTimeout(exitTimer);
+        clearTimeout(unmountTimer);
+      };
     }
-    startExit();
-  }, [waitForReady, readyToExit, startExit]);
 
-  // Cleanup exit timer on unmount
-  useEffect(() => {
     return () => {
-      if (exitTimerRef.current) {
-        clearTimeout(exitTimerRef.current);
-        exitTimerRef.current = null;
-      }
+      clearTimeout(animateTimer);
+      clearTimeout(exitTimer);
     };
-  }, []);
+  }, [isRouteChange]);
 
   // Memoize SVG path calculations for performance
   const paths = useMemo(() => {
@@ -157,7 +115,7 @@ export default function Index({
         },
         exit: {
           d: paths.targetPath,
-          transition: { duration: 1, ease, delay: 0.3 },
+          transition: { duration: 0.7, ease, delay: 0.3 },
         },
       },
       curveTop: {
@@ -178,7 +136,7 @@ export default function Index({
   }, [paths]);
 
   // Don't render if animation is complete for route changes
-  if (isRouteChange && isComplete) {
+  if (isRouteChange && animationState === "complete") {
     return null;
   }
 

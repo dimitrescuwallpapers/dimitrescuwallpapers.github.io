@@ -1,7 +1,7 @@
-import Link from "next/link";
 import Image from "next/image";
 import { JsonLd } from "react-schemaorg";
 import PreloaderWrapper from "@/components/preloader/PreloaderWrapper";
+import PreloaderLink from "@/components/preloader/PreloaderLink";
 import BelaModel from "@/img/gallery/Bela-Dimitrescu/Bela-Model.jpg";
 import CassandraModel from "@/img/gallery/Cassandra-Dimitrescu/Cassandra-Model.jpg";
 import DanielaModel from "@/img/gallery/Daniela-Dimitrescu/Daniela-Model.jpg";
@@ -104,14 +104,18 @@ const ModelViewer = () => {
                     alt="Bela Dimitrescu"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/bela-dimitrescu">
+                    <PreloaderLink
+                      href="/model-viewer/bela-dimitrescu"
+                      preloaderText="Bela Dimitrescu"
+                      preloaderText2="Model Viewer"
+                    >
                       <Image
                         src={BelaModel}
                         loading="lazy"
                         className="img-fluid w-100 h-100"
                         alt="Bela Dimitrescu"
                       />
-                    </Link>
+                    </PreloaderLink>
                   </div>
                 </div>
               </div>
@@ -127,14 +131,18 @@ const ModelViewer = () => {
                     alt="Cassandra Dimitrescu"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/cassandra-dimitrescu">
+                    <PreloaderLink
+                      href="/model-viewer/cassandra-dimitrescu"
+                      preloaderText="Cassandra Dimitrescu"
+                      preloaderText2="Model Viewer"
+                    >
                       <Image
                         src={CassandraModel}
                         loading="lazy"
                         className="img-fluid w-100 h-100"
                         alt="Cassandra Dimitrescu"
                       />
-                    </Link>
+                    </PreloaderLink>
                   </div>
                 </div>
               </div>
@@ -150,14 +158,18 @@ const ModelViewer = () => {
                     alt="Daniela Dimitrescu"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/daniela-dimitrescu">
+                    <PreloaderLink
+                      href="/model-viewer/daniela-dimitrescu"
+                      preloaderText="Daniela Dimitrescu"
+                      preloaderText2="Model Viewer"
+                    >
                       <Image
                         src={DanielaModel}
                         loading="lazy"
                         className="img-fluid w-100 h-100"
                         alt="Daniela Dimitrescu"
                       />
-                    </Link>
+                    </PreloaderLink>
                   </div>
                 </div>
               </div>

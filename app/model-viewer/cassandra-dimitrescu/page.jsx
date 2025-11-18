@@ -1,7 +1,7 @@
-import Link from "next/link";
 import Image from "next/image";
 import { JsonLd } from "react-schemaorg";
-import Preloader from "@/components/preloader";
+import PreloaderWrapper from "@/components/preloader/PreloaderWrapper";
+import PreloaderLink from "@/components/preloader/PreloaderLink";
 import CassandraMain from "@/img/gallery/Cassandra-Dimitrescu/Cassandra-Main.jpg";
 import CassandraHoody from "@/img/gallery/Cassandra-Dimitrescu/Category/Hoody.jpg";
 import CassandraCrown from "@/img/gallery/Cassandra-Dimitrescu/Category/Crown.jpg";
@@ -72,7 +72,11 @@ const CassandraDimitrescu = () => {
   };
 
   return (
-    <>
+    <PreloaderWrapper
+      isRouteChange={true}
+      text="Cassandra Dimitrescu"
+      text2="Model Viewer"
+    >
       <JsonLd item={websiteSchema} />
       <main id="main" data-aos="fade-up" data-aos-delay={150}>
         {/* ======= End Page Header ======= */}
@@ -102,13 +106,18 @@ const CassandraDimitrescu = () => {
                     alt="Cassandra Hoody"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/cassandra-dimitrescu/hoody">
+                    <PreloaderLink
+                      href="/model-viewer/cassandra-dimitrescu/hoody"
+                      preloaderText="Cassandra Dimitrescu"
+                      preloaderText2="Hoody"
+                      preloaderText3="Model Viewer"
+                    >
                       <Image
                         src={CassandraHoody}
                         className="img-fluid"
                         alt="Cassandra Hoody"
                       />
-                    </Link>
+                    </PreloaderLink>
                   </div>
                 </div>
               </div>
@@ -122,13 +131,18 @@ const CassandraDimitrescu = () => {
                     alt="Cassandra Crown"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/cassandra-dimitrescu/crown">
+                    <PreloaderLink
+                      href="/model-viewer/cassandra-dimitrescu/crown"
+                      preloaderText="Cassandra Dimitrescu"
+                      preloaderText2="Crown"
+                      preloaderText3="Model Viewer"
+                    >
                       <Image
                         src={CassandraCrown}
                         className="img-fluid"
                         alt="Cassandra Crown"
                       />
-                    </Link>
+                    </PreloaderLink>
                   </div>
                 </div>
               </div>
@@ -142,13 +156,18 @@ const CassandraDimitrescu = () => {
                     alt="Cassandra Long Hairs"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/cassandra-dimitrescu/long-hairs">
+                    <PreloaderLink
+                      href="/model-viewer/cassandra-dimitrescu/long-hairs"
+                      preloaderText="Cassandra Dimitrescu"
+                      preloaderText2="Long Hairs"
+                      preloaderText3="Model Viewer"
+                    >
                       <Image
                         src={CassandraLongHairs}
                         className="img-fluid"
                         alt="Cassandra Long Hairs"
                       />
-                    </Link>
+                    </PreloaderLink>
                   </div>
                 </div>
               </div>
@@ -159,8 +178,7 @@ const CassandraDimitrescu = () => {
         {/* End Gallery Section */}
       </main>
       {/* End #main */}
-      <Preloader />
-    </>
+    </PreloaderWrapper>
   );
 };
 

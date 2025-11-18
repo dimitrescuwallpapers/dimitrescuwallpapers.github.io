@@ -1,7 +1,7 @@
-import Link from "next/link";
 import Image from "next/image";
 import { JsonLd } from "react-schemaorg";
-import Preloader from "@/components/preloader";
+import PreloaderWrapper from "@/components/preloader/PreloaderWrapper";
+import PreloaderLink from "@/components/preloader/PreloaderLink";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Daniela-Main.jpg";
 import DanielaHoody from "@/img/gallery/Daniela-Dimitrescu/Category/Hoody.jpg";
 import DanielaCrown from "@/img/gallery/Daniela-Dimitrescu/Category/Crown.jpg";
@@ -72,7 +72,11 @@ const DanielaDimitrescu = () => {
   };
 
   return (
-    <>
+    <PreloaderWrapper
+      isRouteChange={true}
+      text="Daniela Dimitrescu"
+      text2="Model Viewer"
+    >
       <JsonLd item={websiteSchema} />
       <main id="main" data-aos="fade-up" data-aos-delay={150}>
         {/* ======= End Page Header ======= */}
@@ -102,13 +106,18 @@ const DanielaDimitrescu = () => {
                     alt="Daniela Hoody"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/daniela-dimitrescu/hoody">
+                    <PreloaderLink
+                      href="/model-viewer/daniela-dimitrescu/hoody"
+                      preloaderText="Daniela Dimitrescu"
+                      preloaderText2="Hoody"
+                      preloaderText3="Model Viewer"
+                    >
                       <Image
                         src={DanielaHoody}
                         className="img-fluid"
                         alt="Daniela Hoody"
                       />
-                    </Link>
+                    </PreloaderLink>
                   </div>
                 </div>
               </div>
@@ -122,13 +131,18 @@ const DanielaDimitrescu = () => {
                     alt="Daniela Crown"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/daniela-dimitrescu/crown">
+                    <PreloaderLink
+                      href="/model-viewer/daniela-dimitrescu/crown"
+                      preloaderText="Daniela Dimitrescu"
+                      preloaderText2="Crown"
+                      preloaderText3="Model Viewer"
+                    >
                       <Image
                         src={DanielaCrown}
                         className="img-fluid"
                         alt="Daniela Crown"
                       />
-                    </Link>
+                    </PreloaderLink>
                   </div>
                 </div>
               </div>
@@ -142,13 +156,18 @@ const DanielaDimitrescu = () => {
                     alt="Daniela Long Hairs"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/daniela-dimitrescu/long-hairs">
+                    <PreloaderLink
+                      href="/model-viewer/daniela-dimitrescu/long-hairs"
+                      preloaderText="Daniela Dimitrescu"
+                      preloaderText2="Long Hairs"
+                      preloaderText3="Model Viewer"
+                    >
                       <Image
                         src={DanielaLongHairs}
                         className="img-fluid"
                         alt="Daniela Long Hairs"
                       />
-                    </Link>
+                    </PreloaderLink>
                   </div>
                 </div>
               </div>
@@ -159,8 +178,7 @@ const DanielaDimitrescu = () => {
         {/* End Gallery Section */}
       </main>
       {/* End #main */}
-      <Preloader />
-    </>
+    </PreloaderWrapper>
   );
 };
 

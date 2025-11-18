@@ -21,7 +21,7 @@ export default function PreloaderWrapper({
   text3, // Optional third text (shows after second dot)
   // When navigating via PreloaderLink, the context preloader is shown instead
 }) {
-  const { markPreloaderReady } = usePreloader();
+  const { hidePreloader } = usePreloader();
 
   // Helper to safely check sessionStorage
   const getSessionStorage = (key) => {
@@ -29,7 +29,19 @@ export default function PreloaderWrapper({
     return sessionStorage.getItem(key);
   };
 
+  // Helper to check if page was loaded via refresh
+  const isPageRefresh = () => {
+    if (typeof window === "undefined") return false;
+    // Check using Performance Navigation API
+    const navigation = performance.getEntriesByType("navigation")[0];
+    if (navigation) {
+      return navigation.type === "reload";
+    }
+    return false;
+  };
+
   // Check if we're navigating from header - if so, skip showing preloader
+  // On page refresh, clear this flag since it's a fresh load
   const [isHeaderNavigation, setIsHeaderNavigation] = useState(() => {
     return getSessionStorage("headerNavigation") === "true";
   });
@@ -37,15 +49,18 @@ export default function PreloaderWrapper({
   // For home page (isRouteChange=false), show preloader on initial load unless navigating from header
   // For route change pages, show preloader unless navigating from header
   const [isLoading, setIsLoading] = useState(() => {
-    // If navigating from header, keep content hidden until global preloader finishes
+    // If navigating from header, skip local preloader (global one is already shown)
     if (isHeaderNavigation) {
-      return true;
+      return false;
     }
 
     // Show preloader for home page on initial load, or for route change pages
     if (!isRouteChange) {
-      // Home page: check if it's initial load
-      return !getSessionStorage("hasNavigated");
+      // Home page: show preloader on initial load OR on page refresh
+      const hasNavigated = getSessionStorage("hasNavigated");
+      const isRefresh = isPageRefresh();
+      // Show preloader if it's a refresh OR if it's the first visit
+      return isRefresh || !hasNavigated;
     }
 
     // Route change pages: show preloader
@@ -53,56 +68,26 @@ export default function PreloaderWrapper({
   });
 
   useEffect(() => {
-    // If navigating from header, let global preloader know when to exit
+    // If navigating from header, hide global preloader and clear flag
     if (isHeaderNavigation) {
-      const checkPageReady = () => {
-        // Check if page is already loaded
-        if (
-          typeof window !== "undefined" &&
-          document.readyState === "complete"
-        ) {
-          // Page is already loaded, mark ready immediately (with minimal delay for smooth animation)
-          const readyTimer = setTimeout(() => {
-            if (markPreloaderReady) {
-              markPreloaderReady();
-            }
-            if (typeof window !== "undefined") {
-              sessionStorage.removeItem("headerNavigation");
-            }
-            setIsHeaderNavigation(false);
-            setIsLoading(false);
-          }, 400); // Minimal delay for smooth transition
-
-          return () => clearTimeout(readyTimer);
-        } else {
-          // Wait for page to load
-          const handleLoad = () => {
-            if (markPreloaderReady) {
-              markPreloaderReady();
-            }
-            if (typeof window !== "undefined") {
-              sessionStorage.removeItem("headerNavigation");
-            }
-            setIsHeaderNavigation(false);
-            setIsLoading(false);
-          };
-
-          window.addEventListener("load", handleLoad);
-
-          // Fallback: if load event doesn't fire within reasonable time, proceed anyway
-          const fallbackTimer = setTimeout(() => {
-            window.removeEventListener("load", handleLoad);
-            handleLoad();
-          }, 3000); // Max 3 seconds wait
-
-          return () => {
-            window.removeEventListener("load", handleLoad);
-            clearTimeout(fallbackTimer);
-          };
+      // Small delay to ensure smooth transition
+      const hideTimer = setTimeout(() => {
+        hidePreloader();
+        if (typeof window !== "undefined") {
+          sessionStorage.removeItem("headerNavigation");
         }
-      };
+        setIsHeaderNavigation(false);
+        // Still animate content but without preloader
+        // Set loading to false immediately so content can animate
+        setIsLoading(false);
+      }, 100);
 
-      return checkPageReady();
+      return () => clearTimeout(hideTimer);
+    }
+
+    // If it's a refresh on home page, clear the hasNavigated flag
+    if (!isRouteChange && isPageRefresh() && typeof window !== "undefined") {
+      sessionStorage.removeItem("hasNavigated");
     }
 
     // Trigger content animation after preloader starts exiting
@@ -115,7 +100,7 @@ export default function PreloaderWrapper({
     }, CONTENT_CONFIG.REVEAL_DELAY);
 
     return () => clearTimeout(timer);
-  }, [isRouteChange, isHeaderNavigation, markPreloaderReady]);
+  }, [isRouteChange, isHeaderNavigation, hidePreloader]);
 
   // Memoize content animation config
   // Apply animation for both home page and route change pages

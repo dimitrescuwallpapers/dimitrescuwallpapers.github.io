@@ -9,7 +9,7 @@ const PreloaderLink = ({
   preloaderText,
   preloaderText2,
   preloaderText3,
-  delay = 500,
+  delay = 800,
   showPreloader: shouldShowPreloader = true,
   children,
   onClick,
@@ -65,9 +65,7 @@ const PreloaderLink = ({
       }
 
       // Show preloader with optional text2 and text3
-      showPreloader(text, preloaderText2, preloaderText3, {
-        waitForReady: true,
-      });
+      showPreloader(text, preloaderText2, preloaderText3);
 
       // Navigate after delay
       setTimeout(() => {

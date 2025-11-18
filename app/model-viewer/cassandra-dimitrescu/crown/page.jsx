@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { JsonLd } from "react-schemaorg";
-import Preloader from "@/components/preloader";
+import PreloaderWrapper from "@/components/preloader/PreloaderWrapper";
 import CassandraMain from "@/img/gallery/Cassandra-Dimitrescu/Crown/Portraits/Cassandra-Black.jpg";
 import CassandraBlack from "@/img/gallery/Cassandra-Dimitrescu/Crown/Portraits/Cassandra-Black.jpg";
 import CassandraBlue from "@/img/gallery/Cassandra-Dimitrescu/Crown/Portraits/Cassandra-Blue.jpg";
@@ -77,7 +77,12 @@ const CassandraDimitrescuModelViewerCrown = () => {
   };
 
   return (
-    <>
+    <PreloaderWrapper
+      isRouteChange={true}
+      text="Cassandra Dimitrescu"
+      text2="Crown"
+      text3="Model Viewer"
+    >
       <JsonLd item={websiteSchema} />
       <main id="main" data-aos="fade-up" data-aos-delay={150}>
         {/* ======= End Page Header ======= */}
@@ -264,8 +269,7 @@ const CassandraDimitrescuModelViewerCrown = () => {
         {/* End Gallery Section */}
       </main>
       {/* End #main */}
-      <Preloader />
-    </>
+    </PreloaderWrapper>
   );
 };
 
