@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { JsonLd } from "react-schemaorg";
-import Preloader from "@/components/preloader";
+import PreloaderWrapper from "@/components/preloader/PreloaderWrapper";
 import BelaMain from "@/img/gallery/Bela-Dimitrescu/Bela-Main-SM.jpg";
 import BelaBlack from "@/img/gallery/Bela-Dimitrescu/Edited/Bela-Black.jpg";
 import BelaGolden from "@/img/gallery/Bela-Dimitrescu/Edited/Bela-Golden.jpg";
@@ -81,7 +81,11 @@ const BelaDimitrescuEdited = () => {
   };
 
   return (
-    <>
+    <PreloaderWrapper
+      isRouteChange={true}
+      text="Bela Dimitrescu"
+      text2="Edited"
+    >
       <JsonLd item={websiteSchema} />
       <main id="main" data-aos="fade-up" data-aos-delay={150}>
         {/* ======= End Page Header ======= */}
@@ -348,8 +352,7 @@ const BelaDimitrescuEdited = () => {
         {/* End Gallery Section */}
       </main>
       {/* End #main */}
-      <Preloader />
-    </>
+    </PreloaderWrapper>
   );
 };
 

@@ -19,19 +19,35 @@ export const PreloaderProvider = ({ children }) => {
   const [preloaderText, setPreloaderText] = useState("");
   const [preloaderText2, setPreloaderText2] = useState("");
   const [preloaderText3, setPreloaderText3] = useState("");
+  const [waitForReady, setWaitForReady] = useState(false);
+  const [readyToExit, setReadyToExit] = useState(false);
 
-  const showPreloader = (text = "", text2 = "", text3 = "") => {
-    setPreloaderText(text);
-    setPreloaderText2(text2);
-    setPreloaderText3(text3);
-    setIsPreloaderActive(true);
-  };
-
-  const hidePreloader = () => {
+  const resetPreloaderState = () => {
     setIsPreloaderActive(false);
     setPreloaderText("");
     setPreloaderText2("");
     setPreloaderText3("");
+    setWaitForReady(false);
+    setReadyToExit(false);
+  };
+
+  const showPreloader = (text = "", text2 = "", text3 = "", options = {}) => {
+    const { waitForReady: shouldWaitForReady = false } = options;
+
+    setPreloaderText(text);
+    setPreloaderText2(text2);
+    setPreloaderText3(text3);
+    setWaitForReady(shouldWaitForReady);
+    setReadyToExit(!shouldWaitForReady);
+    setIsPreloaderActive(true);
+  };
+
+  const markPreloaderReady = () => {
+    setReadyToExit(true);
+  };
+
+  const hidePreloader = () => {
+    resetPreloaderState();
   };
 
   // For home page (empty text), show full preloader (isRouteChange=false)
@@ -40,7 +56,12 @@ export const PreloaderProvider = ({ children }) => {
 
   return (
     <PreloaderContext.Provider
-      value={{ showPreloader, hidePreloader, isPreloaderActive }}
+      value={{
+        showPreloader,
+        hidePreloader,
+        markPreloaderReady,
+        isPreloaderActive,
+      }}
     >
       {children}
       <AnimatePresence mode="wait">
@@ -50,6 +71,9 @@ export const PreloaderProvider = ({ children }) => {
             text={preloaderText}
             text2={preloaderText2}
             text3={preloaderText3}
+            waitForReady={waitForReady}
+            readyToExit={readyToExit}
+            onExitComplete={resetPreloaderState}
           />
         )}
       </AnimatePresence>

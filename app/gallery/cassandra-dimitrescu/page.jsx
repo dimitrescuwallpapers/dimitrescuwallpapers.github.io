@@ -1,7 +1,7 @@
-import Link from "next/link";
 import Image from "next/image";
 import { JsonLd } from "react-schemaorg";
-import Preloader from "@/components/preloader";
+import PreloaderWrapper from "@/components/preloader/PreloaderWrapper";
+import PreloaderLink from "@/components/preloader/PreloaderLink";
 import CassandraMain from "@/img/gallery/Cassandra-Dimitrescu/Cassandra-Main.jpg";
 import CassandraPortrait from "@/img/gallery/Cassandra-Dimitrescu/Gallery/Cassandra-Portrait.jpg";
 import CassandraLandscape from "@/img/gallery/Cassandra-Dimitrescu/Gallery/Cassandra-Landscape.jpg";
@@ -72,7 +72,7 @@ const CassandraDimitrescu = () => {
   };
 
   return (
-    <>
+    <PreloaderWrapper isRouteChange={true} text="Cassandra Dimitrescu">
       <JsonLd item={websiteSchema} />
       <main id="main" data-aos="fade-up" data-aos-delay={150}>
         {/* ======= End Page Header ======= */}
@@ -99,13 +99,17 @@ const CassandraDimitrescu = () => {
                     alt="Cassandra Portrait"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/portraits">
+                    <PreloaderLink
+                      href="/gallery/cassandra-dimitrescu/portraits"
+                      preloaderText="Cassandra Dimitrescu"
+                      preloaderText2="Portraits"
+                    >
                       <Image
                         src={CassandraPortrait}
                         className="img-fluid"
                         alt="Cassandra Portrait"
                       />
-                    </Link>
+                    </PreloaderLink>
                   </div>
                 </div>
               </div>
@@ -119,13 +123,17 @@ const CassandraDimitrescu = () => {
                     alt="Cassandra Landscape"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/landscapes">
+                    <PreloaderLink
+                      href="/gallery/cassandra-dimitrescu/landscapes"
+                      preloaderText="Cassandra Dimitrescu"
+                      preloaderText2="Landscapes"
+                    >
                       <Image
                         src={CassandraLandscape}
                         className="img-fluid"
                         alt="Cassandra Landscape"
                       />
-                    </Link>
+                    </PreloaderLink>
                   </div>
                 </div>
               </div>
@@ -139,13 +147,17 @@ const CassandraDimitrescu = () => {
                     alt="Cassandra Edited"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/edited">
+                    <PreloaderLink
+                      href="/gallery/cassandra-dimitrescu/edited"
+                      preloaderText="Cassandra Dimitrescu"
+                      preloaderText2="Edited"
+                    >
                       <Image
                         src={CassandraEdited}
                         className="img-fluid"
                         alt="Cassandra Edited"
                       />
-                    </Link>
+                    </PreloaderLink>
                   </div>
                 </div>
               </div>
@@ -156,8 +168,7 @@ const CassandraDimitrescu = () => {
         {/* End Gallery Section */}
       </main>
       {/* End #main */}
-      <Preloader />
-    </>
+    </PreloaderWrapper>
   );
 };
 
