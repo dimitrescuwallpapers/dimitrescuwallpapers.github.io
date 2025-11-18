@@ -2,12 +2,15 @@ const fs = require("fs");
 const path = require("path");
 
 const sitemapPath = path.join(__dirname, "public", "sitemap.xml");
-const pagesDirectory = path.join(__dirname, "app", "(pages)");
+const pagesDirectory = path.join(__dirname, "app");
 
 const getPages = (dir) => {
   return fs.readdirSync(dir).flatMap((file) => {
     const fullPath = path.join(dir, file);
     if (fs.statSync(fullPath).isDirectory()) {
+      if (file === "api") {
+        return [];
+      }
       const subPages = getPages(fullPath);
       return [
         fullPath.replace(/\\/g, "/").replace(`${pagesDirectory}/`, ""),
