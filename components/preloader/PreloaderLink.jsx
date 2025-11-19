@@ -2,6 +2,7 @@
 
 import { useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
+import { useRef, useEffect } from "react";
 import { usePreloader } from "@/components/preloader/PreloaderContext";
 
 const PreloaderLink = ({
@@ -18,6 +19,17 @@ const PreloaderLink = ({
   const router = useRouter();
   const pathname = usePathname();
   const { showPreloader, hidePreloader } = usePreloader();
+  const navigationTimeoutRef = useRef(null);
+  const pendingHrefRef = useRef(null);
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      if (navigationTimeoutRef.current) {
+        clearTimeout(navigationTimeoutRef.current);
+      }
+    };
+  }, []);
 
   const handleClick = (e) => {
     if (onClick) {
@@ -40,7 +52,23 @@ const PreloaderLink = ({
         return;
       }
 
+      // Prevent clicking the same link multiple times rapidly
+      // But allow clicking different links (which will cancel previous navigation)
+      if (pendingHrefRef.current === href && navigationTimeoutRef.current) {
+        e.preventDefault();
+        return;
+      }
+
       e.preventDefault();
+
+      // Clear any pending navigation (allows rapid navigation to different pages)
+      if (navigationTimeoutRef.current) {
+        clearTimeout(navigationTimeoutRef.current);
+        navigationTimeoutRef.current = null;
+      }
+
+      // Track the pending href
+      pendingHrefRef.current = href;
 
       // Generate preloader text: empty string for home (full preloader),
       // provided text, or auto-generated from URL path (e.g., "/gallery" → "Gallery")
@@ -59,18 +87,30 @@ const PreloaderLink = ({
               .join(" ") ||
             "Loading";
 
-      // Mark that we're navigating from this link (so PreloaderWrapper knows to skip)
+      // Set sessionStorage flag FIRST (synchronously) before any async operations
+      // This ensures PreloaderWrapper sees it immediately
       if (typeof window !== "undefined") {
         sessionStorage.setItem("headerNavigation", "true");
       }
 
-      // Show preloader with optional text2 and text3
-      showPreloader(text, preloaderText2, preloaderText3);
+      // Hide any existing preloader first to ensure clean state
+      hidePreloader();
 
-      // Navigate after delay
-      setTimeout(() => {
-        router.push(href);
-      }, delay);
+      // Show new preloader immediately (synchronously after hide)
+      // Use a microtask to ensure hidePreloader state update is processed first
+      Promise.resolve().then(() => {
+        showPreloader(text, preloaderText2, preloaderText3);
+
+        // Navigate after delay
+        navigationTimeoutRef.current = setTimeout(() => {
+          router.push(href);
+          // Reset pending href after navigation starts
+          setTimeout(() => {
+            pendingHrefRef.current = null;
+            navigationTimeoutRef.current = null;
+          }, 100);
+        }, delay);
+      });
     }
   };
 

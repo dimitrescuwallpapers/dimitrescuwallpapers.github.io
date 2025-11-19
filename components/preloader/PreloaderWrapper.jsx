@@ -41,16 +41,17 @@ export default function PreloaderWrapper({
   };
 
   // Check if we're navigating from header - if so, skip showing preloader
-  // On page refresh, clear this flag since it's a fresh load
-  const [isHeaderNavigation, setIsHeaderNavigation] = useState(() => {
-    return getSessionStorage("headerNavigation") === "true";
-  });
+  // Check this synchronously before any state initialization
+  const headerNavOnMount = getSessionStorage("headerNavigation") === "true";
+
+  const [isHeaderNavigation, setIsHeaderNavigation] =
+    useState(headerNavOnMount);
 
   // For home page (isRouteChange=false), show preloader on initial load unless navigating from header
   // For route change pages, show preloader unless navigating from header
   const [isLoading, setIsLoading] = useState(() => {
     // If navigating from header, skip local preloader (global one is already shown)
-    if (isHeaderNavigation) {
+    if (headerNavOnMount) {
       return false;
     }
 
@@ -126,10 +127,15 @@ export default function PreloaderWrapper({
   // Determine if this is a direct access (not from PreloaderLink)
   const isDirectAccess = !isHeaderNavigation;
 
+  // Double-check the flag in render to prevent showing preloader if flag was set
+  // This handles cases where flag is set after initial state but before render
+  const shouldShowPreloader =
+    isLoading && getSessionStorage("headerNavigation") !== "true";
+
   return (
     <>
       <AnimatePresence mode="wait">
-        {isLoading && (
+        {shouldShowPreloader && (
           <Preloader
             isRouteChange={isRouteChange}
             text={text}

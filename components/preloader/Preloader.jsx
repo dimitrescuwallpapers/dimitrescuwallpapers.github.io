@@ -29,9 +29,18 @@ export default function Index({
 }) {
   const [dimension, setDimension] = useState({ width: 0, height: 0 });
   const [animationState, setAnimationState] = useState("initial");
+  const [shouldLock, setShouldLock] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShouldLock(true);
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   // Only prevent scrolling while preloader is actually visible
-  const shouldLockScroll = animationState !== "complete";
+  const shouldLockScroll = shouldLock && animationState !== "complete";
   useScrollLock(shouldLockScroll);
 
   useEffect(() => {
@@ -87,9 +96,9 @@ export default function Index({
       // Top upward curve paths
       initialPathTop: `M0 ${height + OFFSET} L${width} ${
         height + OFFSET
-      } L${width} ${OFFSET} Q${width / 2} ${OFFSET - 230} 0 ${OFFSET} L0 ${
-        height + OFFSET
-      }`,
+      } L${width} ${OFFSET} Q${width / 2} ${
+        OFFSET - CURVE_DEPTH
+      } 0 ${OFFSET} L0 ${height + OFFSET}`,
 
       targetPathTop: `M0 ${height + OFFSET} L${width} ${
         height + OFFSET
