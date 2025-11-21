@@ -490,6 +490,11 @@ body.preloader-active #preloader:after {
   transition: 0.3s !important;
 }
 
+.featured-item {
+  display: flex;
+  justify-content: center;
+}
+
 #carouselExampleInterval {
   padding-top: 100px !important;
 }
