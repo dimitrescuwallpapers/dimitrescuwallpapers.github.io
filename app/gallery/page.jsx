@@ -104,7 +104,7 @@ const GalleryPage = () => {
                   <div className="featured-links d-flex align-items-center justify-content-center">
                     <PreloaderLink
                       href="/gallery/bela-dimitrescu"
-                      preloaderText="Bela"
+                      preloaderText="Bela Dimitrescu"
                     >
                       <Image
                         src={Bela}
@@ -130,7 +130,7 @@ const GalleryPage = () => {
                   <div className="featured-links d-flex align-items-center justify-content-center">
                     <PreloaderLink
                       href="/gallery/cassandra-dimitrescu"
-                      preloaderText="Cassandra"
+                      preloaderText="Cassandra Dimitrescu"
                     >
                       <Image
                         src={Cassandra}

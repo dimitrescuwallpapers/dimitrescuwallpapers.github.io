@@ -19,12 +19,32 @@ export const PreloaderProvider = ({ children }) => {
   const [preloaderText, setPreloaderText] = useState("");
   const [preloaderText2, setPreloaderText2] = useState("");
   const [preloaderText3, setPreloaderText3] = useState("");
+  const [preloaderKey, setPreloaderKey] = useState(0);
 
   const showPreloader = (text = "", text2 = "", text3 = "") => {
-    setPreloaderText(text);
-    setPreloaderText2(text2);
-    setPreloaderText3(text3);
-    setIsPreloaderActive(true);
+    // If a preloader is already active, immediately unmount it first
+    // then mount the new one. This prevents waiting for exit animation.
+    if (isPreloaderActive) {
+      // Immediately hide the old preloader
+      setIsPreloaderActive(false);
+      // Force a new key for the new preloader
+      setPreloaderKey((prev) => prev + 1);
+      // In the next frame, show the new preloader
+      // This ensures the old one is removed from DOM first
+      requestAnimationFrame(() => {
+        setPreloaderText(text);
+        setPreloaderText2(text2);
+        setPreloaderText3(text3);
+        setIsPreloaderActive(true);
+      });
+    } else {
+      // Normal case: no preloader active, just show it
+      setPreloaderKey((prev) => prev + 1);
+      setPreloaderText(text);
+      setPreloaderText2(text2);
+      setPreloaderText3(text3);
+      setIsPreloaderActive(true);
+    }
   };
 
   const hidePreloader = () => {
@@ -43,9 +63,10 @@ export const PreloaderProvider = ({ children }) => {
       value={{ showPreloader, hidePreloader, isPreloaderActive }}
     >
       {children}
-      <AnimatePresence mode="wait">
+      <AnimatePresence>
         {isPreloaderActive && (
           <Preloader
+            key={preloaderKey}
             isRouteChange={isRouteChange}
             text={preloaderText}
             text2={preloaderText2}
