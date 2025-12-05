@@ -1,4 +1,4 @@
-import Preloader from "@/components/preloader";
+import PreloaderWrapper from "@/components/preloader/PreloaderWrapper";
 import { JsonLd } from "react-schemaorg";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Daniela-Main.jpg";
 import ReviewsText from "./reviewsText";
@@ -69,7 +69,7 @@ const Reviews = () => {
   };
 
   return (
-    <>
+    <PreloaderWrapper isRouteChange={true} text="Reviews">
       <JsonLd item={websiteSchema} />
       <section id="reviews" className="reviews section">
         <div className="reviews d-flex align-items-center">
@@ -89,8 +89,7 @@ const Reviews = () => {
         <ReviewsList />
         <ReviewsText />
       </section>
-      <Preloader />
-    </>
+    </PreloaderWrapper>
   );
 };
 

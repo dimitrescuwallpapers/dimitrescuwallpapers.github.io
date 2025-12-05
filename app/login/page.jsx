@@ -1,4 +1,4 @@
-import Preloader from "@/components/preloader";
+import PreloaderWrapper from "@/components/preloader/PreloaderWrapper";
 import { JsonLd } from "react-schemaorg";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Daniela-Main.jpg";
 import LoginForm from "./LoginForm";
@@ -9,13 +9,13 @@ export const generateMetadata = () => {
   return {
     title: "Dimitrescu Wallpapers - Login",
     description:
-      "Sign in to Dimitrescu Wallpapers to access exclusive content and features. Join our community of Resident Evil Village fans and discover stunning wallpapers of Bela, Cassandra, and Daniela Dimitrescu.",
+      "Sign in to Dimitrescu Wallpapers to write reviews and share your thoughts. Join our community of Resident Evil Village fans and discover stunning wallpapers of Bela, Cassandra, and Daniela Dimitrescu.",
     keywords:
-      "Dimitrescu Wallpapers Login, Sign In, Resident Evil Village, Bela Dimitrescu, Cassandra Dimitrescu, Daniela Dimitrescu, Wallpapers Access",
+      "Dimitrescu Wallpapers Login, Sign In, Write Reviews, Resident Evil Village, Bela Dimitrescu, Cassandra Dimitrescu, Daniela Dimitrescu",
     openGraph: {
       title: "Dimitrescu Wallpapers - Login",
       description:
-        "Sign in to Dimitrescu Wallpapers to access exclusive content and features. Join our community of Resident Evil Village fans and discover stunning wallpapers of Bela, Cassandra, and Daniela Dimitrescu.",
+        "Sign in to Dimitrescu Wallpapers to write reviews and share your thoughts. Join our community of Resident Evil Village fans and discover stunning wallpapers of Bela, Cassandra, and Daniela Dimitrescu.",
       images: [
         {
           url: twittercardimg,
@@ -31,7 +31,7 @@ export const generateMetadata = () => {
       site: "@DimitrescuWallpapers",
       title: "Dimitrescu Wallpapers - Login",
       description:
-        "Sign in to Dimitrescu Wallpapers to access exclusive content and features. Join our community of Resident Evil Village fans and discover stunning wallpapers of Bela, Cassandra, and Daniela Dimitrescu.",
+        "Sign in to Dimitrescu Wallpapers to write reviews and share your thoughts. Join our community of Resident Evil Village fans and discover stunning wallpapers of Bela, Cassandra, and Daniela Dimitrescu.",
       images: [twittercardimg],
     },
     robots: {
@@ -57,18 +57,18 @@ const LoginPage = () => {
     name: "Dimitrescu Wallpapers - Login",
     url: "https://dimitrescuwallpapers.vercel.app/login",
     description:
-      "Sign in to Dimitrescu Wallpapers to access exclusive content and features. Join our community of Resident Evil Village fans and discover stunning wallpapers of Bela, Cassandra, and Daniela Dimitrescu.",
+      "Sign in to Dimitrescu Wallpapers to write reviews and share your thoughts. Join our community of Resident Evil Village fans and discover stunning wallpapers of Bela, Cassandra, and Daniela Dimitrescu.",
     image: twittercardimg,
     author: {
       "@type": "Person",
       name: "DEXBTHO",
     },
     keywords:
-      "Dimitrescu Wallpapers Login, Sign In, Resident Evil Village, Bela Dimitrescu, Cassandra Dimitrescu, Daniela Dimitrescu, Wallpapers Access",
+      "Dimitrescu Wallpapers Login, Sign In, Write Reviews, Resident Evil Village, Bela Dimitrescu, Cassandra Dimitrescu, Daniela Dimitrescu",
   };
 
   return (
-    <>
+    <PreloaderWrapper isRouteChange={true} text="Login">
       <JsonLd item={websiteSchema} />
       <main id="main" data-aos="fade-up" data-aos-delay={150}>
         {/* ======= Login Section ======= */}
@@ -91,8 +91,7 @@ const LoginPage = () => {
         {/* End Login Section */}
       </main>
       {/* End #main */}
-      <Preloader />
-    </>
+    </PreloaderWrapper>
   );
 };
 

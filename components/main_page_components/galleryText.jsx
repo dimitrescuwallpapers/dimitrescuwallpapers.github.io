@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { useScrollTriggerAfterPreloader } from "@/hooks/useScrollTriggerAfterPreloader";
 import Arrow from "@/img/arrow.png";
 import gsap from "gsap";
-import Link from "next/link";
+import PreloaderLink from "@/components/preloader/PreloaderLink";
 
 const GalleryText = () => {
   let arrowref = useRef(null);
@@ -150,8 +150,9 @@ const GalleryText = () => {
 
   return (
     <div key={refreshKey} className="text-center exploretextcontainer">
-      <Link
+      <PreloaderLink
         href="/gallery"
+        preloaderText="Gallery"
         className="exploretext mx-auto"
         data-text="Explore our photo gallery"
         onMouseEnter={handleMouseEnter}
@@ -159,7 +160,7 @@ const GalleryText = () => {
         onMouseMove={handleMouseMove}
       >
         Explore our photo gallery
-      </Link>
+      </PreloaderLink>
       <img
         ref={arrowref}
         src={Arrow.src}

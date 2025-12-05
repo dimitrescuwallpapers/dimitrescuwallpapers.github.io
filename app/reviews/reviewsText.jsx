@@ -1,10 +1,9 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Arrow from "@/img/arrow.png";
 import gsap from "gsap";
-import Link from "next/link";
+import PreloaderLink from "@/components/preloader/PreloaderLink";
 
 const ReviewsText = () => {
   let arrowref = useRef(null);
@@ -145,8 +144,9 @@ const ReviewsText = () => {
 
   return (
     <div key={refreshKey} className="text-center reviewtextcontainer">
-      <Link
+      <PreloaderLink
         href="/write-a-review"
+        preloaderText="Write a Review"
         className="reviewtext mx-auto"
         data-text="Write a Review"
         onMouseEnter={handleMouseEnter}
@@ -154,7 +154,7 @@ const ReviewsText = () => {
         onMouseMove={handleMouseMove}
       >
         Write a Review
-      </Link>
+      </PreloaderLink>
       <img
         ref={arrowref}
         src={Arrow.src}

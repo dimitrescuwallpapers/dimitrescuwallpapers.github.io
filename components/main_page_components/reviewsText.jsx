@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Arrow from "@/img/arrow.png";
 import gsap from "gsap";
-import Link from "next/link";
+import PreloaderLink from "@/components/preloader/PreloaderLink";
 
 const ReviewsText = () => {
   let arrowref = useRef(null);
@@ -144,8 +144,9 @@ const ReviewsText = () => {
 
   return (
     <div key={refreshKey} className="text-center reviewtextcontainer">
-      <Link
+      <PreloaderLink
         href="/reviews"
+        preloaderText="Reviews"
         className="reviewtext mx-auto"
         data-text="See all reviews"
         onMouseEnter={handleMouseEnter}
@@ -153,7 +154,7 @@ const ReviewsText = () => {
         onMouseMove={handleMouseMove}
       >
         See all reviews
-      </Link>
+      </PreloaderLink>
       <img
         ref={arrowref}
         src={Arrow.src}
