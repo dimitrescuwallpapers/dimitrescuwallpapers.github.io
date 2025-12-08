@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useRef } from "react";
 import { AnimatePresence } from "framer-motion";
 import Preloader from "@/components/preloader/Preloader";
 
@@ -20,6 +20,7 @@ export const PreloaderProvider = ({ children }) => {
   const [preloaderText2, setPreloaderText2] = useState("");
   const [preloaderText3, setPreloaderText3] = useState("");
   const [preloaderKey, setPreloaderKey] = useState(0);
+  const contentReadyCallbackRef = useRef(null);
 
   const showPreloader = (text = "", text2 = "", text3 = "") => {
     // If a preloader is already active, immediately unmount it first
@@ -54,13 +55,25 @@ export const PreloaderProvider = ({ children }) => {
     setPreloaderText3("");
   };
 
+  // Signal content is ready for context-based preloader
+  const signalContentReady = () => {
+    if (contentReadyCallbackRef.current) {
+      contentReadyCallbackRef.current();
+    }
+  };
+
   // For home page (empty text), show full preloader (isRouteChange=false)
   // For other pages, show route change preloader (isRouteChange=true)
   const isRouteChange = preloaderText !== "";
 
   return (
     <PreloaderContext.Provider
-      value={{ showPreloader, hidePreloader, isPreloaderActive }}
+      value={{
+        showPreloader,
+        hidePreloader,
+        isPreloaderActive,
+        signalContentReady,
+      }}
     >
       {children}
       <AnimatePresence>
@@ -71,6 +84,7 @@ export const PreloaderProvider = ({ children }) => {
             text={preloaderText}
             text2={preloaderText2}
             text3={preloaderText3}
+            contentReadyCallbackRef={contentReadyCallbackRef}
           />
         )}
       </AnimatePresence>

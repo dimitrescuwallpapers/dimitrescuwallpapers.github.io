@@ -159,7 +159,6 @@ const AiCharacters = () => {
                 alt="Bela Dimitrescu"
                 src={BelaAI}
                 className="w-100 h-100 img-fluid"
-                loading="lazy"
               />
               <div
                 ref={bela}
@@ -177,7 +176,6 @@ const AiCharacters = () => {
                     alt="Bela Dimitrescu"
                     src={BelaAI}
                     className="w-100 h-100 img-fluid"
-                    loading="lazy"
                   />
                 </a>
               </div>
@@ -196,7 +194,6 @@ const AiCharacters = () => {
                 alt="Cassandra Dimitrescu"
                 src={CassandraAI}
                 className="w-100 h-100 img-fluid"
-                loading="lazy"
               />
               <div className="align-items-center d-flex justify-content-center featured-links">
                 <a
@@ -210,7 +207,6 @@ const AiCharacters = () => {
                     alt="Cassandra Dimitrescu"
                     src={CassandraAI}
                     className="w-100 h-100 img-fluid"
-                    loading="lazy"
                   />
                 </a>
               </div>
@@ -229,7 +225,6 @@ const AiCharacters = () => {
                 alt="Daniela Dimitrescu"
                 src={DanielaAI}
                 className="w-100 h-100 img-fluid"
-                loading="lazy"
               />
               <div className="align-items-center d-flex justify-content-center featured-links">
                 <a
@@ -243,7 +238,6 @@ const AiCharacters = () => {
                     alt="Daniela Dimitrescu"
                     src={DanielaAI}
                     className="w-100 h-100 img-fluid"
-                    loading="lazy"
                   />
                 </a>
               </div>

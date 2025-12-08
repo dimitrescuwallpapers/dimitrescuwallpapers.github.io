@@ -275,6 +275,17 @@ export default function PreloaderText({
           rotate: 360,
           ease: "power2.out",
           transformOrigin: "center center",
+          onComplete: () => {
+            // Start repeating spin animation after positioning animation finishes
+            gsap.to(logoRef.current, {
+              rotate: "+=360",
+              duration: 1,
+              ease: "power2.out",
+              repeat: -1,
+              repeatDelay: 0.8,
+              transformOrigin: "center center",
+            });
+          },
         });
 
         if (dimitrescuTextRef.current) {
@@ -315,6 +326,17 @@ export default function PreloaderText({
           duration: 1.2,
           ease: "power2.out",
           transformOrigin: "center center",
+          onComplete: () => {
+            // Start repeating spin animation after positioning animation finishes
+            gsap.to(logoRef.current, {
+              rotate: "+=360",
+              duration: 1,
+              ease: "power2.out",
+              repeat: -1,
+              repeatDelay: 0.8,
+              transformOrigin: "center center",
+            });
+          },
         });
 
         if (dimitrescuTextRef.current) {

@@ -602,7 +602,6 @@ const FeaturedSection = () => {
               <div className="featured-item">
                 <Image
                   src={Bela1}
-                  loading="lazy"
                   className="img-fluid w-100 h-100"
                   alt="Bela Dimitrescu"
                 />
@@ -610,7 +609,6 @@ const FeaturedSection = () => {
                   <Link href="/gallery/bela-dimitrescu/portraits/hoody/black-dress">
                     <Image
                       src={Bela1}
-                      loading="lazy"
                       className="img-fluid w-100 h-100"
                       alt="Bela Dimitrescu"
                     />
@@ -620,7 +618,6 @@ const FeaturedSection = () => {
               <div ref={bela2} className="featured-item mt-3">
                 <Image
                   src={Bela2}
-                  loading="lazy"
                   className="img-fluid w-100 h-100"
                   alt="Bela Dimitrescu"
                 />
@@ -628,7 +625,6 @@ const FeaturedSection = () => {
                   <Link href="/gallery/bela-dimitrescu/portraits/long-hairs/black-dress-blonde">
                     <Image
                       src={Bela2}
-                      loading="lazy"
                       className="img-fluid w-100 h-100"
                       alt="Bela Dimitrescu"
                     />
@@ -638,7 +634,6 @@ const FeaturedSection = () => {
               <div ref={bela3} className="featured-item mt-3">
                 <Image
                   src={Bela3}
-                  loading="lazy"
                   className="img-fluid w-100 h-100"
                   alt="Bela Dimitrescu"
                 />
@@ -646,7 +641,6 @@ const FeaturedSection = () => {
                   <Link href="/gallery/bela-dimitrescu/portraits/long-hairs/white-dress-blonde">
                     <Image
                       src={Bela3}
-                      loading="lazy"
                       className="img-fluid w-100 h-100"
                       alt="Bela Dimitrescu"
                     />
@@ -656,7 +650,6 @@ const FeaturedSection = () => {
               <div ref={bela4} className="featured-item mt-3">
                 <Image
                   src={Bela4}
-                  loading="lazy"
                   className="img-fluid w-100 h-100"
                   alt="Bela Dimitrescu"
                 />
@@ -664,7 +657,6 @@ const FeaturedSection = () => {
                   <Link href="/gallery/bela-dimitrescu/edited/white-dress">
                     <Image
                       src={Bela4}
-                      loading="lazy"
                       className="img-fluid w-100 h-100"
                       alt="Bela Dimitrescu"
                     />
@@ -674,7 +666,6 @@ const FeaturedSection = () => {
               <div ref={bela5} className="featured-item mt-3">
                 <Image
                   src={Bela5}
-                  loading="lazy"
                   className="img-fluid w-100 h-100"
                   alt="Bela Dimitrescu"
                 />
@@ -682,7 +673,6 @@ const FeaturedSection = () => {
                   <Link href="/gallery/bela-dimitrescu/portraits/hoody/mix">
                     <Image
                       src={Bela5}
-                      loading="lazy"
                       className="img-fluid w-100 h-100"
                       alt="Bela Dimitrescu"
                     />
@@ -697,7 +687,6 @@ const FeaturedSection = () => {
               <div className="featured-item">
                 <Image
                   src={Cassandra1}
-                  loading="lazy"
                   className="img-fluid w-100 h-100"
                   alt="Cassandra Dimitrescu"
                 />
@@ -705,7 +694,6 @@ const FeaturedSection = () => {
                   <Link href="/gallery/cassandra-dimitrescu/portraits/hoody/black-dress">
                     <Image
                       src={Cassandra1}
-                      loading="lazy"
                       className="img-fluid w-100 h-100"
                       alt="Cassandra Dimitrescu"
                     />
@@ -715,7 +703,6 @@ const FeaturedSection = () => {
               <div ref={cassandra2} className="featured-item mt-3">
                 <Image
                   src={Cassandra2}
-                  loading="lazy"
                   className="img-fluid w-100 h-100"
                   alt="Cassandra Dimitrescu"
                 />
@@ -723,7 +710,6 @@ const FeaturedSection = () => {
                   <Link href="/gallery/cassandra-dimitrescu/portraits/long-hairs/black-dress-brunette">
                     <Image
                       src={Cassandra2}
-                      loading="lazy"
                       className="img-fluid w-100 h-100"
                       alt="Cassandra Dimitrescu"
                     />
@@ -733,7 +719,6 @@ const FeaturedSection = () => {
               <div ref={cassandra3} className="featured-item mt-3">
                 <Image
                   src={Cassandra3}
-                  loading="lazy"
                   className="img-fluid w-100 h-100"
                   alt="Cassandra Dimitrescu"
                 />
@@ -741,7 +726,6 @@ const FeaturedSection = () => {
                   <Link href="/gallery/cassandra-dimitrescu/portraits/long-hairs/white-dress-brunette">
                     <Image
                       src={Cassandra3}
-                      loading="lazy"
                       className="img-fluid w-100 h-100"
                       alt="Cassandra Dimitrescu"
                     />
@@ -751,7 +735,6 @@ const FeaturedSection = () => {
               <div ref={cassandra4} className="featured-item mt-3">
                 <Image
                   src={Cassandra4}
-                  loading="lazy"
                   className="img-fluid w-100 h-100"
                   alt="Cassandra Dimitrescu"
                 />
@@ -759,7 +742,6 @@ const FeaturedSection = () => {
                   <Link href="/gallery/cassandra-dimitrescu/edited/white-dress">
                     <Image
                       src={Cassandra4}
-                      loading="lazy"
                       className="img-fluid w-100 h-100"
                       alt="Cassandra Dimitrescu"
                     />
@@ -769,7 +751,6 @@ const FeaturedSection = () => {
               <div ref={cassandra5} className="featured-item mt-3">
                 <Image
                   src={Cassandra5}
-                  loading="lazy"
                   className="img-fluid w-100 h-100"
                   alt="Cassandra Dimitrescu"
                 />
@@ -777,7 +758,6 @@ const FeaturedSection = () => {
                   <Link href="/gallery/cassandra-dimitrescu/portraits/hoody/mix">
                     <Image
                       src={Cassandra5}
-                      loading="lazy"
                       className="img-fluid w-100 h-100"
                       alt="Cassandra Dimitrescu"
                     />
@@ -792,7 +772,6 @@ const FeaturedSection = () => {
               <div className="featured-item">
                 <Image
                   src={Daniela1}
-                  loading="lazy"
                   className="img-fluid w-100 h-100"
                   alt="Daniela Dimitrescu"
                 />
@@ -800,7 +779,6 @@ const FeaturedSection = () => {
                   <Link href="/gallery/daniela-dimitrescu/portraits/hoody/black-dress">
                     <Image
                       src={Daniela1}
-                      loading="lazy"
                       className="img-fluid w-100 h-100"
                       alt="Daniela Dimitrescu"
                     />
@@ -810,7 +788,6 @@ const FeaturedSection = () => {
               <div ref={daniela2} className="featured-item mt-3">
                 <Image
                   src={Daniela2}
-                  loading="lazy"
                   className="img-fluid w-100 h-100"
                   alt="Daniela Dimitrescu"
                 />
@@ -818,7 +795,6 @@ const FeaturedSection = () => {
                   <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/black-dress-red">
                     <Image
                       src={Daniela2}
-                      loading="lazy"
                       className="img-fluid w-100 h-100"
                       alt="Daniela Dimitrescu"
                     />
@@ -828,7 +804,6 @@ const FeaturedSection = () => {
               <div ref={daniela3} className="featured-item mt-3">
                 <Image
                   src={Daniela3}
-                  loading="lazy"
                   className="img-fluid w-100 h-100"
                   alt="Daniela Dimitrescu"
                 />
@@ -836,7 +811,6 @@ const FeaturedSection = () => {
                   <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/white-dress-red">
                     <Image
                       src={Daniela3}
-                      loading="lazy"
                       className="img-fluid w-100 h-100"
                       alt="Daniela Dimitrescu"
                     />
@@ -846,7 +820,6 @@ const FeaturedSection = () => {
               <div ref={daniela4} className="featured-item mt-3">
                 <Image
                   src={Daniela4}
-                  loading="lazy"
                   className="img-fluid w-100 h-100"
                   alt="Daniela Dimitrescu"
                 />
@@ -854,7 +827,6 @@ const FeaturedSection = () => {
                   <Link href="/gallery/daniela-dimitrescu/edited/white-dress">
                     <Image
                       src={Daniela4}
-                      loading="lazy"
                       className="img-fluid w-100 h-100"
                       alt="Daniela Dimitrescu"
                     />
@@ -864,7 +836,6 @@ const FeaturedSection = () => {
               <div ref={daniela5} className="featured-item mt-3">
                 <Image
                   src={Daniela5}
-                  loading="lazy"
                   className="img-fluid w-100 h-100"
                   alt="Daniela Dimitrescu"
                 />
@@ -872,7 +843,6 @@ const FeaturedSection = () => {
                   <Link href="/gallery/daniela-dimitrescu/portraits/hoody/mix">
                     <Image
                       src={Daniela5}
-                      loading="lazy"
                       className="img-fluid w-100 h-100"
                       alt="Daniela Dimitrescu"
                     />

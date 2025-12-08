@@ -1,16 +1,21 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Preloader from "./Preloader";
 import { usePreloader } from "@/components/preloader/PreloaderContext";
 
 // Content animation config
 const CONTENT_CONFIG = {
-  REVEAL_DELAY: 1500, // When to start revealing content (ms)
   ANIMATION_DURATION: 1, // Content fade/slide duration (seconds)
   ANIMATION_DELAY: 0.2, // Delay before content animation starts (seconds)
   INITIAL_Y_OFFSET: 200, // Initial Y position for content slide-up
+  MAX_WAIT_TIME: 8000, // Maximum time to wait for content to load (ms) - safety timeout
+  PRELOADER_EXIT_DURATION: 1100, // Preloader exit animation duration (ms) - matches slideUp animation (0.8s + 0.3s delay)
+  MIN_DISPLAY_TIME_HOME: 1750, // Minimum display time for home page (ms) - ensures text animation completes (1s delay + 0.75s duration)
+  MIN_DISPLAY_TIME_ROUTE: 1250, // Minimum display time for route changes (ms) - ensures text animation completes (0.5s delay + 0.75s duration)
+  CONTENT_REVEAL_DELAY_DIRECT: 200, // For direct access (URL, refresh, back/forward) - shorter for faster reveal
+  CONTENT_REVEAL_DELAY_ROUTE: 1100, // For route changes via PreloaderLink - matches full preloader exit animation
 };
 
 export default function PreloaderWrapper({
@@ -22,6 +27,7 @@ export default function PreloaderWrapper({
   // When navigating via PreloaderLink, the context preloader is shown instead
 }) {
   const { hidePreloader } = usePreloader();
+  const contentReadyCallbackRef = useRef(null);
 
   // Helper to safely check sessionStorage
   const getSessionStorage = (key) => {
@@ -91,16 +97,94 @@ export default function PreloaderWrapper({
       sessionStorage.removeItem("hasNavigated");
     }
 
-    // Trigger content animation after preloader starts exiting
-    // Works for both home page and route change pages
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-      if (!isRouteChange && typeof window !== "undefined") {
-        sessionStorage.setItem("hasNavigated", "true");
-      }
-    }, CONTENT_CONFIG.REVEAL_DELAY);
+    // Wait for content to be ready before starting exit animation
+    // Use document.readyState and images/fonts loaded
+    let hasTriggered = false;
+    let checkInterval = null;
+    const startTime = Date.now();
 
-    return () => clearTimeout(timer);
+    const triggerContentReady = () => {
+      if (hasTriggered) return;
+      hasTriggered = true;
+
+      if (checkInterval) {
+        clearInterval(checkInterval);
+      }
+
+      const elapsedTime = Date.now() - startTime;
+      const minDisplayTime = isRouteChange
+        ? CONTENT_CONFIG.MIN_DISPLAY_TIME_ROUTE
+        : CONTENT_CONFIG.MIN_DISPLAY_TIME_HOME;
+
+      // Calculate how much longer we need to wait to meet minimum display time
+      const remainingTime = Math.max(0, minDisplayTime - elapsedTime);
+
+      // Wait for minimum display time before triggering exit
+      setTimeout(() => {
+        // Trigger preloader exit
+        if (contentReadyCallbackRef.current) {
+          contentReadyCallbackRef.current();
+        }
+
+        // Use different delays based on access type
+        const contentRevealDelay = isDirectAccess
+          ? CONTENT_CONFIG.CONTENT_REVEAL_DELAY_DIRECT
+          : CONTENT_CONFIG.CONTENT_REVEAL_DELAY_ROUTE;
+
+        // Start content animation immediately or with minimal delay to play in parallel
+        setTimeout(() => {
+          setIsLoading(false);
+          if (!isRouteChange && typeof window !== "undefined") {
+            sessionStorage.setItem("hasNavigated", "true");
+          }
+        }, contentRevealDelay);
+      }, remainingTime);
+    };
+
+    const checkContentReady = () => {
+      if (document.readyState === "complete") {
+        const images = document.querySelectorAll("img");
+
+        if (images.length === 0) {
+          triggerContentReady();
+          return;
+        }
+
+        const allImagesLoaded = Array.from(images).every(
+          (img) => img.complete && img.naturalHeight !== 0
+        );
+
+        if (allImagesLoaded) {
+          triggerContentReady();
+        }
+      }
+    };
+
+    // Maximum timeout to prevent infinite waiting
+    const maxWaitTimer = setTimeout(() => {
+      console.log(
+        "Preloader: Maximum wait time reached, forcing content reveal"
+      );
+      triggerContentReady();
+    }, CONTENT_CONFIG.MAX_WAIT_TIME);
+
+    // Start checking immediately
+    if (document.readyState === "complete") {
+      checkContentReady();
+    } else {
+      window.addEventListener("load", checkContentReady, { once: true });
+    }
+
+    // Poll for content readiness every 100ms
+    checkInterval = setInterval(checkContentReady, 100);
+
+    return () => {
+      clearTimeout(maxWaitTimer);
+      if (checkInterval) {
+        clearInterval(checkInterval);
+      }
+      window.removeEventListener("load", checkContentReady);
+    };
   }, [isRouteChange, isHeaderNavigation, hidePreloader]);
 
   // Memoize content animation config
@@ -142,6 +226,7 @@ export default function PreloaderWrapper({
             text2={text2}
             text3={text3}
             isDirectAccess={isDirectAccess}
+            contentReadyCallbackRef={contentReadyCallbackRef}
           />
         )}
       </AnimatePresence>

@@ -99,7 +99,6 @@ const ModelViewer = () => {
                 <div className="featured-item">
                   <Image
                     src={BelaModel}
-                    loading="lazy"
                     className="img-fluid w-100 h-100"
                     alt="Bela Dimitrescu"
                   />
@@ -111,7 +110,6 @@ const ModelViewer = () => {
                     >
                       <Image
                         src={BelaModel}
-                        loading="lazy"
                         className="img-fluid w-100 h-100"
                         alt="Bela Dimitrescu"
                       />
@@ -126,7 +124,6 @@ const ModelViewer = () => {
                 <div className="featured-item">
                   <Image
                     src={CassandraModel}
-                    loading="lazy"
                     className="img-fluid w-100 h-100"
                     alt="Cassandra Dimitrescu"
                   />
@@ -138,7 +135,6 @@ const ModelViewer = () => {
                     >
                       <Image
                         src={CassandraModel}
-                        loading="lazy"
                         className="img-fluid w-100 h-100"
                         alt="Cassandra Dimitrescu"
                       />
@@ -153,7 +149,6 @@ const ModelViewer = () => {
                 <div className="featured-item">
                   <Image
                     src={DanielaModel}
-                    loading="lazy"
                     className="img-fluid w-100 h-100"
                     alt="Daniela Dimitrescu"
                   />
@@ -165,7 +160,6 @@ const ModelViewer = () => {
                     >
                       <Image
                         src={DanielaModel}
-                        loading="lazy"
                         className="img-fluid w-100 h-100"
                         alt="Daniela Dimitrescu"
                       />

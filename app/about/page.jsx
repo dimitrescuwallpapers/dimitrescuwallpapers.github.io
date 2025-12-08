@@ -79,7 +79,6 @@ const AboutPage = () => {
                 <img
                   src={Aboutimg.src}
                   className="w-100"
-                  loading="lazy"
                   alt="About Dimitrescu Wallpapers"
                 />
               </div>

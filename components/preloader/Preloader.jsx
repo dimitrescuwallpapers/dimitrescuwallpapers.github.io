@@ -7,13 +7,6 @@ import { slideUpFromBottom, slideUp } from "./anim";
 import { useScrollLock } from "@/hooks/useScrollLock";
 import PreloaderText from "./PreloaderText";
 
-// Animation timing constants (in milliseconds)
-const TIMING = {
-  ANIMATE_DELAY: 100,
-  EXIT_DELAY: 1800,
-  UNMOUNT_DELAY: 3400,
-};
-
 // SVG configuration
 const SVG_CONFIG = {
   OFFSET: 500,
@@ -26,10 +19,12 @@ export default function Index({
   text2,
   text3,
   isDirectAccess = false,
+  contentReadyCallbackRef,
 }) {
   const [dimension, setDimension] = useState({ width: 0, height: 0 });
   const [animationState, setAnimationState] = useState("initial");
   const [shouldLock, setShouldLock] = useState(false);
+  const [contentReady, setContentReady] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -47,34 +42,36 @@ export default function Index({
     setDimension({ width: window.innerWidth, height: window.innerHeight });
   }, []);
 
-  // Auto-trigger exit animation for both initial load and route changes
   useEffect(() => {
-    const animateTimer = setTimeout(() => {
-      setAnimationState("animate");
-    }, TIMING.ANIMATE_DELAY);
-
-    const exitTimer = setTimeout(() => {
-      setAnimationState("exit");
-    }, TIMING.EXIT_DELAY);
-
-    // Unmount after exit animation completes (only for route changes)
-    if (isRouteChange) {
-      const unmountTimer = setTimeout(() => {
-        setAnimationState("complete");
-      }, TIMING.UNMOUNT_DELAY);
-
-      return () => {
-        clearTimeout(animateTimer);
-        clearTimeout(exitTimer);
-        clearTimeout(unmountTimer);
-      };
+    if (contentReadyCallbackRef) {
+      contentReadyCallbackRef.current = () => setContentReady(true);
     }
+  }, [contentReadyCallbackRef]);
 
-    return () => {
-      clearTimeout(animateTimer);
-      clearTimeout(exitTimer);
-    };
-  }, [isRouteChange]);
+  // Modified animation trigger - wait for content to be ready
+  useEffect(() => {
+    // Animate text in immediately
+    setAnimationState("animate");
+  }, []);
+
+  // Trigger exit immediately when content is ready
+  useEffect(() => {
+    if (contentReady) {
+      setAnimationState("exit");
+
+      // Unmount after exit animation completes (only for route changes)
+      // Exit animation: 0.8s duration + 0.3s delay = 1.1s total
+      if (isRouteChange) {
+        const unmountTimer = setTimeout(() => {
+          setAnimationState("complete");
+        }, 1100);
+
+        return () => {
+          clearTimeout(unmountTimer);
+        };
+      }
+    }
+  }, [contentReady, isRouteChange]);
 
   // Memoize SVG path calculations for performance
   const paths = useMemo(() => {

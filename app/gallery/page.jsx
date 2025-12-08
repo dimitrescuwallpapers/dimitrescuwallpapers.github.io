@@ -95,12 +95,7 @@ const GalleryPage = () => {
                   Bela Dimitrescu
                 </h3>
                 <div className="featured-item">
-                  <Image
-                    src={Bela}
-                    loading="lazy"
-                    className="img-fluid w-100 h-100"
-                    alt=""
-                  />
+                  <Image src={Bela} className="img-fluid w-100 h-100" alt="" />
                   <div className="featured-links d-flex align-items-center justify-content-center">
                     <PreloaderLink
                       href="/gallery/bela-dimitrescu"
@@ -108,7 +103,6 @@ const GalleryPage = () => {
                     >
                       <Image
                         src={Bela}
-                        loading="lazy"
                         className="img-fluid w-100 h-100"
                         alt=""
                       />
@@ -123,7 +117,6 @@ const GalleryPage = () => {
                 <div className="featured-item">
                   <Image
                     src={Cassandra}
-                    loading="lazy"
                     className="img-fluid w-100 h-100"
                     alt=""
                   />
@@ -134,7 +127,6 @@ const GalleryPage = () => {
                     >
                       <Image
                         src={Cassandra}
-                        loading="lazy"
                         className="img-fluid w-100 h-100"
                         alt=""
                       />
@@ -149,7 +141,6 @@ const GalleryPage = () => {
                 <div className="featured-item">
                   <Image
                     src={Daniela}
-                    loading="lazy"
                     className="img-fluid w-100 h-100"
                     alt=""
                   />
@@ -160,7 +151,6 @@ const GalleryPage = () => {
                     >
                       <Image
                         src={Daniela}
-                        loading="lazy"
                         className="img-fluid w-100 h-100"
                         alt=""
                       />

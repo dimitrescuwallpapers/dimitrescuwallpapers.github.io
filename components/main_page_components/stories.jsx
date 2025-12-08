@@ -75,7 +75,6 @@ const StoriesSection = () => {
                 alt="A Haunting Love"
                 src={HauntingLove}
                 className="w-100 h-100 img-fluid"
-                loading="lazy"
               />
               <div className="align-items-center d-flex justify-content-center featured-links">
                 <a
@@ -87,7 +86,6 @@ const StoriesSection = () => {
                     alt="A Haunting Love"
                     src={HauntingLove}
                     className="w-100 h-100 img-fluid"
-                    loading="lazy"
                   />
                 </a>
               </div>
@@ -104,7 +102,6 @@ const StoriesSection = () => {
                 alt="Chosen Love"
                 src={ChosenLove}
                 className="w-100 h-100 img-fluid"
-                loading="lazy"
               />
               <div className="align-items-center d-flex justify-content-center featured-links">
                 <a
@@ -116,7 +113,6 @@ const StoriesSection = () => {
                     alt="Chosen Love"
                     src={ChosenLove}
                     className="w-100 h-100 img-fluid"
-                    loading="lazy"
                   />
                 </a>
               </div>
@@ -133,7 +129,6 @@ const StoriesSection = () => {
                 alt="Bound By The Night"
                 src={BoundByTheNight}
                 className="w-100 h-100 img-fluid"
-                loading="lazy"
               />
               <div className="align-items-center d-flex justify-content-center featured-links">
                 <a
@@ -145,7 +140,6 @@ const StoriesSection = () => {
                     alt="Bound By The Night"
                     src={BoundByTheNight}
                     className="w-100 h-100 img-fluid"
-                    loading="lazy"
                   />
                 </a>
               </div>
@@ -162,7 +156,6 @@ const StoriesSection = () => {
                 alt="Forbidden Blood"
                 src={ForbiddenBlood}
                 className="w-100 h-100 img-fluid"
-                loading="lazy"
               />
               <div className="align-items-center d-flex justify-content-center featured-links">
                 <a
@@ -174,7 +167,6 @@ const StoriesSection = () => {
                     alt="Forbidden Blood"
                     src={ForbiddenBlood}
                     className="w-100 h-100 img-fluid"
-                    loading="lazy"
                   />
                 </a>
               </div>
@@ -191,7 +183,6 @@ const StoriesSection = () => {
                 alt="Silent Thirst"
                 src={SilentThirst}
                 className="w-100 h-100 img-fluid"
-                loading="lazy"
               />
               <div className="align-items-center d-flex justify-content-center featured-links">
                 <a
@@ -203,7 +194,6 @@ const StoriesSection = () => {
                     alt="Silent Thirst"
                     src={SilentThirst}
                     className="w-100 h-100 img-fluid"
-                    loading="lazy"
                   />
                 </a>
               </div>
@@ -220,7 +210,6 @@ const StoriesSection = () => {
                 alt="Nether Love"
                 src={NetherLove}
                 className="w-100 h-100 img-fluid"
-                loading="lazy"
               />
               <div className="align-items-center d-flex justify-content-center featured-links">
                 <a
@@ -232,7 +221,6 @@ const StoriesSection = () => {
                     alt="Nether Love"
                     src={NetherLove}
                     className="w-100 h-100 img-fluid"
-                    loading="lazy"
                   />
                 </a>
               </div>
@@ -249,7 +237,6 @@ const StoriesSection = () => {
                 alt="Secret Romance"
                 src={SecretRomance}
                 className="w-100 h-100 img-fluid"
-                loading="lazy"
               />
               <div className="align-items-center d-flex justify-content-center featured-links">
                 <a
@@ -261,7 +248,6 @@ const StoriesSection = () => {
                     alt="Secret Romance"
                     src={SecretRomance}
                     className="w-100 h-100 img-fluid"
-                    loading="lazy"
                   />
                 </a>
               </div>

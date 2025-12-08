@@ -216,7 +216,6 @@ const ModsSection = () => {
             <div className="featured-item">
               <Image
                 src={EmpressDaughters}
-                loading="lazy"
                 className="img-fluid w-100 h-100"
                 alt="Empress Daughters"
               />
@@ -228,7 +227,6 @@ const ModsSection = () => {
                 >
                   <Image
                     src={EmpressDaughters}
-                    loading="lazy"
                     className="img-fluid w-100 h-100"
                     alt="Empress Daughters"
                   />
@@ -241,7 +239,6 @@ const ModsSection = () => {
             <div className="featured-item">
               <Image
                 src={ElegantDaughters}
-                loading="lazy"
                 className="img-fluid w-100 h-100"
                 alt="Elegant Daughters"
               />
@@ -253,7 +250,6 @@ const ModsSection = () => {
                 >
                   <Image
                     src={ElegantDaughters}
-                    loading="lazy"
                     className="img-fluid w-100 h-100"
                     alt="Elegant Daughters"
                   />
@@ -266,7 +262,6 @@ const ModsSection = () => {
             <div className="featured-item">
               <Image
                 src={DemonicDaughters}
-                loading="lazy"
                 className="img-fluid w-100 h-100"
                 alt="Demonic Daughters"
               />
@@ -278,7 +273,6 @@ const ModsSection = () => {
                 >
                   <Image
                     src={DemonicDaughters}
-                    loading="lazy"
                     className="img-fluid w-100 h-100"
                     alt="Demonic Daughters"
                   />
@@ -291,7 +285,6 @@ const ModsSection = () => {
             <div className="featured-item">
               <Image
                 src={GhostlyDaughters}
-                loading="lazy"
                 className="img-fluid w-100 h-100"
                 alt="Ghostly Daughters"
               />
@@ -303,7 +296,6 @@ const ModsSection = () => {
                 >
                   <Image
                     src={GhostlyDaughters}
-                    loading="lazy"
                     className="img-fluid w-100 h-100"
                     alt="Ghostly Daughters"
                   />
@@ -321,7 +313,6 @@ const ModsSection = () => {
             <div className="featured-item">
               <Image
                 src={LongHairsForDaughters}
-                loading="lazy"
                 className="img-fluid w-100 h-100"
                 alt="Long Hairs For Daughters"
               />
@@ -333,7 +324,6 @@ const ModsSection = () => {
                 >
                   <Image
                     src={LongHairsForDaughters}
-                    loading="lazy"
                     className="img-fluid w-100 h-100"
                     alt="Long Hairs For Daughters"
                   />
@@ -348,7 +338,6 @@ const ModsSection = () => {
             <div className="featured-item">
               <Image
                 src={EnchantedDaughters}
-                loading="lazy"
                 className="img-fluid w-100 h-100"
                 alt="Enchanted Daughters"
               />
@@ -360,7 +349,6 @@ const ModsSection = () => {
                 >
                   <Image
                     src={EnchantedDaughters}
-                    loading="lazy"
                     className="img-fluid w-100 h-100"
                     alt="Enchanted Daughters"
                   />
@@ -375,7 +363,6 @@ const ModsSection = () => {
             <div className="featured-item">
               <Image
                 src={ScytheForDaughters}
-                loading="lazy"
                 className="img-fluid w-100 h-100"
                 alt="Scythe For Daughters"
               />
@@ -387,7 +374,6 @@ const ModsSection = () => {
                 >
                   <Image
                     src={ScytheForDaughters}
-                    loading="lazy"
                     className="img-fluid w-100 h-100"
                     alt="Scythe For Daughters"
                   />
@@ -405,7 +391,6 @@ const ModsSection = () => {
             <div className="featured-item">
               <Image
                 src={BelaDimitrescuOverCassandraAndDaniela}
-                loading="lazy"
                 className="img-fluid w-100 h-100"
                 alt="Bela Dimitrescu Over Cassandra And Daniela"
               />
@@ -417,7 +402,6 @@ const ModsSection = () => {
                 >
                   <Image
                     src={BelaDimitrescuOverCassandraAndDaniela}
-                    loading="lazy"
                     className="img-fluid w-100 h-100"
                     alt="Bela Dimitrescu Over Cassandra And Daniela"
                   />
@@ -435,7 +419,6 @@ const ModsSection = () => {
             <div className="featured-item">
               <Image
                 src={CassandraDimitrescuOverBelaAndDaniela}
-                loading="lazy"
                 className="img-fluid w-100 h-100"
                 alt="Cassandra Dimitrescu Over Bela And Daniela"
               />
@@ -447,7 +430,6 @@ const ModsSection = () => {
                 >
                   <Image
                     src={CassandraDimitrescuOverBelaAndDaniela}
-                    loading="lazy"
                     className="img-fluid w-100 h-100"
                     alt="Cassandra Dimitrescu Over Bela And Daniela"
                   />
@@ -465,7 +447,6 @@ const ModsSection = () => {
             <div className="featured-item">
               <Image
                 src={DanielaDimitrescuOverBelaAndCassandra}
-                loading="lazy"
                 className="img-fluid w-100 h-100"
                 alt="Daniela Dimitrescu Over Bela And Cassandra"
               />
@@ -477,7 +458,6 @@ const ModsSection = () => {
                 >
                   <Image
                     src={DanielaDimitrescuOverBelaAndCassandra}
-                    loading="lazy"
                     className="img-fluid w-100 h-100"
                     alt="Daniela Dimitrescu Over Bela And Cassandra"
                   />

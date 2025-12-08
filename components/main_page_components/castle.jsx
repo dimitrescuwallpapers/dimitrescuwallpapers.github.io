@@ -114,7 +114,6 @@ const CastleDimitrescuSection = () => {
                 alt=""
                 src={Castledimitrescu}
                 className="w-100 h-100 img-fluid"
-                loading="lazy"
               />
               <div className="align-items-center d-flex justify-content-center featured-links">
                 <Link href="/castle-dimitrescu">
@@ -122,7 +121,6 @@ const CastleDimitrescuSection = () => {
                     alt=""
                     src={Castledimitrescu}
                     className="w-100 h-100 img-fluid"
-                    loading="lazy"
                   />
                 </Link>
               </div>
@@ -133,7 +131,6 @@ const CastleDimitrescuSection = () => {
                 alt=""
                 src={Castledimitrescu2}
                 className="w-100 h-100 img-fluid"
-                loading="lazy"
               />
               <div className="align-items-center d-flex justify-content-center featured-links">
                 <Link href="/castle-dimitrescu">
@@ -141,7 +138,6 @@ const CastleDimitrescuSection = () => {
                     alt=""
                     src={Castledimitrescu2}
                     className="w-100 h-100 img-fluid"
-                    loading="lazy"
                   />
                 </Link>
               </div>
@@ -152,7 +148,6 @@ const CastleDimitrescuSection = () => {
                 alt=""
                 src={Castledimitrescu3}
                 className="w-100 h-100 img-fluid"
-                loading="lazy"
               />
               <div className="align-items-center d-flex justify-content-center featured-links">
                 <Link href="/castle-dimitrescu">
@@ -160,7 +155,6 @@ const CastleDimitrescuSection = () => {
                     alt=""
                     src={Castledimitrescu3}
                     className="w-100 h-100 img-fluid"
-                    loading="lazy"
                   />
                 </Link>
               </div>
@@ -171,7 +165,6 @@ const CastleDimitrescuSection = () => {
                 alt=""
                 src={Castledimitrescu4}
                 className="w-100 h-100 img-fluid"
-                loading="lazy"
               />
               <div className="align-items-center d-flex justify-content-center featured-links">
                 <Link href="/castle-dimitrescu">
@@ -179,7 +172,6 @@ const CastleDimitrescuSection = () => {
                     alt=""
                     src={Castledimitrescu4}
                     className="w-100 h-100 img-fluid"
-                    loading="lazy"
                   />
                 </Link>
               </div>
