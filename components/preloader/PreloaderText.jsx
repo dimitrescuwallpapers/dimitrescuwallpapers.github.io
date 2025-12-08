@@ -11,6 +11,7 @@ export default function PreloaderText({
   text,
   text2,
   text3,
+  isDirectAccess = false,
 }) {
   const dimitrescuTextRef = useRef(null);
   const wallpapersTextRef = useRef(null);
@@ -276,15 +277,17 @@ export default function PreloaderText({
           ease: "power2.out",
           transformOrigin: "center center",
           onComplete: () => {
-            // Start repeating spin animation after positioning animation finishes
-            gsap.to(logoRef.current, {
-              rotate: "+=360",
-              duration: 1,
-              ease: "power2.out",
-              repeat: -1,
-              repeatDelay: 0.8,
-              transformOrigin: "center center",
-            });
+            // Start repeating spin animation only when directly accessing the route
+            if (isDirectAccess) {
+              gsap.to(logoRef.current, {
+                rotate: "+=360",
+                duration: 1,
+                ease: "power2.out",
+                repeat: -1,
+                repeatDelay: 0.8,
+                transformOrigin: "center center",
+              });
+            }
           },
         });
 
@@ -327,15 +330,17 @@ export default function PreloaderText({
           ease: "power2.out",
           transformOrigin: "center center",
           onComplete: () => {
-            // Start repeating spin animation after positioning animation finishes
-            gsap.to(logoRef.current, {
-              rotate: "+=360",
-              duration: 1,
-              ease: "power2.out",
-              repeat: -1,
-              repeatDelay: 0.8,
-              transformOrigin: "center center",
-            });
+            // Start repeating spin animation only when directly accessing the route
+            if (isDirectAccess) {
+              gsap.to(logoRef.current, {
+                rotate: "+=360",
+                duration: 1,
+                ease: "power2.out",
+                repeat: -1,
+                repeatDelay: 0.8,
+                transformOrigin: "center center",
+              });
+            }
           },
         });
 
@@ -372,7 +377,7 @@ export default function PreloaderText({
     }
 
     return () => mm.revert();
-  }, [isRouteChange, text, text2, text3]);
+  }, [isRouteChange, text, text2, text3, isDirectAccess]);
 
   if (isRouteChange) {
     // Mobile rendering - one word per line

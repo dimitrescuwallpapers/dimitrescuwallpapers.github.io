@@ -47,8 +47,14 @@ const PreloaderLink = ({
         currentPath === targetPath ||
         (currentPath === "" && targetPath === "")
       ) {
+        e.preventDefault();
         // Ensure any lingering preloader is hidden
         hidePreloader();
+        // Scroll to top smoothly when clicking on the same page
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
         return;
       }
 

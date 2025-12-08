@@ -10,7 +10,7 @@ const CONTENT_CONFIG = {
   ANIMATION_DURATION: 1, // Content fade/slide duration (seconds)
   ANIMATION_DELAY: 0.2, // Delay before content animation starts (seconds)
   INITIAL_Y_OFFSET: 200, // Initial Y position for content slide-up
-  MAX_WAIT_TIME: 8000, // Maximum time to wait for content to load (ms) - safety timeout
+  MAX_WAIT_TIME: 2500, // Maximum time to wait for content to load (ms) - safety timeout
   PRELOADER_EXIT_DURATION: 1100, // Preloader exit animation duration (ms) - matches slideUp animation (0.8s + 0.3s delay)
   MIN_DISPLAY_TIME_HOME: 1750, // Minimum display time for home page (ms) - ensures text animation completes (1s delay + 0.75s duration)
   MIN_DISPLAY_TIME_ROUTE: 1250, // Minimum display time for route changes (ms) - ensures text animation completes (0.5s delay + 0.75s duration)

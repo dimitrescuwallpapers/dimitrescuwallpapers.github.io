@@ -6,7 +6,6 @@ import "./globals.css";
 
 // Components
 import AOSInitializer from "@/components/aos_and_bootstrap_initializer";
-import AutoScrollToTop from "@/components/auto_scroll_to_top";
 import ScrollToTopButton from "@/components/scroll_to_top";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
@@ -29,7 +28,6 @@ export default async function RootLayout({ children }) {
         <body>
           <SpeedInsights />
           <AOSInitializer />
-          <AutoScrollToTop />
           <PreloaderProviderWrapper>
             <Header />
             <ReactLenis

@@ -164,6 +164,7 @@ export default function Index({
             text={text}
             text2={text2}
             text3={text3}
+            isDirectAccess={isDirectAccess}
           />
           <svg>
             {/* Top upward curve */}
