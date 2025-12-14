@@ -1,5 +1,5 @@
 import { JsonLd } from "react-schemaorg";
-import Preloader from "@/components/preloader";
+import Preloader from "@/components/LegacyPreloader/preloader";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Portraits/Daniela-Pink.jpg";
 import Lightboxandmasonary from "@/components/LightboxandmasonaryClient";
 

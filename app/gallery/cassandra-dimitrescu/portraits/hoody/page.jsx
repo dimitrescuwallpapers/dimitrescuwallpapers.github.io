@@ -1,7 +1,7 @@
-import Link from "next/link";
 import Image from "next/image";
 import { JsonLd } from "react-schemaorg";
 import PreloaderWrapper from "@/components/preloader/PreloaderWrapper";
+import LegacyPreloaderLink from "@/components/LegacyPreloader/LegacyPreloaderLink";
 import CassandraMain from "@/img/gallery/Cassandra-Dimitrescu/Cassandra-Main-SM.jpg";
 import CassandraOriginal from "@/img/gallery/Cassandra-Dimitrescu/Hoody/Portraits/Cassandra-Original.jpg";
 import CassandraBlack from "@/img/gallery/Cassandra-Dimitrescu/Hoody/Portraits/Cassandra-Black.jpg";
@@ -112,13 +112,13 @@ const CassandraDimitrescuPortraits = () => {
                     alt="Cassandra Original"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/portraits/hoody/original">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/portraits/hoody/original">
                       <Image
                         src={CassandraOriginal}
                         className="img-fluid"
                         alt="Cassandra Original"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -132,13 +132,13 @@ const CassandraDimitrescuPortraits = () => {
                     alt="Cassandra Black"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/portraits/hoody/black-dress">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/portraits/hoody/black-dress">
                       <Image
                         src={CassandraBlack}
                         className="img-fluid"
                         alt="Cassandra Black"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -152,13 +152,13 @@ const CassandraDimitrescuPortraits = () => {
                     alt="Cassandra Black"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/portraits/hoody/human">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/portraits/hoody/human">
                       <Image
                         src={CassandraHuman}
                         className="img-fluid"
                         alt="Cassandra Black"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -172,13 +172,13 @@ const CassandraDimitrescuPortraits = () => {
                     alt="Cassandra Mix"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/portraits/hoody/mix">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/portraits/hoody/mix">
                       <Image
                         src={CassandraMix}
                         className="img-fluid"
                         alt="Cassandra Mix"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -194,13 +194,13 @@ const CassandraDimitrescuPortraits = () => {
                     alt="Cassandra Bride Black"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/portraits/hoody/bride-dress-black">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/portraits/hoody/bride-dress-black">
                       <Image
                         src={CassandraBrideBlack}
                         className="img-fluid"
                         alt="Cassandra Bride Black"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -216,13 +216,13 @@ const CassandraDimitrescuPortraits = () => {
                     alt="Cassandra Bride Purple"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/portraits/hoody/bride-dress-purple">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/portraits/hoody/bride-dress-purple">
                       <Image
                         src={CassandraBridePurple}
                         className="img-fluid"
                         alt="Cassandra Bride Purple"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -236,13 +236,13 @@ const CassandraDimitrescuPortraits = () => {
                     alt="Cassandra Bride Red"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/portraits/hoody/bride-dress-red">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/portraits/hoody/bride-dress-red">
                       <Image
                         src={CassandraBrideRed}
                         className="img-fluid"
                         alt="Cassandra Bride Red"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -258,13 +258,13 @@ const CassandraDimitrescuPortraits = () => {
                     alt="Cassandra Bride White"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/portraits/hoody/bride-dress-white">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/portraits/hoody/bride-dress-white">
                       <Image
                         src={CassandraBrideWhite}
                         className="img-fluid"
                         alt="Cassandra Bride White"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>

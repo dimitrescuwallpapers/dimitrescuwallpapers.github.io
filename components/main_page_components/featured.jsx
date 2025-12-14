@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
+import LegacyPreloaderLink from "@/components/LegacyPreloader/LegacyPreloaderLink";
 import Bela1 from "@/img/gallery/Bela-Dimitrescu/Featured/Bela-1.jpg";
 import Bela2 from "@/img/gallery/Bela-Dimitrescu/Featured/Bela-2.jpg";
 import Bela3 from "@/img/gallery/Bela-Dimitrescu/Featured/Bela-3.jpg";
@@ -606,13 +606,13 @@ const FeaturedSection = () => {
                   alt="Bela Dimitrescu"
                 />
                 <div className="featured-links d-flex align-items-center justify-content-center">
-                  <Link href="/gallery/bela-dimitrescu/portraits/hoody/black-dress">
+                  <LegacyPreloaderLink href="/gallery/bela-dimitrescu/portraits/hoody/black-dress">
                     <Image
                       src={Bela1}
                       className="img-fluid w-100 h-100"
                       alt="Bela Dimitrescu"
                     />
-                  </Link>
+                  </LegacyPreloaderLink>
                 </div>
               </div>
               <div ref={bela2} className="featured-item mt-3">
@@ -622,13 +622,13 @@ const FeaturedSection = () => {
                   alt="Bela Dimitrescu"
                 />
                 <div className="featured-links d-flex align-items-center justify-content-center">
-                  <Link href="/gallery/bela-dimitrescu/portraits/long-hairs/black-dress-blonde">
+                  <LegacyPreloaderLink href="/gallery/bela-dimitrescu/portraits/long-hairs/black-dress-blonde">
                     <Image
                       src={Bela2}
                       className="img-fluid w-100 h-100"
                       alt="Bela Dimitrescu"
                     />
-                  </Link>
+                  </LegacyPreloaderLink>
                 </div>
               </div>
               <div ref={bela3} className="featured-item mt-3">
@@ -638,13 +638,13 @@ const FeaturedSection = () => {
                   alt="Bela Dimitrescu"
                 />
                 <div className="featured-links d-flex align-items-center justify-content-center">
-                  <Link href="/gallery/bela-dimitrescu/portraits/long-hairs/white-dress-blonde">
+                  <LegacyPreloaderLink href="/gallery/bela-dimitrescu/portraits/long-hairs/white-dress-blonde">
                     <Image
                       src={Bela3}
                       className="img-fluid w-100 h-100"
                       alt="Bela Dimitrescu"
                     />
-                  </Link>
+                  </LegacyPreloaderLink>
                 </div>
               </div>
               <div ref={bela4} className="featured-item mt-3">
@@ -654,13 +654,13 @@ const FeaturedSection = () => {
                   alt="Bela Dimitrescu"
                 />
                 <div className="featured-links d-flex align-items-center justify-content-center">
-                  <Link href="/gallery/bela-dimitrescu/edited/white-dress">
+                  <LegacyPreloaderLink href="/gallery/bela-dimitrescu/edited/white-dress">
                     <Image
                       src={Bela4}
                       className="img-fluid w-100 h-100"
                       alt="Bela Dimitrescu"
                     />
-                  </Link>
+                  </LegacyPreloaderLink>
                 </div>
               </div>
               <div ref={bela5} className="featured-item mt-3">
@@ -670,13 +670,13 @@ const FeaturedSection = () => {
                   alt="Bela Dimitrescu"
                 />
                 <div className="featured-links d-flex align-items-center justify-content-center">
-                  <Link href="/gallery/bela-dimitrescu/portraits/hoody/mix">
+                  <LegacyPreloaderLink href="/gallery/bela-dimitrescu/portraits/hoody/mix">
                     <Image
                       src={Bela5}
                       className="img-fluid w-100 h-100"
                       alt="Bela Dimitrescu"
                     />
-                  </Link>
+                  </LegacyPreloaderLink>
                 </div>
               </div>
             </div>
@@ -691,13 +691,13 @@ const FeaturedSection = () => {
                   alt="Cassandra Dimitrescu"
                 />
                 <div className="featured-links d-flex align-items-center justify-content-center">
-                  <Link href="/gallery/cassandra-dimitrescu/portraits/hoody/black-dress">
+                  <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/portraits/hoody/black-dress">
                     <Image
                       src={Cassandra1}
                       className="img-fluid w-100 h-100"
                       alt="Cassandra Dimitrescu"
                     />
-                  </Link>
+                  </LegacyPreloaderLink>
                 </div>
               </div>
               <div ref={cassandra2} className="featured-item mt-3">
@@ -707,13 +707,13 @@ const FeaturedSection = () => {
                   alt="Cassandra Dimitrescu"
                 />
                 <div className="featured-links d-flex align-items-center justify-content-center">
-                  <Link href="/gallery/cassandra-dimitrescu/portraits/long-hairs/black-dress-brunette">
+                  <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/portraits/long-hairs/black-dress-brunette">
                     <Image
                       src={Cassandra2}
                       className="img-fluid w-100 h-100"
                       alt="Cassandra Dimitrescu"
                     />
-                  </Link>
+                  </LegacyPreloaderLink>
                 </div>
               </div>
               <div ref={cassandra3} className="featured-item mt-3">
@@ -723,13 +723,13 @@ const FeaturedSection = () => {
                   alt="Cassandra Dimitrescu"
                 />
                 <div className="featured-links d-flex align-items-center justify-content-center">
-                  <Link href="/gallery/cassandra-dimitrescu/portraits/long-hairs/white-dress-brunette">
+                  <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/portraits/long-hairs/white-dress-brunette">
                     <Image
                       src={Cassandra3}
                       className="img-fluid w-100 h-100"
                       alt="Cassandra Dimitrescu"
                     />
-                  </Link>
+                  </LegacyPreloaderLink>
                 </div>
               </div>
               <div ref={cassandra4} className="featured-item mt-3">
@@ -739,13 +739,13 @@ const FeaturedSection = () => {
                   alt="Cassandra Dimitrescu"
                 />
                 <div className="featured-links d-flex align-items-center justify-content-center">
-                  <Link href="/gallery/cassandra-dimitrescu/edited/white-dress">
+                  <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/edited/white-dress">
                     <Image
                       src={Cassandra4}
                       className="img-fluid w-100 h-100"
                       alt="Cassandra Dimitrescu"
                     />
-                  </Link>
+                  </LegacyPreloaderLink>
                 </div>
               </div>
               <div ref={cassandra5} className="featured-item mt-3">
@@ -755,13 +755,13 @@ const FeaturedSection = () => {
                   alt="Cassandra Dimitrescu"
                 />
                 <div className="featured-links d-flex align-items-center justify-content-center">
-                  <Link href="/gallery/cassandra-dimitrescu/portraits/hoody/mix">
+                  <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/portraits/hoody/mix">
                     <Image
                       src={Cassandra5}
                       className="img-fluid w-100 h-100"
                       alt="Cassandra Dimitrescu"
                     />
-                  </Link>
+                  </LegacyPreloaderLink>
                 </div>
               </div>
             </div>
@@ -776,13 +776,13 @@ const FeaturedSection = () => {
                   alt="Daniela Dimitrescu"
                 />
                 <div className="featured-links d-flex align-items-center justify-content-center">
-                  <Link href="/gallery/daniela-dimitrescu/portraits/hoody/black-dress">
+                  <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/portraits/hoody/black-dress">
                     <Image
                       src={Daniela1}
                       className="img-fluid w-100 h-100"
                       alt="Daniela Dimitrescu"
                     />
-                  </Link>
+                  </LegacyPreloaderLink>
                 </div>
               </div>
               <div ref={daniela2} className="featured-item mt-3">
@@ -792,13 +792,13 @@ const FeaturedSection = () => {
                   alt="Daniela Dimitrescu"
                 />
                 <div className="featured-links d-flex align-items-center justify-content-center">
-                  <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/black-dress-red">
+                  <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/portraits/long-hairs/black-dress-red">
                     <Image
                       src={Daniela2}
                       className="img-fluid w-100 h-100"
                       alt="Daniela Dimitrescu"
                     />
-                  </Link>
+                  </LegacyPreloaderLink>
                 </div>
               </div>
               <div ref={daniela3} className="featured-item mt-3">
@@ -808,13 +808,13 @@ const FeaturedSection = () => {
                   alt="Daniela Dimitrescu"
                 />
                 <div className="featured-links d-flex align-items-center justify-content-center">
-                  <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/white-dress-red">
+                  <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/portraits/long-hairs/white-dress-red">
                     <Image
                       src={Daniela3}
                       className="img-fluid w-100 h-100"
                       alt="Daniela Dimitrescu"
                     />
-                  </Link>
+                  </LegacyPreloaderLink>
                 </div>
               </div>
               <div ref={daniela4} className="featured-item mt-3">
@@ -824,13 +824,13 @@ const FeaturedSection = () => {
                   alt="Daniela Dimitrescu"
                 />
                 <div className="featured-links d-flex align-items-center justify-content-center">
-                  <Link href="/gallery/daniela-dimitrescu/edited/white-dress">
+                  <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/edited/white-dress">
                     <Image
                       src={Daniela4}
                       className="img-fluid w-100 h-100"
                       alt="Daniela Dimitrescu"
                     />
-                  </Link>
+                  </LegacyPreloaderLink>
                 </div>
               </div>
               <div ref={daniela5} className="featured-item mt-3">
@@ -840,13 +840,13 @@ const FeaturedSection = () => {
                   alt="Daniela Dimitrescu"
                 />
                 <div className="featured-links d-flex align-items-center justify-content-center">
-                  <Link href="/gallery/daniela-dimitrescu/portraits/hoody/mix">
+                  <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/portraits/hoody/mix">
                     <Image
                       src={Daniela5}
                       className="img-fluid w-100 h-100"
                       alt="Daniela Dimitrescu"
                     />
-                  </Link>
+                  </LegacyPreloaderLink>
                 </div>
               </div>
             </div>

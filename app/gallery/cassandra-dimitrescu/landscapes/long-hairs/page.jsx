@@ -1,7 +1,7 @@
-import Link from "next/link";
 import Image from "next/image";
 import { JsonLd } from "react-schemaorg";
 import PreloaderWrapper from "@/components/preloader/PreloaderWrapper";
+import LegacyPreloaderLink from "@/components/LegacyPreloader/LegacyPreloaderLink";
 import CassandraMain from "@/img/gallery/Cassandra-Dimitrescu/Cassandra-Main.jpg";
 import CassandraOriginalBlonde from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Landscapes/Cassandra-Original-Blonde.jpg";
 import CassandraOriginalBrunette from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Landscapes/Cassandra-Original-Brunette.jpg";
@@ -125,13 +125,13 @@ const CassandraDimitrescuLandscapes = () => {
                     alt="Original Dress Blonde"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/original-blonde">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/original-blonde">
                       <Image
                         src={CassandraOriginalBlonde}
                         className="img-fluid"
                         alt="Original Dress Blonde"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -147,13 +147,13 @@ const CassandraDimitrescuLandscapes = () => {
                     alt="Original Dress Brunette"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/original-brunette">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/original-brunette">
                       <Image
                         src={CassandraOriginalBrunette}
                         className="img-fluid"
                         alt="Original Dress Brunette"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -169,13 +169,13 @@ const CassandraDimitrescuLandscapes = () => {
                     alt="Original Dress Red"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/original-red">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/original-red">
                       <Image
                         src={CassandraOriginalRed}
                         className="img-fluid"
                         alt="Original Dress Red"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -191,13 +191,13 @@ const CassandraDimitrescuLandscapes = () => {
                     alt="Black Dress Blonde"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/black-dress-blonde">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/black-dress-blonde">
                       <Image
                         src={CassandraBlackBlonde}
                         className="img-fluid"
                         alt="Black Dress Blonde"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -213,13 +213,13 @@ const CassandraDimitrescuLandscapes = () => {
                     alt="Black Dress Brunette"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/black-dress-brunette">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/black-dress-brunette">
                       <Image
                         src={CassandraBlackBrunette}
                         className="img-fluid"
                         alt="Black Dress Brunette"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -235,13 +235,13 @@ const CassandraDimitrescuLandscapes = () => {
                     alt="Black Dress Red"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/black-dress-red">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/black-dress-red">
                       <Image
                         src={CassandraBlackRed}
                         className="img-fluid"
                         alt="Black Dress Red"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -255,13 +255,13 @@ const CassandraDimitrescuLandscapes = () => {
                     alt="Human Blonde"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/human-blonde">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/human-blonde">
                       <Image
                         src={CassandraHumanBlonde}
                         className="img-fluid"
                         alt="Human Blonde"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -275,13 +275,13 @@ const CassandraDimitrescuLandscapes = () => {
                     alt="Human Brunette"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/human-brunette">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/human-brunette">
                       <Image
                         src={CassandraHumanBrunette}
                         className="img-fluid"
                         alt="Human Brunette"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -297,13 +297,13 @@ const CassandraDimitrescuLandscapes = () => {
                     alt="Human Red"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/human-red">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/human-red">
                       <Image
                         src={CassandraHumanRed}
                         className="img-fluid"
                         alt="Human Red"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -319,13 +319,13 @@ const CassandraDimitrescuLandscapes = () => {
                     alt="White Dress Blonde"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/white-dress-blonde">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/white-dress-blonde">
                       <Image
                         src={CassandraWhiteBlonde}
                         className="img-fluid"
                         alt="White Dress Blonde"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -341,13 +341,13 @@ const CassandraDimitrescuLandscapes = () => {
                     alt="White Dress Brunette"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/white-dress-brunette">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/white-dress-brunette">
                       <Image
                         src={CassandraWhiteBrunette}
                         className="img-fluid"
                         alt="White Dress Brunette"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -361,13 +361,13 @@ const CassandraDimitrescuLandscapes = () => {
                     alt="White Dress Red"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/white-dress-red">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/white-dress-red">
                       <Image
                         src={CassandraWhiteRed}
                         className="img-fluid"
                         alt="White Dress Red"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -383,13 +383,13 @@ const CassandraDimitrescuLandscapes = () => {
                     alt="Red Dress"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/red-dress">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/red-dress">
                       <Image
                         src={CassandraRed}
                         className="img-fluid"
                         alt="Red Dress"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -405,13 +405,13 @@ const CassandraDimitrescuLandscapes = () => {
                     alt="Red Dress Bloody"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/red-dress-bloody">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/red-dress-bloody">
                       <Image
                         src={CassandraRedBloody}
                         className="img-fluid"
                         alt="Red Dress Bloody"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -427,13 +427,13 @@ const CassandraDimitrescuLandscapes = () => {
                     alt="Blue Dress"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/blue-dress">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/blue-dress">
                       <Image
                         src={CassandraBlue}
                         className="img-fluid"
                         alt="Blue Dress"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -449,13 +449,13 @@ const CassandraDimitrescuLandscapes = () => {
                     alt="Green Dress"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/green-dress">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/green-dress">
                       <Image
                         src={CassandraGreen}
                         className="img-fluid"
                         alt="Green Dress"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -469,13 +469,13 @@ const CassandraDimitrescuLandscapes = () => {
                     alt="Purple Dress"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/purple-dress">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/purple-dress">
                       <Image
                         src={CassandraPurple}
                         className="img-fluid"
                         alt="Purple Dress"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -491,13 +491,13 @@ const CassandraDimitrescuLandscapes = () => {
                     alt="Pink Dress"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/pink-dress">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/pink-dress">
                       <Image
                         src={CassandraPink}
                         className="img-fluid"
                         alt="Pink Dress"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -511,13 +511,13 @@ const CassandraDimitrescuLandscapes = () => {
                     alt="Yellow Dress"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/yellow-dress">
+                    <LegacyPreloaderLink href="/gallery/cassandra-dimitrescu/landscapes/long-hairs/yellow-dress">
                       <Image
                         src={CassandraYellow}
                         className="img-fluid"
                         alt="Yellow Dress"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>

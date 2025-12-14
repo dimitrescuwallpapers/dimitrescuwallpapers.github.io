@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
+import LegacyPreloaderLink from "@/components/LegacyPreloader/LegacyPreloaderLink";
 import Castledimitrescu from "@/img/Castle-Dimitrescu/Featured.jpg";
 import Castledimitrescu2 from "@/img/Castle-Dimitrescu/Featured2.jpg";
 import Castledimitrescu3 from "@/img/Castle-Dimitrescu/Featured3.jpg";
@@ -116,13 +116,13 @@ const CastleDimitrescuSection = () => {
                 className="w-100 h-100 img-fluid"
               />
               <div className="align-items-center d-flex justify-content-center featured-links">
-                <Link href="/castle-dimitrescu">
+                <LegacyPreloaderLink href="/castle-dimitrescu">
                   <Image
                     alt=""
                     src={Castledimitrescu}
                     className="w-100 h-100 img-fluid"
                   />
-                </Link>
+                </LegacyPreloaderLink>
               </div>
             </div>
             <div ref={img2div} className="castleimg sticky-featured">
@@ -133,13 +133,13 @@ const CastleDimitrescuSection = () => {
                 className="w-100 h-100 img-fluid"
               />
               <div className="align-items-center d-flex justify-content-center featured-links">
-                <Link href="/castle-dimitrescu">
+                <LegacyPreloaderLink href="/castle-dimitrescu">
                   <Image
                     alt=""
                     src={Castledimitrescu2}
                     className="w-100 h-100 img-fluid"
                   />
-                </Link>
+                </LegacyPreloaderLink>
               </div>
             </div>
             <div ref={img3div} className="castleimg sticky-featured">
@@ -150,13 +150,13 @@ const CastleDimitrescuSection = () => {
                 className="w-100 h-100 img-fluid"
               />
               <div className="align-items-center d-flex justify-content-center featured-links">
-                <Link href="/castle-dimitrescu">
+                <LegacyPreloaderLink href="/castle-dimitrescu">
                   <Image
                     alt=""
                     src={Castledimitrescu3}
                     className="w-100 h-100 img-fluid"
                   />
-                </Link>
+                </LegacyPreloaderLink>
               </div>
             </div>
             <div ref={img4div} className="castleimg sticky-featured">
@@ -167,13 +167,13 @@ const CastleDimitrescuSection = () => {
                 className="w-100 h-100 img-fluid"
               />
               <div className="align-items-center d-flex justify-content-center featured-links">
-                <Link href="/castle-dimitrescu">
+                <LegacyPreloaderLink href="/castle-dimitrescu">
                   <Image
                     alt=""
                     src={Castledimitrescu4}
                     className="w-100 h-100 img-fluid"
                   />
-                </Link>
+                </LegacyPreloaderLink>
               </div>
             </div>
           </div>

@@ -1,7 +1,7 @@
-import Link from "next/link";
 import Image from "next/image";
 import { JsonLd } from "react-schemaorg";
 import PreloaderWrapper from "@/components/preloader/PreloaderWrapper";
+import LegacyPreloaderLink from "@/components/LegacyPreloader/LegacyPreloaderLink";
 import BelaMain from "@/img/gallery/Bela-Dimitrescu/Bela-Main-SM.jpg";
 import BelaBlack from "@/img/gallery/Bela-Dimitrescu/Edited/Bela-Black.jpg";
 import BelaGolden from "@/img/gallery/Bela-Dimitrescu/Edited/Bela-Golden.jpg";
@@ -115,13 +115,13 @@ const BelaDimitrescuEdited = () => {
                     alt="Bela Black"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/bela-dimitrescu/edited/black-dress">
+                    <LegacyPreloaderLink href="/gallery/bela-dimitrescu/edited/black-dress">
                       <Image
                         src={BelaBlack}
                         className="img-fluid"
                         alt="Bela Black"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -135,13 +135,13 @@ const BelaDimitrescuEdited = () => {
                     alt="Bela Purple"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/bela-dimitrescu/edited/purple-dress">
+                    <LegacyPreloaderLink href="/gallery/bela-dimitrescu/edited/purple-dress">
                       <Image
                         src={BelaPurple}
                         className="img-fluid"
                         alt="Bela Purple"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -151,13 +151,13 @@ const BelaDimitrescuEdited = () => {
                 <div className="featured-item">
                   <Image src={BelaRed} className="img-fluid" alt="Bela Red" />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/bela-dimitrescu/edited/red-dress">
+                    <LegacyPreloaderLink href="/gallery/bela-dimitrescu/edited/red-dress">
                       <Image
                         src={BelaRed}
                         className="img-fluid"
                         alt="Bela Red"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -171,13 +171,13 @@ const BelaDimitrescuEdited = () => {
                     alt="Bela White"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/bela-dimitrescu/edited/white-dress">
+                    <LegacyPreloaderLink href="/gallery/bela-dimitrescu/edited/white-dress">
                       <Image
                         src={BelaWhite}
                         className="img-fluid"
                         alt="Bela White"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -187,13 +187,13 @@ const BelaDimitrescuEdited = () => {
                 <div className="featured-item">
                   <Image src={BelaMix} className="img-fluid" alt="Bela Mix" />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/bela-dimitrescu/edited/mix">
+                    <LegacyPreloaderLink href="/gallery/bela-dimitrescu/edited/mix">
                       <Image
                         src={BelaMix}
                         className="img-fluid"
                         alt="Bela Mix"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -207,13 +207,13 @@ const BelaDimitrescuEdited = () => {
                     alt="Bela Golden"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/bela-dimitrescu/edited/golden-dress">
+                    <LegacyPreloaderLink href="/gallery/bela-dimitrescu/edited/golden-dress">
                       <Image
                         src={BelaGolden}
                         className="img-fluid"
                         alt="Bela Golden"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -229,13 +229,13 @@ const BelaDimitrescuEdited = () => {
                     alt="Bela Silver"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/bela-dimitrescu/edited/silver-dress">
+                    <LegacyPreloaderLink href="/gallery/bela-dimitrescu/edited/silver-dress">
                       <Image
                         src={BelaSilver}
                         className="img-fluid"
                         alt="Bela Silver"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -251,13 +251,13 @@ const BelaDimitrescuEdited = () => {
                     alt="Bela Bride Black"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/bela-dimitrescu/edited/bride-dress-black">
+                    <LegacyPreloaderLink href="/gallery/bela-dimitrescu/edited/bride-dress-black">
                       <Image
                         src={BelaBrideBlack}
                         className="img-fluid"
                         alt="Bela Bride Black"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -273,13 +273,13 @@ const BelaDimitrescuEdited = () => {
                     alt="Bela Bride Golden"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/bela-dimitrescu/edited/bride-dress-golden">
+                    <LegacyPreloaderLink href="/gallery/bela-dimitrescu/edited/bride-dress-golden">
                       <Image
                         src={BelaBrideGolden}
                         className="img-fluid"
                         alt="Bela Bride Golden"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -295,13 +295,13 @@ const BelaDimitrescuEdited = () => {
                     alt="Bela Bride Purple"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/bela-dimitrescu/edited/bride-dress-purple">
+                    <LegacyPreloaderLink href="/gallery/bela-dimitrescu/edited/bride-dress-purple">
                       <Image
                         src={BelaBridePurple}
                         className="img-fluid"
                         alt="Bela Bride Purple"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -315,13 +315,13 @@ const BelaDimitrescuEdited = () => {
                     alt="Bela Bride Red"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/bela-dimitrescu/edited/bride-dress-red">
+                    <LegacyPreloaderLink href="/gallery/bela-dimitrescu/edited/bride-dress-red">
                       <Image
                         src={BelaBrideRed}
                         className="img-fluid"
                         alt="Bela Bride Red"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -335,13 +335,13 @@ const BelaDimitrescuEdited = () => {
                     alt="Bela Bride Mix"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/bela-dimitrescu/edited/bride-dress-mix">
+                    <LegacyPreloaderLink href="/gallery/bela-dimitrescu/edited/bride-dress-mix">
                       <Image
                         src={BelaBrideMix}
                         className="img-fluid"
                         alt="Bela Bride Mix"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>

@@ -1,5 +1,5 @@
 import { JsonLd } from "react-schemaorg";
-import Preloader from "@/components/preloader";
+import Preloader from "@/components/LegacyPreloader/preloader";
 import CassandraMain from "@/img/gallery/Cassandra-Dimitrescu/Edited/Cassandra-Purple.jpg";
 import Lightboxandmasonary from "@/components/LightboxandmasonaryClient";
 

@@ -274,43 +274,11 @@ body.preloader-active {
 
 #preloader {
   display: flex;
-  position: fixed;
   inset: 0;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
-  background-color: #000;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
   /* background overlay duration of the preloader */
   transition: background-color 0.4s ease;
-}
-
-/* Ensure the gap between panels is black during the closing phase */
-body.preloader-active #preloader {
-  background-color: #000;
-  animation: fadeOutBackground 0.4s ease 0.5s forwards;
-}
-
-/* Fade out black background when line appears (when loaded class is added) */
-#preloader.loaded {
-  background-color: transparent;
-}
-
-@keyframes fadeOutBackground {
-  from {
-    background-color: #000;
-  }
-
-  to {
-    background-color: transparent;
-  }
-}
-
-/* Keep transparent background during closing animation */
-#preloader.loaded.start-animations {
-  background-color: transparent !important;
 }
 
 #preloader:after,
@@ -411,12 +379,10 @@ body.preloader-active #preloader:after {
 
 #preloader.loaded.start-animations:before {
   animation: 0.4s ease-in-out forwards preloaderfinish-left;
-  background-color: #000;
 }
 
 #preloader.loaded.start-animations:after {
   animation: 0.4s ease-in-out forwards preloaderfinish-right;
-  background-color: #000;
 }
 
 @keyframes lineincrease {
@@ -469,6 +435,13 @@ body.preloader-active #preloader:after {
   transform: translateX(-50%);
   top: 73%;
   font-size: 20px;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+/* Fade out percentage when preloader is loaded (before panels open) */
+#preloader.loaded .preloader-percent {
+  opacity: 0;
 }
 
 .header {

@@ -1,5 +1,5 @@
 import { JsonLd } from "react-schemaorg";
-import Preloader from "@/components/preloader";
+import Preloader from "@/components/LegacyPreloader/preloader";
 import BelaMain from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Landscapes/Bela-Black-Red.jpg";
 import Lightboxandmasonary from "@/components/LightboxandmasonaryClient";
 

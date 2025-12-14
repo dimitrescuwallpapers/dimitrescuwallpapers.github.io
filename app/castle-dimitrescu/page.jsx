@@ -1,5 +1,5 @@
 import { JsonLd } from "react-schemaorg";
-import Preloader from "@/components/preloader";
+import Preloader from "@/components/LegacyPreloader/preloader";
 import Video from "./video";
 import Castledimitrescuimg from "@/img/Castle-Dimitrescu/Featured.jpg";
 import Lightboxandmasonary from "@/components/LightboxandmasonaryClient";

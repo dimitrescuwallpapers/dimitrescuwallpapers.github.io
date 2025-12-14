@@ -1,7 +1,7 @@
-import Link from "next/link";
 import Image from "next/image";
 import { JsonLd } from "react-schemaorg";
 import PreloaderWrapper from "@/components/preloader/PreloaderWrapper";
+import LegacyPreloaderLink from "@/components/LegacyPreloader/LegacyPreloaderLink";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Portraits/Daniela-Black-Red.jpg";
 import DanielaOriginalBlonde from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Portraits/Daniela-Original-Blonde.jpg";
 import DanielaOriginalBrunette from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Portraits/Daniela-Original-Brunette.jpg";
@@ -126,13 +126,13 @@ const DanielaDimitrescuPortraits = () => {
                     alt="Original Dress Blonde"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/original-blonde">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/portraits/long-hairs/original-blonde">
                       <Image
                         src={DanielaOriginalBlonde}
                         className="img-fluid"
                         alt="Original Dress Blonde"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -148,13 +148,13 @@ const DanielaDimitrescuPortraits = () => {
                     alt="Original Dress Brunette"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/original-brunette">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/portraits/long-hairs/original-brunette">
                       <Image
                         src={DanielaOriginalBrunette}
                         className="img-fluid"
                         alt="Original Dress Brunette"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -170,13 +170,13 @@ const DanielaDimitrescuPortraits = () => {
                     alt="Original Dress Red"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/original-red">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/portraits/long-hairs/original-red">
                       <Image
                         src={DanielaOriginalRed}
                         className="img-fluid"
                         alt="Original Dress Red"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -192,13 +192,13 @@ const DanielaDimitrescuPortraits = () => {
                     alt="Black Dress Blonde"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/black-dress-blonde">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/portraits/long-hairs/black-dress-blonde">
                       <Image
                         src={DanielaBlackBlonde}
                         className="img-fluid"
                         alt="Black Dress Blonde"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -214,13 +214,13 @@ const DanielaDimitrescuPortraits = () => {
                     alt="Black Dress Brunette"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/black-dress-brunette">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/portraits/long-hairs/black-dress-brunette">
                       <Image
                         src={DanielaBlackBrunette}
                         className="img-fluid"
                         alt="Black Dress Brunette"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -236,13 +236,13 @@ const DanielaDimitrescuPortraits = () => {
                     alt="Black Dress Red"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/black-dress-red">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/portraits/long-hairs/black-dress-red">
                       <Image
                         src={DanielaBlackRed}
                         className="img-fluid"
                         alt="Black Dress Red"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -258,13 +258,13 @@ const DanielaDimitrescuPortraits = () => {
                     alt="Human Blonde"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/human-blonde">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/portraits/long-hairs/human-blonde">
                       <Image
                         src={DanielaHumanBlonde}
                         className="img-fluid"
                         alt="Human Blonde"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -278,13 +278,13 @@ const DanielaDimitrescuPortraits = () => {
                     alt="Human Brunette"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/human-brunette">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/portraits/long-hairs/human-brunette">
                       <Image
                         src={DanielaHumanBrunette}
                         className="img-fluid"
                         alt="Human Brunette"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -300,13 +300,13 @@ const DanielaDimitrescuPortraits = () => {
                     alt="Human Red"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/human-red">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/portraits/long-hairs/human-red">
                       <Image
                         src={DanielaHumanRed}
                         className="img-fluid"
                         alt="Human Red"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -322,13 +322,13 @@ const DanielaDimitrescuPortraits = () => {
                     alt="White Dress Blonde"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/white-dress-blonde">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/portraits/long-hairs/white-dress-blonde">
                       <Image
                         src={DanielaWhiteBlonde}
                         className="img-fluid"
                         alt="White Dress Blonde"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -344,13 +344,13 @@ const DanielaDimitrescuPortraits = () => {
                     alt="White Dress Brunette"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/white-dress-brunette">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/portraits/long-hairs/white-dress-brunette">
                       <Image
                         src={DanielaWhiteBrunette}
                         className="img-fluid"
                         alt="White Dress Brunette"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -366,13 +366,13 @@ const DanielaDimitrescuPortraits = () => {
                     alt="White Dress Red"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/white-dress-red">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/portraits/long-hairs/white-dress-red">
                       <Image
                         src={DanielaWhiteRed}
                         className="img-fluid"
                         alt="White Dress Red"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -387,13 +387,13 @@ const DanielaDimitrescuPortraits = () => {
                     alt="Red Dress"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/red-dress">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/portraits/long-hairs/red-dress">
                       <Image
                         src={DanielaRed}
                         className="img-fluid"
                         alt="Red Dress"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -409,13 +409,13 @@ const DanielaDimitrescuPortraits = () => {
                     alt="Red Dress Bloody"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/red-dress-bloody">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/portraits/long-hairs/red-dress-bloody">
                       <Image
                         src={DanielaRedBloody}
                         className="img-fluid"
                         alt="Red Dress Bloody"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -432,13 +432,13 @@ const DanielaDimitrescuPortraits = () => {
                     alt="Blue Dress"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/blue-dress">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/portraits/long-hairs/blue-dress">
                       <Image
                         src={DanielaBlue}
                         className="img-fluid"
                         alt="Blue Dress"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -454,13 +454,13 @@ const DanielaDimitrescuPortraits = () => {
                     alt="Green Dress"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/green-dress">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/portraits/long-hairs/green-dress">
                       <Image
                         src={DanielaGreen}
                         className="img-fluid"
                         alt="Green Dress"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -474,13 +474,13 @@ const DanielaDimitrescuPortraits = () => {
                     alt="Purple Dress"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/purple-dress">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/portraits/long-hairs/purple-dress">
                       <Image
                         src={DanielaPurple}
                         className="img-fluid"
                         alt="Purple Dress"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -496,13 +496,13 @@ const DanielaDimitrescuPortraits = () => {
                     alt="Pink Dress"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/pink-dress">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/portraits/long-hairs/pink-dress">
                       <Image
                         src={DanielaPink}
                         className="img-fluid"
                         alt="Pink Dress"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -516,13 +516,13 @@ const DanielaDimitrescuPortraits = () => {
                     alt="Yellow Dress"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/yellow-dress">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/portraits/long-hairs/yellow-dress">
                       <Image
                         src={DanielaYellow}
                         className="img-fluid"
                         alt="Yellow Dress"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -532,9 +532,9 @@ const DanielaDimitrescuPortraits = () => {
                 <div className="featured-item">
                   <Image src={DanielaMix} className="img-fluid" alt="Mix" />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/portraits/long-hairs/mix">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/portraits/long-hairs/mix">
                       <Image src={DanielaMix} className="img-fluid" alt="Mix" />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>

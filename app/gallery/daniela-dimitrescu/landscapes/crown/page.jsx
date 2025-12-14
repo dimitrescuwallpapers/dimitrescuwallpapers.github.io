@@ -1,7 +1,7 @@
-import Link from "next/link";
 import Image from "next/image";
 import { JsonLd } from "react-schemaorg";
 import PreloaderWrapper from "@/components/preloader/PreloaderWrapper";
+import LegacyPreloaderLink from "@/components/LegacyPreloader/LegacyPreloaderLink";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Crown/Landscapes/Daniela-Black.jpg";
 import DanielaBlack from "@/img/gallery/Daniela-Dimitrescu/Crown/Landscapes/Daniela-Black.jpg";
 import DanielaBlue from "@/img/gallery/Daniela-Dimitrescu/Crown/Landscapes/Daniela-Blue.jpg";
@@ -112,13 +112,13 @@ const DanielaDimitrescuLandscapes = () => {
                     alt="Daniela Black"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/landscapes/crown/black-dress">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/landscapes/crown/black-dress">
                       <Image
                         src={DanielaBlack}
                         className="img-fluid"
                         alt="Daniela Black"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -132,13 +132,13 @@ const DanielaDimitrescuLandscapes = () => {
                     alt="Daniela White"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/landscapes/crown/white-dress">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/landscapes/crown/white-dress">
                       <Image
                         src={DanielaWhite}
                         className="img-fluid"
                         alt="Daniela White"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -152,13 +152,13 @@ const DanielaDimitrescuLandscapes = () => {
                     alt="Daniela Blue"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/landscapes/crown/blue-dress">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/landscapes/crown/blue-dress">
                       <Image
                         src={DanielaBlue}
                         className="img-fluid"
                         alt="Daniela Blue"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -172,13 +172,13 @@ const DanielaDimitrescuLandscapes = () => {
                     alt="Daniela Green"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/landscapes/crown/green-dress">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/landscapes/crown/green-dress">
                       <Image
                         src={DanielaGreen}
                         className="img-fluid"
                         alt="Daniela Green"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -192,13 +192,13 @@ const DanielaDimitrescuLandscapes = () => {
                     alt="Daniela Purple"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/landscapes/crown/purple-dress">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/landscapes/crown/purple-dress">
                       <Image
                         src={DanielaPurple}
                         className="img-fluid"
                         alt="Daniela Purple"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -212,13 +212,13 @@ const DanielaDimitrescuLandscapes = () => {
                     alt="Daniela Red"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/landscapes/crown/red-dress">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/landscapes/crown/red-dress">
                       <Image
                         src={DanielaRed}
                         className="img-fluid"
                         alt="Daniela Red"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -232,13 +232,13 @@ const DanielaDimitrescuLandscapes = () => {
                     alt="Daniela Pink"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/landscapes/crown/pink-dress">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/landscapes/crown/pink-dress">
                       <Image
                         src={DanielaPink}
                         className="img-fluid"
                         alt="Daniela Pink"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -252,13 +252,13 @@ const DanielaDimitrescuLandscapes = () => {
                     alt="Daniela Yellow"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/gallery/daniela-dimitrescu/landscapes/crown/yellow-dress">
+                    <LegacyPreloaderLink href="/gallery/daniela-dimitrescu/landscapes/crown/yellow-dress">
                       <Image
                         src={DanielaYellow}
                         className="img-fluid"
                         alt="Daniela Yellow"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
