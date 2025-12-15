@@ -298,13 +298,24 @@ body.preloader-active {
   right: 0;
 }
 
-/* Close panels to center on preloader activation */
-body.preloader-active #preloader:before {
+/* Close panels animation - ONLY when navigating (not on direct access) */
+body.preloader-active #preloader.navigating:before {
   animation: 0.4s ease-in-out forwards preloaderstart-left;
 }
 
-body.preloader-active #preloader:after {
+body.preloader-active #preloader.navigating:after {
   animation: 0.4s ease-in-out forwards preloaderstart-right;
+}
+
+/* On direct access (no .navigating class), panels are already closed */
+body.preloader-active #preloader:not(.navigating):before {
+  transform: scaleX(1);
+  transform-origin: 0 50%;
+}
+
+body.preloader-active #preloader:not(.navigating):after {
+  transform: scaleX(1);
+  transform-origin: 100% 50%;
 }
 
 @keyframes preloaderstart-left {
@@ -349,7 +360,15 @@ body.preloader-active #preloader:after {
   width: 1px;
   height: 0%;
   transform: translateY(-50%);
+}
+
+/* Line animation - delayed on navigation, immediate on direct access */
+#preloader.navigating .line:before {
   animation: 1s ease-in-out 0.4s forwards lineincrease;
+}
+
+#preloader:not(.navigating) .line:before {
+  animation: 1s ease-in-out forwards lineincrease;
 }
 
 #preloader .line:after,
@@ -365,7 +384,15 @@ body.preloader-active #preloader:after {
   background-color: #999;
   width: 1px;
   transform: translateY(-100%);
+}
+
+/* Line move animation - adjusted timing for navigation vs direct access */
+#preloader.navigating .line:after {
   animation: 1.2s linear 2s infinite linemove;
+}
+
+#preloader:not(.navigating) .line:after {
+  animation: 1.2s linear 1.2s infinite linemove;
 }
 
 #preloader.loaded .line {

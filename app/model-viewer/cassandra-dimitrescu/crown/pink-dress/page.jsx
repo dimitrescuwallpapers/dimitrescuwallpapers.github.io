@@ -1,5 +1,5 @@
 import { JsonLd } from "react-schemaorg";
-import VideoPreloader from "@/components/video_preloader";
+import VideoPreloader from "@/components/LegacyPreloader/video_preloader";
 import Video from "./video";
 import CassandraMain from "@/img/gallery/Cassandra-Dimitrescu/Crown/Portraits/Cassandra-Pink.jpg";
 

@@ -29,6 +29,8 @@ const NavigationPreloader = () => {
       // Only hide when both navigation and loading are complete
       const hideTimeout = setTimeout(() => {
         setShowPreloader(false);
+        // Remove preloader-active class to restore scrolling
+        document.body.classList.remove("preloader-active");
       }, 50);
 
       return () => clearTimeout(hideTimeout);
@@ -41,7 +43,11 @@ const NavigationPreloader = () => {
   }
 
   return (
-    <div id="preloader" ref={preloaderRef}>
+    <div
+      id="preloader"
+      className={isNavigating ? "navigating" : ""}
+      ref={preloaderRef}
+    >
       <div className="line">
         <div className="preloader-left"></div>
         <div className="preloader-right"></div>

@@ -20,6 +20,7 @@ const Preloader = ({ images = [] }) => {
   // Track all timeout IDs for proper cleanup
   const timeoutRefs = useRef({});
   const loadHandlerRef = useRef(null);
+  const hasInitializedRef = useRef(false);
 
   // Prevent scrolling while preloader is active
   useScrollLock(isNavigating || isLoadingImages);
@@ -92,13 +93,19 @@ const Preloader = ({ images = [] }) => {
     }
   }, [handleHidePreloader]);
 
-  // Reset navigation state when the new page loads
+  // Start preloader on mount (either from navigation or direct access)
   useEffect(() => {
-    if (isNavigating) {
-      // End navigation state and start image loading
-      endNavigation();
+    // Only initialize once to prevent repeated calls
+    if (hasInitializedRef.current) {
+      return;
     }
-  }, [isNavigating, endNavigation]);
+    hasInitializedRef.current = true;
+
+    // Always call endNavigation to start image loading
+    // If isNavigating is true, this transitions from navigation to loading
+    // If isNavigating is false, this starts loading on direct access
+    endNavigation();
+  }, [endNavigation]);
 
   useEffect(() => {
     // Wait for navigation to complete before loading images

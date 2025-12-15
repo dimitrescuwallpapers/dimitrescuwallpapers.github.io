@@ -1,5 +1,5 @@
 import { JsonLd } from "react-schemaorg";
-import VideoPreloader from "@/components/video_preloader";
+import VideoPreloader from "@/components/LegacyPreloader/video_preloader";
 import Video from "./video";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Portraits/Daniela-Human-Brunette.jpg";
 

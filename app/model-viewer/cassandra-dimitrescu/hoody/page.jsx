@@ -1,4 +1,4 @@
-import Link from "next/link";
+import LegacyPreloaderLink from "@/components/LegacyPreloader/LegacyPreloaderLink";
 import Image from "next/image";
 import { JsonLd } from "react-schemaorg";
 import PreloaderWrapper from "@/components/preloader/PreloaderWrapper";
@@ -110,13 +110,13 @@ const CassandraDimitrescuModelViewerHoody = () => {
                     alt="Cassandra Original"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/cassandra-dimitrescu/hoody/original">
+                    <LegacyPreloaderLink href="/model-viewer/cassandra-dimitrescu/hoody/original">
                       <Image
                         src={CassandraOriginal}
                         className="img-fluid"
                         alt="Cassandra Original"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -130,13 +130,13 @@ const CassandraDimitrescuModelViewerHoody = () => {
                     alt="Cassandra Black"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/cassandra-dimitrescu/hoody/black-dress">
+                    <LegacyPreloaderLink href="/model-viewer/cassandra-dimitrescu/hoody/black-dress">
                       <Image
                         src={CassandraBlack}
                         className="img-fluid"
                         alt="Cassandra Black"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -150,13 +150,13 @@ const CassandraDimitrescuModelViewerHoody = () => {
                     alt="Cassandra Red"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/cassandra-dimitrescu/hoody/red-dress">
+                    <LegacyPreloaderLink href="/model-viewer/cassandra-dimitrescu/hoody/red-dress">
                       <Image
                         src={CassandraRed}
                         className="img-fluid"
                         alt="Cassandra Red"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -170,13 +170,13 @@ const CassandraDimitrescuModelViewerHoody = () => {
                     alt="Cassandra Ghost"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/cassandra-dimitrescu/hoody/ghost">
+                    <LegacyPreloaderLink href="/model-viewer/cassandra-dimitrescu/hoody/ghost">
                       <Image
                         src={CassandraGhost}
                         className="img-fluid"
                         alt="Cassandra Ghost"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -192,13 +192,13 @@ const CassandraDimitrescuModelViewerHoody = () => {
                     alt="Cassandra Bride Black"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/cassandra-dimitrescu/hoody/bride-dress-black">
+                    <LegacyPreloaderLink href="/model-viewer/cassandra-dimitrescu/hoody/bride-dress-black">
                       <Image
                         src={CassandraBrideBlack}
                         className="img-fluid"
                         alt="Cassandra Bride Black"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -214,13 +214,13 @@ const CassandraDimitrescuModelViewerHoody = () => {
                     alt="Cassandra Bride White"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/cassandra-dimitrescu/hoody/bride-dress-white">
+                    <LegacyPreloaderLink href="/model-viewer/cassandra-dimitrescu/hoody/bride-dress-white">
                       <Image
                         src={CassandraBrideWhite}
                         className="img-fluid"
                         alt="Cassandra Bride White"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>

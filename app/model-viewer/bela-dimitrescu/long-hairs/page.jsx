@@ -1,4 +1,4 @@
-import Link from "next/link";
+import LegacyPreloaderLink from "@/components/LegacyPreloader/LegacyPreloaderLink";
 import Image from "next/image";
 import { JsonLd } from "react-schemaorg";
 import PreloaderWrapper from "@/components/preloader/PreloaderWrapper";
@@ -125,13 +125,13 @@ const BelaDimitrescuModelViewerLongHairs = () => {
                     alt="Original Dress Blonde"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/bela-dimitrescu/long-hairs/original-blonde">
+                    <LegacyPreloaderLink href="/model-viewer/bela-dimitrescu/long-hairs/original-blonde">
                       <Image
                         src={BelaOriginalBlonde}
                         className="img-fluid"
                         alt="Original Dress Blonde"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -147,13 +147,13 @@ const BelaDimitrescuModelViewerLongHairs = () => {
                     alt="Original Dress Brunette"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/bela-dimitrescu/long-hairs/original-brunette">
+                    <LegacyPreloaderLink href="/model-viewer/bela-dimitrescu/long-hairs/original-brunette">
                       <Image
                         src={BelaOriginalBrunette}
                         className="img-fluid"
                         alt="Original Dress Brunette"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -169,13 +169,13 @@ const BelaDimitrescuModelViewerLongHairs = () => {
                     alt="Original Dress Red"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/bela-dimitrescu/long-hairs/original-red">
+                    <LegacyPreloaderLink href="/model-viewer/bela-dimitrescu/long-hairs/original-red">
                       <Image
                         src={BelaOriginalRed}
                         className="img-fluid"
                         alt="Original Dress Red"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -191,13 +191,13 @@ const BelaDimitrescuModelViewerLongHairs = () => {
                     alt="Black Dress Blonde"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/bela-dimitrescu/long-hairs/black-dress-blonde">
+                    <LegacyPreloaderLink href="/model-viewer/bela-dimitrescu/long-hairs/black-dress-blonde">
                       <Image
                         src={BelaBlackBlonde}
                         className="img-fluid"
                         alt="Black Dress Blonde"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -213,13 +213,13 @@ const BelaDimitrescuModelViewerLongHairs = () => {
                     alt="Black Dress Brunette"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/bela-dimitrescu/long-hairs/black-dress-brunette">
+                    <LegacyPreloaderLink href="/model-viewer/bela-dimitrescu/long-hairs/black-dress-brunette">
                       <Image
                         src={BelaBlackBrunette}
                         className="img-fluid"
                         alt="Black Dress Brunette"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -235,13 +235,13 @@ const BelaDimitrescuModelViewerLongHairs = () => {
                     alt="Black Dress Red"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/bela-dimitrescu/long-hairs/black-dress-red">
+                    <LegacyPreloaderLink href="/model-viewer/bela-dimitrescu/long-hairs/black-dress-red">
                       <Image
                         src={BelaBlackRed}
                         className="img-fluid"
                         alt="Black Dress Red"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -257,13 +257,13 @@ const BelaDimitrescuModelViewerLongHairs = () => {
                     alt="Human Blonde"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/bela-dimitrescu/long-hairs/human-blonde">
+                    <LegacyPreloaderLink href="/model-viewer/bela-dimitrescu/long-hairs/human-blonde">
                       <Image
                         src={BelaHumanBlonde}
                         className="img-fluid"
                         alt="Human Blonde"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -277,13 +277,13 @@ const BelaDimitrescuModelViewerLongHairs = () => {
                     alt="Human Brunette"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/bela-dimitrescu/long-hairs/human-brunette">
+                    <LegacyPreloaderLink href="/model-viewer/bela-dimitrescu/long-hairs/human-brunette">
                       <Image
                         src={BelaHumanBrunette}
                         className="img-fluid"
                         alt="Human Brunette"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -299,13 +299,13 @@ const BelaDimitrescuModelViewerLongHairs = () => {
                     alt="Human Red"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/bela-dimitrescu/long-hairs/human-red">
+                    <LegacyPreloaderLink href="/model-viewer/bela-dimitrescu/long-hairs/human-red">
                       <Image
                         src={BelaHumanRed}
                         className="img-fluid"
                         alt="Human Red"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -321,13 +321,13 @@ const BelaDimitrescuModelViewerLongHairs = () => {
                     alt="White Dress Blonde"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/bela-dimitrescu/long-hairs/white-dress-blonde">
+                    <LegacyPreloaderLink href="/model-viewer/bela-dimitrescu/long-hairs/white-dress-blonde">
                       <Image
                         src={BelaWhiteBlonde}
                         className="img-fluid"
                         alt="White Dress Blonde"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -343,13 +343,13 @@ const BelaDimitrescuModelViewerLongHairs = () => {
                     alt="White Dress Brunette"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/bela-dimitrescu/long-hairs/white-dress-brunette">
+                    <LegacyPreloaderLink href="/model-viewer/bela-dimitrescu/long-hairs/white-dress-brunette">
                       <Image
                         src={BelaWhiteBrunette}
                         className="img-fluid"
                         alt="White Dress Brunette"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -365,13 +365,13 @@ const BelaDimitrescuModelViewerLongHairs = () => {
                     alt="White Dress Red"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/bela-dimitrescu/long-hairs/white-dress-red">
+                    <LegacyPreloaderLink href="/model-viewer/bela-dimitrescu/long-hairs/white-dress-red">
                       <Image
                         src={BelaWhiteRed}
                         className="img-fluid"
                         alt="White Dress Red"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -383,13 +383,13 @@ const BelaDimitrescuModelViewerLongHairs = () => {
                 <div className="featured-item">
                   <Image src={BelaRed} className="img-fluid" alt="Red Dress" />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/bela-dimitrescu/long-hairs/red-dress">
+                    <LegacyPreloaderLink href="/model-viewer/bela-dimitrescu/long-hairs/red-dress">
                       <Image
                         src={BelaRed}
                         className="img-fluid"
                         alt="Red Dress"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -405,13 +405,13 @@ const BelaDimitrescuModelViewerLongHairs = () => {
                     alt="Red Dress Bloody"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/bela-dimitrescu/long-hairs/red-dress-bloody">
+                    <LegacyPreloaderLink href="/model-viewer/bela-dimitrescu/long-hairs/red-dress-bloody">
                       <Image
                         src={BelaRedBloody}
                         className="img-fluid"
                         alt="Red Dress Bloody"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -427,13 +427,13 @@ const BelaDimitrescuModelViewerLongHairs = () => {
                     alt="Blue Dress"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/bela-dimitrescu/long-hairs/blue-dress">
+                    <LegacyPreloaderLink href="/model-viewer/bela-dimitrescu/long-hairs/blue-dress">
                       <Image
                         src={BelaBlue}
                         className="img-fluid"
                         alt="Blue Dress"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -449,13 +449,13 @@ const BelaDimitrescuModelViewerLongHairs = () => {
                     alt="Green Dress"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/bela-dimitrescu/long-hairs/green-dress">
+                    <LegacyPreloaderLink href="/model-viewer/bela-dimitrescu/long-hairs/green-dress">
                       <Image
                         src={BelaGreen}
                         className="img-fluid"
                         alt="Green Dress"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -469,13 +469,13 @@ const BelaDimitrescuModelViewerLongHairs = () => {
                     alt="Purple Dress"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/bela-dimitrescu/long-hairs/purple-dress">
+                    <LegacyPreloaderLink href="/model-viewer/bela-dimitrescu/long-hairs/purple-dress">
                       <Image
                         src={BelaPurple}
                         className="img-fluid"
                         alt="Purple Dress"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -491,13 +491,13 @@ const BelaDimitrescuModelViewerLongHairs = () => {
                     alt="Pink Dress"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/bela-dimitrescu/long-hairs/pink-dress">
+                    <LegacyPreloaderLink href="/model-viewer/bela-dimitrescu/long-hairs/pink-dress">
                       <Image
                         src={BelaPink}
                         className="img-fluid"
                         alt="Pink Dress"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
@@ -511,13 +511,13 @@ const BelaDimitrescuModelViewerLongHairs = () => {
                     alt="Yellow Dress"
                   />
                   <div className="featured-links d-flex align-items-center justify-content-center">
-                    <Link href="/model-viewer/bela-dimitrescu/long-hairs/yellow-dress">
+                    <LegacyPreloaderLink href="/model-viewer/bela-dimitrescu/long-hairs/yellow-dress">
                       <Image
                         src={BelaYellow}
                         className="img-fluid"
                         alt="Yellow Dress"
                       />
-                    </Link>
+                    </LegacyPreloaderLink>
                   </div>
                 </div>
               </div>
