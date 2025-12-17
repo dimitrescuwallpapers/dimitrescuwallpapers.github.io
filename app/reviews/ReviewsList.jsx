@@ -59,28 +59,6 @@ const ReviewsList = () => {
     fetchReviews();
   }, []);
 
-  const setInitialState = (cardRef, index) => {
-    if (!cardRef) return;
-
-    const isDesktop = window.innerWidth >= 992;
-
-    if (isDesktop) {
-      if (index % 3 === 0) {
-        gsap.set(cardRef, { x: "-100%", y: "-2%", force3D: true });
-      } else if (index % 3 === 1) {
-        gsap.set(cardRef, { x: "0%", y: "50%", force3D: true });
-      } else {
-        gsap.set(cardRef, { x: "100%", y: "-2%", force3D: true });
-      }
-    } else {
-      if (index % 2 === 0) {
-        gsap.set(cardRef, { x: "-100%", y: "-10%", force3D: true });
-      } else {
-        gsap.set(cardRef, { x: "100%", y: "-10%", force3D: true });
-      }
-    }
-  };
-
   const initScrollTriggers = useCallback(() => {
     const timeoutId = setTimeout(() => {
       if (gsapCtxRef.current) {
@@ -110,7 +88,7 @@ const ReviewsList = () => {
                   scrollTrigger: {
                     trigger: cardRef,
                     start: "top 100%",
-                    end: "top 30%",
+                    end: "top 65%",
                     scrub: 1,
                   },
                 }
@@ -127,7 +105,7 @@ const ReviewsList = () => {
                   scrollTrigger: {
                     trigger: cardRef,
                     start: "top 100%",
-                    end: "top 60%",
+                    end: "top 93%",
                     scrub: 1,
                   },
                 }
@@ -144,7 +122,7 @@ const ReviewsList = () => {
                   scrollTrigger: {
                     trigger: cardRef,
                     start: "top 100%",
-                    end: "top 30%",
+                    end: "top 65%",
                     scrub: 1,
                   },
                 }
@@ -272,10 +250,6 @@ const ReviewsList = () => {
               <div
                 ref={(el) => {
                   cardRefs.current[index] = el;
-                  // Set initial state immediately when ref is set
-                  if (el) {
-                    setInitialState(el, index);
-                  }
                 }}
                 className="review-item review-card"
               >
