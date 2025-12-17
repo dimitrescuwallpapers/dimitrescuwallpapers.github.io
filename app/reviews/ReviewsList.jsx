@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useScrollTriggerAfterPreloader } from "@/hooks/useScrollTriggerAfterPreloader";
@@ -14,17 +14,13 @@ const ProfileImage = ({ src, alt, fallbackSrc, className = "review-img" }) => {
 
   const handleError = () => {
     if (retryCount < maxRetries) {
-      // Retry loading the original image
       setRetryCount((prev) => prev + 1);
-      // Force reload by adding a cache-busting parameter
       setImageSrc(`${src}?retry=${retryCount + 1}&t=${Date.now()}`);
     } else {
-      // Use fallback after max retries
       setImageSrc(fallbackSrc);
     }
   };
 
-  // Reset when src prop changes
   useEffect(() => {
     setImageSrc(src);
     setRetryCount(0);
@@ -39,8 +35,7 @@ const ReviewsList = () => {
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
   const cardRefs = useRef([]);
-  const scrollTriggerInstances = useRef([]);
-  const matchMediaRef = useRef(null);
+  const gsapCtxRef = useRef(null);
 
   useEffect(() => {
     const fetchReviews = async () => {
@@ -64,227 +59,152 @@ const ReviewsList = () => {
     fetchReviews();
   }, []);
 
-  // Set initial state immediately when refs are set (prevents FOUC)
   const setInitialState = (cardRef, index) => {
     if (!cardRef) return;
 
-    // Set initial state immediately based on screen size
-    const isDesktop = window.innerWidth >= 991;
+    const isDesktop = window.innerWidth >= 992;
 
     if (isDesktop) {
-      // Desktop: 3-column grid
       if (index % 3 === 0) {
-        // Left column
-        gsap.set(cardRef, {
-          x: "-100%",
-          y: "-2%",
-          force3D: true,
-          immediateRender: true,
-        });
+        gsap.set(cardRef, { x: "-100%", y: "-2%", force3D: true });
       } else if (index % 3 === 1) {
-        // Middle column
-        gsap.set(cardRef, {
-          x: "0%",
-          y: "50%",
-          force3D: true,
-          immediateRender: true,
-        });
-      } else if (index % 3 === 2) {
-        // Right column
-        gsap.set(cardRef, {
-          x: "100%",
-          y: "-2%",
-          force3D: true,
-          immediateRender: true,
-        });
+        gsap.set(cardRef, { x: "0%", y: "50%", force3D: true });
+      } else {
+        gsap.set(cardRef, { x: "100%", y: "-2%", force3D: true });
       }
     } else {
-      // Mobile: alternate left/right
       if (index % 2 === 0) {
-        // Even indices - from left
-        gsap.set(cardRef, {
-          x: "-100%",
-          y: "-10%",
-          force3D: true,
-          immediateRender: true,
-        });
+        gsap.set(cardRef, { x: "-100%", y: "-10%", force3D: true });
       } else {
-        // Odd indices - from right
-        gsap.set(cardRef, {
-          x: "100%",
-          y: "-10%",
-          force3D: true,
-          immediateRender: true,
-        });
+        gsap.set(cardRef, { x: "100%", y: "-10%", force3D: true });
       }
     }
   };
 
-  const initScrollTriggers = () => {
-    // Wait a bit for refs to be populated
+  const initScrollTriggers = useCallback(() => {
     const timeoutId = setTimeout(() => {
-      // Clean up any existing instances first
-      scrollTriggerInstances.current.forEach((trigger) => {
-        if (trigger) trigger.kill();
-      });
-      scrollTriggerInstances.current = [];
-      if (matchMediaRef.current) {
-        matchMediaRef.current.kill();
-        matchMediaRef.current = null;
+      if (gsapCtxRef.current) {
+        gsapCtxRef.current.revert();
       }
 
       const validRefs = cardRefs.current.filter((ref) => ref !== null);
-      if (!validRefs.length) {
-        return;
-      }
+      if (!validRefs.length) return;
 
-      let mm = gsap.matchMedia();
-      matchMediaRef.current = mm;
+      gsapCtxRef.current = gsap.context(() => {
+        const mm = gsap.matchMedia();
 
-      // Desktop animations
-      mm.add("(min-width: 991px)", () => {
-        cardRefs.current.forEach((cardRef, index) => {
-          if (!cardRef) return;
+        // Desktop animations
+        mm.add("(min-width: 992px)", () => {
+          cardRefs.current.forEach((cardRef, index) => {
+            if (!cardRef) return;
 
-          // Left column (positions 0, 3, 6, etc.) - 1st card in each row
-          if (index % 3 === 0) {
-            gsap.set(cardRef, { x: "-100%", y: "-2%", force3D: true });
-            const trigger = gsap.to(cardRef, {
-              x: "0%",
-              y: "0%",
-              ease: "none",
-              force3D: true,
-              scrollTrigger: {
-                trigger: cardRef,
-                start: "top 100%",
-                end: "top 30%",
-                scrub: 1,
-                invalidateOnRefresh: true,
-              },
-            });
-            scrollTriggerInstances.current.push(trigger.scrollTrigger);
-          }
-          // Middle column (positions 1, 4, 7, etc.) - 2nd card in each row
-          else if (index % 3 === 1) {
-            gsap.set(cardRef, { x: "0%", y: "50%", force3D: true });
-            const trigger = gsap.to(cardRef, {
-              x: "0%",
-              y: "0%",
-              ease: "none",
-              force3D: true,
-              scrollTrigger: {
-                trigger: cardRef,
-                start: "top 100%",
-                end: "top 60%",
-                scrub: 1,
-                invalidateOnRefresh: true,
-              },
-            });
-            scrollTriggerInstances.current.push(trigger.scrollTrigger);
-          }
-          // Right column (positions 2, 5, 8, etc.) - 3rd card in each row
-          else if (index % 3 === 2) {
-            gsap.set(cardRef, { x: "100%", y: "-2%", force3D: true });
-            const trigger = gsap.to(cardRef, {
-              x: "0%",
-              y: "0%",
-              ease: "none",
-              force3D: true,
-              scrollTrigger: {
-                trigger: cardRef,
-                start: "top 100%",
-                end: "top 30%",
-                scrub: 1,
-                invalidateOnRefresh: true,
-              },
-            });
-            scrollTriggerInstances.current.push(trigger.scrollTrigger);
-          }
+            if (index % 3 === 0) {
+              gsap.fromTo(
+                cardRef,
+                { x: "-100%", y: "-2%" },
+                {
+                  x: "0%",
+                  y: "0%",
+                  ease: "none",
+                  force3D: true,
+                  scrollTrigger: {
+                    trigger: cardRef,
+                    start: "top 100%",
+                    end: "top 30%",
+                    scrub: 1,
+                  },
+                }
+              );
+            } else if (index % 3 === 1) {
+              gsap.fromTo(
+                cardRef,
+                { x: "0%", y: "50%" },
+                {
+                  x: "0%",
+                  y: "0%",
+                  ease: "none",
+                  force3D: true,
+                  scrollTrigger: {
+                    trigger: cardRef,
+                    start: "top 100%",
+                    end: "top 60%",
+                    scrub: 1,
+                  },
+                }
+              );
+            } else {
+              gsap.fromTo(
+                cardRef,
+                { x: "100%", y: "-2%" },
+                {
+                  x: "0%",
+                  y: "0%",
+                  ease: "none",
+                  force3D: true,
+                  scrollTrigger: {
+                    trigger: cardRef,
+                    start: "top 100%",
+                    end: "top 30%",
+                    scrub: 1,
+                  },
+                }
+              );
+            }
+          });
+        });
+
+        // Mobile animations
+        mm.add("(max-width: 991px)", () => {
+          cardRefs.current.forEach((cardRef, index) => {
+            if (!cardRef) return;
+
+            const fromX = index % 2 === 0 ? "-100%" : "100%";
+            gsap.fromTo(
+              cardRef,
+              { x: fromX, y: "-10%" },
+              {
+                x: "0%",
+                y: "0%",
+                ease: "none",
+                force3D: true,
+                scrollTrigger: {
+                  trigger: cardRef,
+                  start: "top 100%",
+                  end: "top 20%",
+                  scrub: 1,
+                },
+              }
+            );
+          });
         });
       });
 
-      // Mobile animations
-      mm.add("(max-width: 991px)", () => {
-        cardRefs.current.forEach((cardRef, index) => {
-          if (!cardRef) return;
-
-          // Alternate between left and right for each card
-          if (index % 2 === 0) {
-            // Even indices - slide from left
-            gsap.set(cardRef, { x: "-100%", y: "-10%", force3D: true });
-            const trigger = gsap.to(cardRef, {
-              x: "0%",
-              y: "0%",
-              ease: "none",
-              force3D: true,
-              scrollTrigger: {
-                trigger: cardRef,
-                start: "top 100%",
-                end: "top 20%",
-                scrub: 1,
-                invalidateOnRefresh: true,
-              },
-            });
-            scrollTriggerInstances.current.push(trigger.scrollTrigger);
-          } else {
-            // Odd indices - slide from right
-            gsap.set(cardRef, { x: "100%", y: "-10%", force3D: true });
-            const trigger = gsap.to(cardRef, {
-              x: "0%",
-              y: "0%",
-              ease: "none",
-              force3D: true,
-              scrollTrigger: {
-                trigger: cardRef,
-                start: "top 100%",
-                end: "top 20%",
-                scrub: 1,
-                invalidateOnRefresh: true,
-              },
-            });
-            scrollTriggerInstances.current.push(trigger.scrollTrigger);
-          }
-        });
-      });
-
-      // Refresh ScrollTrigger after setup
       ScrollTrigger.refresh();
     }, 100);
 
-    // Return cleanup function
     return () => {
       clearTimeout(timeoutId);
-      scrollTriggerInstances.current.forEach((trigger) => {
-        if (trigger) trigger.kill();
-      });
-      scrollTriggerInstances.current = [];
-      if (matchMediaRef.current) {
-        matchMediaRef.current.kill();
-        matchMediaRef.current = null;
+      if (gsapCtxRef.current) {
+        gsapCtxRef.current.revert();
+        gsapCtxRef.current = null;
       }
     };
-  };
+  }, []);
 
   useScrollTriggerAfterPreloader(initScrollTriggers);
 
-  // Re-initialize triggers when reviews change (after initial load)
   useEffect(() => {
     if (!loading && reviews.length > 0) {
-      // Wait for DOM to update with refs
       const timer = setTimeout(() => {
         const validRefs = cardRefs.current.filter((ref) => ref !== null);
-        if (
-          validRefs.length > 0 &&
-          scrollTriggerInstances.current.length === 0
-        ) {
-          // Only re-initialize if no triggers exist (to prevent double initialization)
+        if (validRefs.length > 0 && !gsapCtxRef.current) {
           initScrollTriggers();
         }
       }, 400);
 
       return () => clearTimeout(timer);
     }
-  }, [reviews, loading]);
+  }, [reviews, loading, initScrollTriggers]);
 
   // Prevent horizontal scroll on mobile
   useEffect(() => {
@@ -318,11 +238,17 @@ const ReviewsList = () => {
   };
 
   return (
-    <div className="container-fluid" style={{ overflowX: "hidden", overflowY: "hidden" }}>
+    <div
+      className="container-fluid"
+      style={{ overflowX: "hidden", overflowY: "hidden" }}
+    >
       <div className="row">
         <div className="col-12 text-center mb-5"></div>
       </div>
-      <div className="row g-4" style={{ overflowX: "hidden", overflowY: "hidden" }}>
+      <div
+        className="row g-4"
+        style={{ overflowX: "hidden", overflowY: "hidden" }}
+      >
         {loading ? (
           <>
             {[...Array(6)].map((_, index) => (

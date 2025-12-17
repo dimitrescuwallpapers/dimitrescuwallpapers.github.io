@@ -5,8 +5,9 @@ import { Autoplay, Navigation } from "swiper/modules";
 import ReviewsText from "@/components/main_page_components/reviewsText";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useCallback } from "react";
 import { useScrollTriggerAfterPreloader } from "@/hooks/useScrollTriggerAfterPreloader";
+
 gsap.registerPlugin(ScrollTrigger);
 
 import "swiper/css";
@@ -48,77 +49,59 @@ const Reviews = () => {
   const [loading, setLoading] = useState(true);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [totalSlides, setTotalSlides] = useState(0);
-  const scrollTriggerInstances = useRef([]);
-  const matchMediaRef = useRef(null);
 
-  const initScrollTriggers = () => {
-    const textTrigger = gsap.to(reviewsTextRef.current, {
-      x: "231%",
-      scrollTrigger: {
-        trigger: ".reviewsText",
-        start: "top 100%",
-        end: "top -150%",
-        scrub: 2,
-        invalidateOnRefresh: true,
-      },
-    });
-    scrollTriggerInstances.current.push(textTrigger.scrollTrigger);
-
-    let mm = gsap.matchMedia();
-    matchMediaRef.current = mm;
-
-    mm.add("(min-width: 991px)", () => {
-      const swiperTrigger = gsap.fromTo(
-        reviewsSwiperRef.current,
-        {
-          scale: 0.5,
+  const initScrollTriggers = useCallback(() => {
+    const ctx = gsap.context(() => {
+      gsap.to(reviewsTextRef.current, {
+        x: "231%",
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".reviewsText",
+          start: "top 100%",
+          end: "top -150%",
+          scrub: 2,
         },
-        {
-          scale: 1,
-          scrollTrigger: {
-            trigger: ".reviews-swiper",
-            start: "top 100%",
-            end: "top 60%",
-            scrub: 1,
-            invalidateOnRefresh: true,
-          },
-        }
-      );
-      scrollTriggerInstances.current.push(swiperTrigger.scrollTrigger);
-    });
-
-    mm.add("(max-width: 991px)", () => {
-      const swiperMobileTrigger = gsap.fromTo(
-        reviewsSwiperRef.current,
-        {
-          scale: 0.3,
-        },
-        {
-          scale: 1,
-          scrollTrigger: {
-            trigger: ".reviews-swiper",
-            start: "top 100%",
-            end: "top 80%",
-            scrub: 5,
-            invalidateOnRefresh: true,
-          },
-        }
-      );
-      scrollTriggerInstances.current.push(swiperMobileTrigger.scrollTrigger);
-    });
-
-    // Return cleanup function
-    return () => {
-      scrollTriggerInstances.current.forEach((trigger) => {
-        if (trigger) trigger.kill();
       });
-      scrollTriggerInstances.current = [];
-      if (matchMediaRef.current) {
-        matchMediaRef.current.kill();
-        matchMediaRef.current = null;
-      }
-    };
-  };
+
+      const mm = gsap.matchMedia();
+
+      mm.add("(min-width: 992px)", () => {
+        gsap.fromTo(
+          reviewsSwiperRef.current,
+          { scale: 0.5 },
+          {
+            scale: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".reviews-swiper",
+              start: "top 100%",
+              end: "top 60%",
+              scrub: 1,
+            },
+          }
+        );
+      });
+
+      mm.add("(max-width: 991px)", () => {
+        gsap.fromTo(
+          reviewsSwiperRef.current,
+          { scale: 0.3 },
+          {
+            scale: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".reviews-swiper",
+              start: "top 100%",
+              end: "top 80%",
+              scrub: 5,
+            },
+          }
+        );
+      });
+    });
+
+    return () => ctx.revert();
+  }, []);
 
   useScrollTriggerAfterPreloader(initScrollTriggers);
 

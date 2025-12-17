@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useScrollTriggerAfterPreloader } from "@/hooks/useScrollTriggerAfterPreloader";
 import Arrow from "@/img/arrow.png";
 import gsap from "gsap";
@@ -70,20 +70,19 @@ const GalleryText = () => {
     return () => clearTimeout(timer);
   }, [refreshKey]);
 
-  const initScrollTriggers = () => {
-    let elements = document.querySelectorAll(".exploretext");
-    let triggers = [];
+  const initScrollTriggers = useCallback(() => {
+    const elements = document.querySelectorAll(".exploretext");
 
     elements.forEach((element) => {
-      let innerText = element.getAttribute("data-text") || element.innerText;
+      const innerText = element.getAttribute("data-text") || element.innerText;
       element.setAttribute("data-text", innerText);
       element.innerHTML = "";
 
-      let textContainer = document.createElement("div");
+      const textContainer = document.createElement("div");
       textContainer.classList.add("block");
 
-      for (let letter of innerText) {
-        let span = document.createElement("span");
+      for (const letter of innerText) {
+        const span = document.createElement("span");
         span.innerText = letter.trim() === "" ? "\xa0" : letter;
         span.classList.add("letter");
         textContainer.appendChild(span);
@@ -93,58 +92,52 @@ const GalleryText = () => {
       element.appendChild(textContainer.cloneNode(true));
     });
 
-    let mq = gsap.matchMedia();
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
 
-    const trigger1 = gsap.fromTo(
-      ".exploretext .letter",
-      { y: "0%" },
-      {
-        y: "-100%",
-        duration: 0.6,
-        ease: "cubic-bezier(0.76, 0, 0.024, 1)",
-        stagger: 0.03,
-        scrollTrigger: {
-          trigger: ".exploretextcontainer",
-          start: "top 65%",
-          end: "top 65%",
-          toggleActions: "play none none none",
-          scrub: true,
-          invalidateOnRefresh: true,
-        },
-      }
-    );
-    triggers.push(trigger1.scrollTrigger);
+      mm.add("(min-width: 992px)", () => {
+        gsap.fromTo(
+          ".exploretext .letter",
+          { y: "0%" },
+          {
+            y: "-100%",
+            duration: 0.6,
+            ease: "cubic-bezier(0.76, 0, 0.024, 1)",
+            stagger: 0.03,
+            scrollTrigger: {
+              trigger: ".exploretextcontainer",
+              start: "top 65%",
+              end: "top 65%",
+              toggleActions: "play none none none",
+              scrub: true,
+            },
+          }
+        );
+      });
 
-    mq.add("(max-width: 991px)", () => {
-      const trigger2 = gsap.fromTo(
-        ".exploretext .letter",
-        { y: "0%" },
-        {
-          y: "-100%",
-          duration: 0.6,
-          ease: "cubic-bezier(0.76, 0, 0.024, 1)",
-          stagger: 0.03,
-          scrollTrigger: {
-            trigger: ".exploretextcontainer",
-            start: "top 5%",
-            end: "top 5%",
-            toggleActions: "play none none none",
-            scrub: true,
-            invalidateOnRefresh: true,
-          },
-        }
-      );
-      triggers.push(trigger2.scrollTrigger);
+      mm.add("(max-width: 991px)", () => {
+        gsap.fromTo(
+          ".exploretext .letter",
+          { y: "0%" },
+          {
+            y: "-100%",
+            duration: 0.6,
+            ease: "cubic-bezier(0.76, 0, 0.024, 1)",
+            stagger: 0.03,
+            scrollTrigger: {
+              trigger: ".exploretextcontainer",
+              start: "top 5%",
+              end: "top 5%",
+              toggleActions: "play none none none",
+              scrub: true,
+            },
+          }
+        );
+      });
     });
 
-    // Return cleanup function
-    return () => {
-      triggers.forEach((trigger) => {
-        if (trigger) trigger.kill();
-      });
-      mq.kill();
-    };
-  };
+    return () => ctx.revert();
+  }, []);
 
   useScrollTriggerAfterPreloader(initScrollTriggers);
 

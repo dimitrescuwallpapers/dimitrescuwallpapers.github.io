@@ -4,9 +4,13 @@ import { useEffect, useRef } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export const useScrollTriggerAfterPreloader = (initCallback, options = {}) => {
-  const { initDelay = 300 } = options;
+  const { initDelay = 100 } = options;
   const isInitialized = useRef(false);
   const cleanupRef = useRef(null);
+  const callbackRef = useRef(initCallback);
+
+  // Keep callback ref updated
+  callbackRef.current = initCallback;
 
   useEffect(() => {
     if (isInitialized.current) return;
@@ -16,7 +20,7 @@ export const useScrollTriggerAfterPreloader = (initCallback, options = {}) => {
 
       setTimeout(() => {
         ScrollTrigger.refresh();
-        const cleanup = initCallback();
+        const cleanup = callbackRef.current();
         if (cleanup) cleanupRef.current = cleanup;
         isInitialized.current = true;
       }, initDelay);
@@ -25,12 +29,10 @@ export const useScrollTriggerAfterPreloader = (initCallback, options = {}) => {
     const preloader = document.querySelector(".introduction");
 
     if (!preloader) {
-      // No preloader found, initialize immediately
       initialize();
       return;
     }
 
-    // Use MutationObserver to watch for preloader removal/hiding
     const observer = new MutationObserver(() => {
       const preloader = document.querySelector(".introduction");
       if (!preloader || window.getComputedStyle(preloader).display === "none") {
@@ -39,14 +41,12 @@ export const useScrollTriggerAfterPreloader = (initCallback, options = {}) => {
       }
     });
 
-    // Observe body for child changes and preloader for attribute changes
     observer.observe(document.body, { childList: true, subtree: true });
     observer.observe(preloader, {
       attributes: true,
       attributeFilter: ["style"],
     });
 
-    // Cleanup
     return () => {
       observer.disconnect();
       if (cleanupRef.current) {
@@ -55,5 +55,5 @@ export const useScrollTriggerAfterPreloader = (initCallback, options = {}) => {
       }
       isInitialized.current = false;
     };
-  }, [initCallback, initDelay]);
+  }, [initDelay]);
 };

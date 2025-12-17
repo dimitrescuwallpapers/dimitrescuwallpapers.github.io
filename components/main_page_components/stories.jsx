@@ -10,50 +10,44 @@ import SecretRomance from "@/img/stories/secret-romance.webp";
 import BoundByTheNight from "@/img/stories/bound-by-the-night.webp";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useRef } from "react";
+import { useRef, useCallback } from "react";
 import { useScrollTriggerAfterPreloader } from "@/hooks/useScrollTriggerAfterPreloader";
+
 gsap.registerPlugin(ScrollTrigger);
+
 const StoriesSection = () => {
   const storiesTextRef = useRef(null);
-  const scrollTriggerInstances = useRef([]);
 
-  const initScrollTriggers = () => {
-    const textTrigger = gsap.to(storiesTextRef.current, {
-      x: "-231%",
-      scrollTrigger: {
-        trigger: ".storiesText",
-        start: "top 100%",
-        end: "top -150%",
-        scrub: 2,
-        invalidateOnRefresh: true,
-      },
-    });
-    scrollTriggerInstances.current.push(textTrigger.scrollTrigger);
-
-    let sections = gsap.utils.toArray(".story-slide");
-
-    const sliderTrigger = gsap.to(sections, {
-      xPercent: -100 * (sections.length - 1),
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".horizontal-sliders",
-        pin: true,
-        pinSpacing: true,
-        scrub: 1,
-        end: "+=3000",
-        invalidateOnRefresh: true,
-      },
-    });
-    scrollTriggerInstances.current.push(sliderTrigger.scrollTrigger);
-
-    // Return cleanup function
-    return () => {
-      scrollTriggerInstances.current.forEach((trigger) => {
-        if (trigger) trigger.kill();
+  const initScrollTriggers = useCallback(() => {
+    const ctx = gsap.context(() => {
+      gsap.to(storiesTextRef.current, {
+        x: "-231%",
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".storiesText",
+          start: "top 100%",
+          end: "top -150%",
+          scrub: 2,
+        },
       });
-      scrollTriggerInstances.current = [];
-    };
-  };
+
+      const sections = gsap.utils.toArray(".story-slide");
+
+      gsap.to(sections, {
+        xPercent: -100 * (sections.length - 1),
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".horizontal-sliders",
+          pin: true,
+          pinSpacing: true,
+          scrub: 1,
+          end: "+=3000",
+        },
+      });
+    });
+
+    return () => ctx.revert();
+  }, []);
 
   useScrollTriggerAfterPreloader(initScrollTriggers);
 

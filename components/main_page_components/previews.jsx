@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useCallback } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useScrollTriggerAfterPreloader } from "@/hooks/useScrollTriggerAfterPreloader";
@@ -16,57 +16,55 @@ const Previews = () => {
   const player2Instance = useRef(null);
   const video1Id = "CsSbENFf1pQ";
   const video2Id = "GnnQDgbmapE";
-  const scrollTriggerInstances = useRef([]);
 
-  const initScrollTriggers = () => {
-    const textTrigger = gsap.to(previewsTextRef.current, {
-      x: "-184%",
-      scrollTrigger: {
-        trigger: ".previewsText",
-        start: "top 100%",
-        end: "top -150%",
-        scrub: 2,
-        invalidateOnRefresh: true,
-      },
-    });
-    scrollTriggerInstances.current.push(textTrigger.scrollTrigger);
-
-    const video1Trigger = gsap.from(video1.current, {
-      x: "-50%",
-      y: "-350",
-      scale: 1,
-      scrollTrigger: {
-        trigger: video1.current,
-        start: "top 100%",
-        end: "top 0%",
-        scrub: 2,
-        invalidateOnRefresh: true,
-      },
-    });
-    scrollTriggerInstances.current.push(video1Trigger.scrollTrigger);
-
-    const video2Trigger = gsap.from(video2.current, {
-      x: "50%",
-      y: "350",
-      scale: 1,
-      scrollTrigger: {
-        trigger: video2.current,
-        start: "top 200%",
-        end: "top 90%",
-        scrub: 2,
-        invalidateOnRefresh: true,
-      },
-    });
-    scrollTriggerInstances.current.push(video2Trigger.scrollTrigger);
-
-    // Return cleanup function
-    return () => {
-      scrollTriggerInstances.current.forEach((trigger) => {
-        if (trigger) trigger.kill();
+  const initScrollTriggers = useCallback(() => {
+    const ctx = gsap.context(() => {
+      gsap.to(previewsTextRef.current, {
+        x: "-184%",
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".previewsText",
+          start: "top 100%",
+          end: "top -150%",
+          scrub: 2,
+        },
       });
-      scrollTriggerInstances.current = [];
-    };
-  };
+
+      gsap.fromTo(
+        video1.current,
+        { x: "-50%", y: -350 },
+        {
+          x: 0,
+          y: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: video1.current,
+            start: "top 100%",
+            end: "top 0%",
+            scrub: 2,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        video2.current,
+        { x: "50%", y: 350 },
+        {
+          x: 0,
+          y: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: video2.current,
+            start: "top 200%",
+            end: "top 90%",
+            scrub: 2,
+          },
+        }
+      );
+    });
+
+    return () => ctx.revert();
+  }, []);
 
   useScrollTriggerAfterPreloader(initScrollTriggers);
 

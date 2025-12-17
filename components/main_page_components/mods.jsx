@@ -13,9 +13,11 @@ import CassandraDimitrescuOverBelaAndDaniela from "@/img/mods/cassandra-dimitres
 import DanielaDimitrescuOverBelaAndCassandra from "@/img/mods/daniela-dimitrescu-over-bela-and-cassandra.webp";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useRef } from "react";
+import { useRef, useCallback } from "react";
 import { useScrollTriggerAfterPreloader } from "@/hooks/useScrollTriggerAfterPreloader";
+
 gsap.registerPlugin(ScrollTrigger);
+
 const ModsSection = () => {
   const modstextRef = useRef(null);
   const empressdaughters = useRef(null);
@@ -28,179 +30,79 @@ const ModsSection = () => {
   const belaOverCassandraAndDaniela = useRef(null);
   const cassandraOverBelaAndDaniela = useRef(null);
   const danielaOverBelaAndCassandra = useRef(null);
-  const scrollTriggerInstances = useRef([]);
 
-  const initScrollTriggers = () => {
-    const textTrigger = gsap.to(modstextRef.current, {
-      x: "231%",
-      scrollTrigger: {
-        trigger: ".modsText",
-        start: "top 100%",
-        end: "top -150%",
-        scrub: 2,
-        invalidateOnRefresh: true,
-      },
-    });
-    scrollTriggerInstances.current.push(textTrigger.scrollTrigger);
-
-    const item1 = gsap.from(empressdaughters.current, {
-      x: "-100%",
-      y: "-350",
-      scale: 0.5,
-      duration: 1,
-      scrollTrigger: {
-        trigger: empressdaughters.current,
-        start: "top 100%",
-        end: "top 0",
-        scrub: 2,
-        invalidateOnRefresh: true,
-      },
-    });
-    scrollTriggerInstances.current.push(item1.scrollTrigger);
-
-    const item2 = gsap.from(elegantdaughters.current, {
-      x: "100%",
-      y: "-350",
-      scale: 0.5,
-      duration: 1,
-      scrollTrigger: {
-        trigger: elegantdaughters.current,
-        start: "top 100%",
-        end: "top 0",
-        scrub: 2,
-        invalidateOnRefresh: true,
-      },
-    });
-    scrollTriggerInstances.current.push(item2.scrollTrigger);
-
-    const item3 = gsap.from(demonicdaughters.current, {
-      x: "-100%",
-      y: "350",
-      scale: 0.5,
-      duration: 1,
-      scrollTrigger: {
-        trigger: demonicdaughters.current,
-        start: "top 200%",
-        end: "top 80%",
-        scrub: 2,
-        invalidateOnRefresh: true,
-      },
-    });
-    scrollTriggerInstances.current.push(item3.scrollTrigger);
-
-    const item4 = gsap.from(ghostlydaughers.current, {
-      x: "100%",
-      y: "350",
-      scale: 0.5,
-      duration: 1,
-      scrollTrigger: {
-        trigger: ghostlydaughers.current,
-        start: "top 200%",
-        end: "top 80%",
-        scrub: 2,
-        invalidateOnRefresh: true,
-      },
-    });
-    scrollTriggerInstances.current.push(item4.scrollTrigger);
-
-    const item5 = gsap.from(longhairsfordaughters.current, {
-      x: "-100%",
-      y: "350",
-      scale: 0.5,
-      duration: 1,
-      scrollTrigger: {
-        trigger: longhairsfordaughters.current,
-        start: "top 200%",
-        end: "top 80%",
-        scrub: 2,
-        invalidateOnRefresh: true,
-      },
-    });
-    scrollTriggerInstances.current.push(item5.scrollTrigger);
-
-    const item6 = gsap.from(enchanteddaughters.current, {
-      x: "100%",
-      y: "350",
-      scale: 0.5,
-      duration: 1,
-      scrollTrigger: {
-        trigger: enchanteddaughters.current,
-        start: "top 200%",
-        end: "top 80%",
-        scrub: 2,
-        invalidateOnRefresh: true,
-      },
-    });
-    scrollTriggerInstances.current.push(item6.scrollTrigger);
-
-    const item7 = gsap.from(scythefordaughters.current, {
-      x: "-100%",
-      y: "350",
-      scale: 0.5,
-      duration: 1,
-      scrollTrigger: {
-        trigger: scythefordaughters.current,
-        start: "top 200%",
-        end: "top 80%",
-        scrub: 2,
-        invalidateOnRefresh: true,
-      },
-    });
-    scrollTriggerInstances.current.push(item7.scrollTrigger);
-
-    const item8 = gsap.from(belaOverCassandraAndDaniela.current, {
-      x: "100%",
-      y: "350",
-      scale: 0.5,
-      duration: 1,
-      scrollTrigger: {
-        trigger: belaOverCassandraAndDaniela.current,
-        start: "top 200%",
-        end: "top 80%",
-        scrub: 2,
-        invalidateOnRefresh: true,
-      },
-    });
-    scrollTriggerInstances.current.push(item8.scrollTrigger);
-
-    const item9 = gsap.from(cassandraOverBelaAndDaniela.current, {
-      x: "-100%",
-      y: "350",
-      scale: 0.5,
-      duration: 1,
-      scrollTrigger: {
-        trigger: cassandraOverBelaAndDaniela.current,
-        start: "top 200%",
-        end: "top 80%",
-        scrub: 2,
-        invalidateOnRefresh: true,
-      },
-    });
-    scrollTriggerInstances.current.push(item9.scrollTrigger);
-
-    const item10 = gsap.from(danielaOverBelaAndCassandra.current, {
-      x: "100%",
-      y: "350",
-      scale: 0.5,
-      duration: 1,
-      scrollTrigger: {
-        trigger: danielaOverBelaAndCassandra.current,
-        start: "top 200%",
-        end: "top 80%",
-        scrub: 2,
-        invalidateOnRefresh: true,
-      },
-    });
-    scrollTriggerInstances.current.push(item10.scrollTrigger);
-
-    // Return cleanup function
-    return () => {
-      scrollTriggerInstances.current.forEach((trigger) => {
-        if (trigger) trigger.kill();
+  const initScrollTriggers = useCallback(() => {
+    const ctx = gsap.context(() => {
+      gsap.to(modstextRef.current, {
+        x: "231%",
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".modsText",
+          start: "top 100%",
+          end: "top -150%",
+          scrub: 2,
+        },
       });
-      scrollTriggerInstances.current = [];
-    };
-  };
+
+      // First row items (top 100% to top 0)
+      const firstRowItems = [
+        { ref: empressdaughters.current, x: "-100%", y: -350 },
+        { ref: elegantdaughters.current, x: "100%", y: -350 },
+      ];
+
+      firstRowItems.forEach(({ ref, x, y }) => {
+        gsap.fromTo(
+          ref,
+          { x, y, scale: 0.5 },
+          {
+            x: 0,
+            y: 0,
+            scale: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ref,
+              start: "top 100%",
+              end: "top 0",
+              scrub: 2,
+            },
+          }
+        );
+      });
+
+      // Remaining items (top 200% to top 80%)
+      const remainingItems = [
+        { ref: demonicdaughters.current, x: "-100%", y: 350 },
+        { ref: ghostlydaughers.current, x: "100%", y: 350 },
+        { ref: longhairsfordaughters.current, x: "-100%", y: 350 },
+        { ref: enchanteddaughters.current, x: "100%", y: 350 },
+        { ref: scythefordaughters.current, x: "-100%", y: 350 },
+        { ref: belaOverCassandraAndDaniela.current, x: "100%", y: 350 },
+        { ref: cassandraOverBelaAndDaniela.current, x: "-100%", y: 350 },
+        { ref: danielaOverBelaAndCassandra.current, x: "100%", y: 350 },
+      ];
+
+      remainingItems.forEach(({ ref, x, y }) => {
+        gsap.fromTo(
+          ref,
+          { x, y, scale: 0.5 },
+          {
+            x: 0,
+            y: 0,
+            scale: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ref,
+              start: "top 200%",
+              end: "top 80%",
+              scrub: 2,
+            },
+          }
+        );
+      });
+    });
+
+    return () => ctx.revert();
+  }, []);
 
   useScrollTriggerAfterPreloader(initScrollTriggers);
 
