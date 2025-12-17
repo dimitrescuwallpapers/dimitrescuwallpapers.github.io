@@ -462,13 +462,42 @@ body.preloader-active #preloader:not(.navigating):after {
   transform: translateX(-50%);
   top: 73%;
   font-size: 20px;
-  opacity: 1;
+  opacity: 0;
   transition: opacity 0.3s ease;
+}
+
+/* Fade in percentage after line grows - delayed for navigation, faster for direct access */
+#preloader.navigating .preloader-percent {
+  animation: 0.4s ease-in-out 1.4s forwards fadeInPercent;
+}
+
+#preloader:not(.navigating) .preloader-percent {
+  animation: 0.4s ease-in-out 1s forwards fadeInPercent;
+}
+
+@keyframes fadeInPercent {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
 }
 
 /* Fade out percentage when preloader is loaded (before panels open) */
 #preloader.loaded .preloader-percent {
-  opacity: 0;
+  animation: 0.2s ease-in-out forwards fadeOutPercent;
+}
+
+@keyframes fadeOutPercent {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
 }
 
 .header {
