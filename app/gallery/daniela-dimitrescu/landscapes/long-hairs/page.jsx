@@ -247,7 +247,7 @@ const DanielaDimitrescuLandscapes = () => {
               </div>
               {/* End Gallery Item */}
               <div className="col-xl-3 col-lg-4 col-md-6 col-6">
-                <h3 className="text-center gallery-heading">Human Blonde</h3>
+                <h3 className="text-center gallery-heading human-blonde">Human Blonde</h3>
                 <div className="featured-item">
                   <Image
                     src={DanielaHumanBlonde}
@@ -287,7 +287,7 @@ const DanielaDimitrescuLandscapes = () => {
               </div>
               {/* End Gallery Item */}
               <div className="col-xl-3 col-lg-4 col-md-6 col-6">
-                <h3 className="text-center gallery-heading black-red">
+                <h3 className="text-center gallery-heading human-red">
                   Human Red
                 </h3>
                 <div className="featured-item">

@@ -524,7 +524,7 @@ const BelaDimitrescuPortraits = () => {
               </div>
               {/* End Gallery Item */}
               <div className="col-xl-3 col-lg-4 col-md-6 col-6">
-                <h3 className="text-center gallery-heading mix">Mix</h3>
+                <h3 className="text-center gallery-heading">Mix</h3>
                 <div className="featured-item">
                   <Image src={BelaMix} className="img-fluid" alt="Mix" />
                   <div className="featured-links d-flex align-items-center justify-content-center">
