@@ -12,10 +12,13 @@ const Previews = () => {
   const previewsTextRef = useRef(null);
   const video1 = useRef(null);
   const video2 = useRef(null);
+  const video3 = useRef(null);
   const player1Instance = useRef(null);
   const player2Instance = useRef(null);
+  const player3Instance = useRef(null);
   const video1Id = "CsSbENFf1pQ";
   const video2Id = "GnnQDgbmapE";
+  const video3Id = "Hc-aqdSW118";
 
   const initScrollTriggers = useCallback(() => {
     const ctx = gsap.context(() => {
@@ -46,21 +49,29 @@ const Previews = () => {
         }
       );
 
-      gsap.fromTo(
-        video2.current,
-        { x: "50%", y: 350 },
-        {
-          x: 0,
-          y: 0,
-          ease: "none",
-          scrollTrigger: {
-            trigger: video2.current,
-            start: "top 200%",
-            end: "top 90%",
-            scrub: 2,
-          },
-        }
-      );
+      gsap.from(video2.current, {
+        x: "50%",
+        y: "350",
+        scale: 1,
+        scrollTrigger: {
+          trigger: video2.current,
+          start: "top 200%",
+          end: "top 90%",
+          scrub: 2,
+        },
+      });
+
+      gsap.from(video3.current, {
+        x: "-50%",
+        y: "350",
+        scale: 1,
+        scrollTrigger: {
+          trigger: video3.current,
+          start: "top 200%",
+          end: "top 90%",
+          scrub: 2,
+        },
+      });
     });
 
     return () => ctx.revert();
@@ -109,28 +120,30 @@ const Previews = () => {
     if (window.YT) {
       initializeYouTubePlayer(video1Id, player1Instance, "video1");
       initializeYouTubePlayer(video2Id, player2Instance, "video2");
+      initializeYouTubePlayer(video3Id, player3Instance, "video3");
       return;
     }
 
     window.onYouTubeIframeAPIReady = () => {
       initializeYouTubePlayer(video1Id, player1Instance, "video1");
       initializeYouTubePlayer(video2Id, player2Instance, "video2");
+      initializeYouTubePlayer(video3Id, player3Instance, "video3");
     };
   };
 
   useEffect(() => {
     loadYouTubeAPI();
 
-    window.addEventListener("refreshVideo", () => {
+    const handleRefresh = () => {
       initializeYouTubePlayer(video1Id, player1Instance, "video1");
       initializeYouTubePlayer(video2Id, player2Instance, "video2");
-    });
+      initializeYouTubePlayer(video3Id, player3Instance, "video3");
+    };
+
+    window.addEventListener("refreshVideo", handleRefresh);
 
     return () => {
-      window.removeEventListener("refreshVideo", () => {
-        initializeYouTubePlayer(video1Id, player1Instance, "video1");
-        initializeYouTubePlayer(video2Id, player2Instance, "video2");
-      });
+      window.removeEventListener("refreshVideo", handleRefresh);
 
       if (player1Instance.current) {
         clearInterval(player1Instance.current.qualityCheckInterval);
@@ -141,6 +154,11 @@ const Previews = () => {
         clearInterval(player2Instance.current.qualityCheckInterval);
         player2Instance.current.destroy();
         player2Instance.current = null;
+      }
+      if (player3Instance.current) {
+        clearInterval(player3Instance.current.qualityCheckInterval);
+        player3Instance.current.destroy();
+        player3Instance.current = null;
       }
     };
   }, []);
@@ -185,6 +203,19 @@ const Previews = () => {
           <div
             id="video2"
             data-video-id={video2Id}
+            style={{
+              width: "1230px",
+              height: "691px",
+            }}
+          ></div>
+        </div>
+      </div>
+
+      <div ref={video3}>
+        <div className="d-flex justify-content-center mt-5">
+          <div
+            id="video3"
+            data-video-id={video3Id}
             style={{
               width: "1230px",
               height: "691px",

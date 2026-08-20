@@ -2,6 +2,7 @@
   "name": "dimitrescuwallpapers-next",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@10.29.3",
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "prisma migrate deploy && next build",
