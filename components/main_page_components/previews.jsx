@@ -13,12 +13,15 @@ const Previews = () => {
   const video1 = useRef(null);
   const video2 = useRef(null);
   const video3 = useRef(null);
+  const video4 = useRef(null);
   const player1Instance = useRef(null);
   const player2Instance = useRef(null);
   const player3Instance = useRef(null);
+  const player4Instance = useRef(null);
   const video1Id = "CsSbENFf1pQ";
   const video2Id = "GnnQDgbmapE";
   const video3Id = "Hc-aqdSW118";
+  const video4Id = "DtewG8bT_i4";
 
   const initScrollTriggers = useCallback(() => {
     const ctx = gsap.context(() => {
@@ -67,6 +70,18 @@ const Previews = () => {
         scale: 1,
         scrollTrigger: {
           trigger: video3.current,
+          start: "top 200%",
+          end: "top 90%",
+          scrub: 2,
+        },
+      });
+
+      gsap.from(video4.current, {
+        x: "50%",
+        y: "350",
+        scale: 1,
+        scrollTrigger: {
+          trigger: video4.current,
           start: "top 200%",
           end: "top 90%",
           scrub: 2,
@@ -121,6 +136,7 @@ const Previews = () => {
       initializeYouTubePlayer(video1Id, player1Instance, "video1");
       initializeYouTubePlayer(video2Id, player2Instance, "video2");
       initializeYouTubePlayer(video3Id, player3Instance, "video3");
+      initializeYouTubePlayer(video4Id, player4Instance, "video4");
       return;
     }
 
@@ -128,6 +144,7 @@ const Previews = () => {
       initializeYouTubePlayer(video1Id, player1Instance, "video1");
       initializeYouTubePlayer(video2Id, player2Instance, "video2");
       initializeYouTubePlayer(video3Id, player3Instance, "video3");
+      initializeYouTubePlayer(video4Id, player4Instance, "video4");
     };
   };
 
@@ -138,6 +155,7 @@ const Previews = () => {
       initializeYouTubePlayer(video1Id, player1Instance, "video1");
       initializeYouTubePlayer(video2Id, player2Instance, "video2");
       initializeYouTubePlayer(video3Id, player3Instance, "video3");
+      initializeYouTubePlayer(video4Id, player4Instance, "video4");
     };
 
     window.addEventListener("refreshVideo", handleRefresh);
@@ -159,6 +177,11 @@ const Previews = () => {
         clearInterval(player3Instance.current.qualityCheckInterval);
         player3Instance.current.destroy();
         player3Instance.current = null;
+      }
+      if (player4Instance.current) {
+        clearInterval(player4Instance.current.qualityCheckInterval);
+        player4Instance.current.destroy();
+        player4Instance.current = null;
       }
     };
   }, []);
@@ -216,6 +239,19 @@ const Previews = () => {
           <div
             id="video3"
             data-video-id={video3Id}
+            style={{
+              width: "1230px",
+              height: "691px",
+            }}
+          ></div>
+        </div>
+      </div>
+
+      <div ref={video4}>
+        <div className="d-flex justify-content-center mt-5">
+          <div
+            id="video4"
+            data-video-id={video4Id}
             style={{
               width: "1230px",
               height: "691px",
