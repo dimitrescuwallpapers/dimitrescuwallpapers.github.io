@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 
+const basePath = process.env.BASE_PATH || "";
+const siteUrl = (process.env.SITE_URL || `https://dimitrescuwallpapers.github.io${basePath}`).replace(/\/$/, "");
+
 const withPWA = require("@ducanh2912/next-pwa").default({
   dest: "public",
   cacheOnFrontEndNav: true,
@@ -10,18 +13,6 @@ const withPWA = require("@ducanh2912/next-pwa").default({
   workboxOptions: {
     disableDevLogs: true,
     runtimeCaching: [
-      // Cache all main pages permanently
-      {
-        urlPattern: /^https:\/\/dimitrescuwallpapers\.vercel\.app\/$/,
-        handler: "NetworkFirst",
-        options: {
-          cacheName: "main-page-cache",
-          expiration: {
-            maxEntries: 1,
-          },
-        },
-      },
-      // Cache static assets (JS, CSS, images, fonts) permanently
       {
         urlPattern: ({ request }) =>
           ["style", "script", "worker"].includes(request.destination),
@@ -48,10 +39,20 @@ const withPWA = require("@ducanh2912/next-pwa").default({
 });
 
 const nextConfig = {
-  webpack(config, { isServer }) {
-    // Disable source maps conditionally based on the environment variable
+  output: "export",
+  trailingSlash: true,
+  images: {
+    unoptimized: true,
+  },
+  basePath: basePath || undefined,
+  env: {
+    SITE_URL: siteUrl,
+    SITE_ORIGIN: new URL(siteUrl).origin,
+    NEXT_PUBLIC_BASE_PATH: basePath,
+  },
+  webpack(config) {
     if (process.env.NEXT_DISABLE_SOURCE_MAPS) {
-      config.devtool = false; // Disable source maps
+      config.devtool = false;
     }
     return config;
   },

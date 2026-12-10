@@ -23,7 +23,7 @@ import CassandraWhiteRed from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Por
 import CassandraPink from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Portraits/Cassandra-Pink.jpg";
 import CassandraYellow from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Portraits/Cassandra-Yellow.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${CassandraMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${CassandraMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -42,7 +42,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Model Viewer SCPs",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/model-viewer/cassandra-dimitrescu/long-hairs",
+      url: `${process.env.SITE_URL}/model-viewer/cassandra-dimitrescu/long-hairs`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -75,7 +75,7 @@ const CassandraDimitrescuModelViewerLongHairs = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Cassandra Dimitrescu - Long Hairs Model Viewer",
-    url: "https://dimitrescuwallpapers.vercel.app/model-viewer/cassandra-dimitrescu/long-hairs",
+    url: `${process.env.SITE_URL}/model-viewer/cassandra-dimitrescu/long-hairs`,
     description:
       "Discover Thousands of Stunning Cassandra Dimitrescu Long Hairs SCPs from Resident Evil Village. Discover thousands of stunning Cassandra Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
     image: twittercardimg,

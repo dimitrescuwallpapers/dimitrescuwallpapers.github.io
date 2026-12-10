@@ -13,7 +13,7 @@ import CassandraWhite from "@/img/gallery/Cassandra-Dimitrescu/Crown/Landscapes/
 import CassandraYellow from "@/img/gallery/Cassandra-Dimitrescu/Crown/Landscapes/Cassandra-Yellow.jpg";
 import CassandraPink from "@/img/gallery/Cassandra-Dimitrescu/Crown/Landscapes/Cassandra-Pink.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${CassandraMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${CassandraMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -32,7 +32,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Wallpapers",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/gallery/cassandra-dimitrescu/landscapes/crown",
+      url: `${process.env.SITE_URL}/gallery/cassandra-dimitrescu/landscapes/crown`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -65,7 +65,7 @@ const CassandraDimitrescuLandscapes = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Cassandra Dimitrescu - Crown Landscapes",
-    url: "https://dimitrescuwallpapers.vercel.app/gallery/cassandra-dimitrescu/landscapes/crown",
+    url: `${process.env.SITE_URL}/gallery/cassandra-dimitrescu/landscapes/crown`,
     description:
       "Discover Thousands of Stunning Cassandra Dimitrescu Landscape Wallpapers from Resident Evil Village. Our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
     image: twittercardimg,

@@ -16,7 +16,7 @@ import BelaBrideRed from "@/img/gallery/Bela-Dimitrescu/Edited/Bela-Bride-Red.jp
 import BelaBrideGolden from "@/img/gallery/Bela-Dimitrescu/Edited/Bela-Bride-Golden.jpg";
 import BelaBrideMix from "@/img/gallery/Bela-Dimitrescu/Edited/Bela-Bride-Mix.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${BelaMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${BelaMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -35,7 +35,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Wallpapers",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/gallery/bela-dimitrescu/edited",
+      url: `${process.env.SITE_URL}/gallery/bela-dimitrescu/edited`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -68,7 +68,7 @@ const BelaDimitrescuEdited = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Bela Dimitrescu - Edited",
-    url: "https://dimitrescuwallpapers.vercel.app/gallery/bela-dimitrescu/edited",
+    url: `${process.env.SITE_URL}/gallery/bela-dimitrescu/edited`,
     description:
       "Discover Thousands of Stunning Bela Dimitrescu Edited Wallpapers from Resident Evil Village. Our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
     image: twittercardimg,

@@ -12,7 +12,7 @@ import DanielaWhite from "@/img/gallery/Daniela-Dimitrescu/Crown/Portraits/Danie
 import DanielaPink from "@/img/gallery/Daniela-Dimitrescu/Crown/Portraits/Daniela-Pink.jpg";
 import DanielaYellow from "@/img/gallery/Daniela-Dimitrescu/Crown/Portraits/Daniela-Yellow.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${DanielaMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${DanielaMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -31,7 +31,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Wallpapers",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/gallery/daniela-dimitrescu/portraits/crown",
+      url: `${process.env.SITE_URL}/gallery/daniela-dimitrescu/portraits/crown`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -64,7 +64,7 @@ const DanielaDimitrescuPortraits = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Daniela Dimitrescu - Crown Portraits",
-    url: "https://dimitrescuwallpapers.vercel.app/gallery/daniela-dimitrescu/portraits/crown",
+    url: `${process.env.SITE_URL}/gallery/daniela-dimitrescu/portraits/crown`,
     description:
       "Discover Thousands of Stunning Daniela Dimitrescu Crown Portrait Wallpapers from Resident Evil Village. Our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
     image: twittercardimg,

@@ -23,7 +23,7 @@ import DanielaWhiteRed from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Landsca
 import DanielaPink from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Landscapes/Daniela-Pink.jpg";
 import DanielaYellow from "@/img/gallery/Daniela-Dimitrescu/Long-Hairs/Landscapes/Daniela-Yellow.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${DanielaMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${DanielaMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -42,7 +42,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Wallpapers",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/gallery/daniela-dimitrescu/landscapes/long-hairs",
+      url: `${process.env.SITE_URL}/gallery/daniela-dimitrescu/landscapes/long-hairs`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -75,7 +75,7 @@ const DanielaDimitrescuLandscapes = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Daniela Dimitrescu - Long Hairs Landscapes",
-    url: "https://dimitrescuwallpapers.vercel.app/gallery/daniela-dimitrescu/landscapes/long-hairs",
+    url: `${process.env.SITE_URL}/gallery/daniela-dimitrescu/landscapes/long-hairs`,
     description:
       "Discover Thousands of Stunning Daniela Dimitrescu Long Hairs Landscape Wallpapers from Resident Evil Village. Our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
     image: twittercardimg,

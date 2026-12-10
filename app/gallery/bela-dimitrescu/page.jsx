@@ -7,7 +7,7 @@ import BelaPortrait from "@/img/gallery/Bela-Dimitrescu/Gallery/Bela-Portrait.jp
 import BelaLandscape from "@/img/gallery/Bela-Dimitrescu/Gallery/Bela-Landscape.jpg";
 import BelaEdited from "@/img/gallery/Bela-Dimitrescu/Gallery/Bela-Edited.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${BelaMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${BelaMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -26,7 +26,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Wallpapers",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/gallery/bela-dimitrescu",
+      url: `${process.env.SITE_URL}/gallery/bela-dimitrescu`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -59,7 +59,7 @@ const BelaDimitrescu = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Bela Dimitrescu - Wallpapers",
-    url: "https://dimitrescuwallpapers.vercel.app/gallery/bela-dimitrescu",
+    url: `${process.env.SITE_URL}/gallery/bela-dimitrescu`,
     description:
       "Discover Thousands of Stunning Bela Dimitrescu Wallpapers from Resident Evil Village. Our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
     image: twittercardimg,

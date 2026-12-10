@@ -1,46 +1,12 @@
+import { getWallpaperImages } from "@/lib/gallery-images";
 import { JsonLd } from "react-schemaorg";
 import Preloader from "@/components/LegacyPreloader/preloader";
 import BelaMain from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Landscapes/Bela-Original-Brunette.jpg";
 import Lightboxandmasonary from "@/components/LightboxandmasonaryClient";
 
 const githubRepoUrl = `https://api.github.com/repos/dimitrescuwallpapers/Bela-Landscapes/contents/Long-Hairs/Original-Brunette`;
-const personalAccessToken = process.env.GITHUB_TOKEN;
 
-const fetchImages = async () => {
-  try {
-    const response = await fetch(githubRepoUrl, {
-      headers: {
-        Authorization: `token ${personalAccessToken}`,
-      },
-    });
-
-    if (!response.ok) {
-      throw new Error(`Error fetching images: ${response.statusText}`);
-    }
-
-    const data = await response.json();
-
-    const imageUrls = data
-      .filter((file) => file.name.match(/\.(jpg|jpeg|png|webp)$/))
-      .map((file) => file.download_url);
-
-    imageUrls.sort((a, b) => {
-      const aNum = parseInt(
-        a.match(/gallery-(\d+)\.jpg|\.jpeg|\.png|\.webp/)[1]
-      );
-      const bNum = parseInt(
-        b.match(/gallery-(\d+)\.jpg|\.jpeg|\.png|\.webp/)[1]
-      );
-      return aNum - bNum;
-    });
-
-    return imageUrls;
-  } catch (error) {
-    console.error(error);
-  }
-};
-
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${BelaMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${BelaMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -60,7 +26,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Wallpapers",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/gallery/bela-dimitrescu/landscapes/long-hairs/original-brunette",
+      url: `${process.env.SITE_URL}/gallery/bela-dimitrescu/landscapes/long-hairs/original-brunette`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -90,13 +56,13 @@ export const generateMetadata = () => {
 };
 
 const BelaDimitrescuBlackLandscapes = async () => {
-  const images = await fetchImages();
+  const images = await getWallpaperImages(githubRepoUrl);
 
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Bela Dimitrescu - Original Dress Brunette Long Hairs - Landscapes",
-    url: "https://dimitrescuwallpapers.vercel.app/gallery/bela-dimitrescu/landscapes/long-hairs/original-brunette",
+    url: `${process.env.SITE_URL}/gallery/bela-dimitrescu/landscapes/long-hairs/original-brunette`,
     description:
       "Discover Thousands of Stunning Bela Dimitrescu Original Dress Brunette Long Hairs Landscape Wallpapers from Resident Evil Village. Our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
     image: twittercardimg,

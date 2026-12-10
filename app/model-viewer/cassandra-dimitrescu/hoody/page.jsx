@@ -10,7 +10,7 @@ import CassandraRed from "@/img/gallery/Cassandra-Dimitrescu/Hoody/Cassandra-Red
 import CassandraBrideBlack from "@/img/gallery/Cassandra-Dimitrescu/Hoody/Portraits/Cassandra-Bride-Black.jpg";
 import CassandraBrideWhite from "@/img/gallery/Cassandra-Dimitrescu/Hoody/Portraits/Cassandra-Bride-White.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${CassandraMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${CassandraMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -29,7 +29,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Model Viewer SCPs",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/model-viewer/cassandra-dimitrescu/hoody",
+      url: `${process.env.SITE_URL}/model-viewer/cassandra-dimitrescu/hoody`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -62,7 +62,7 @@ const CassandraDimitrescuModelViewerHoody = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Cassandra Dimitrescu - Hoody Model Viewer",
-    url: "https://dimitrescuwallpapers.vercel.app/model-viewer/cassandra-dimitrescu/hoody",
+    url: `${process.env.SITE_URL}/model-viewer/cassandra-dimitrescu/hoody`,
     description:
       "Discover Thousands of Stunning Cassandra Dimitrescu SCPs from Resident Evil Village. Discover thousands of stunning Cassandra Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
     image: twittercardimg,

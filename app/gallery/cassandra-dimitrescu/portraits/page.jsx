@@ -7,7 +7,7 @@ import CassandraHoody from "@/img/gallery/Cassandra-Dimitrescu/Category/Hoody.jp
 import CassandraCrown from "@/img/gallery/Cassandra-Dimitrescu/Category/Crown.jpg";
 import CassandraLongHairs from "@/img/gallery/Cassandra-Dimitrescu/Category/Long-Hairs.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${CassandraMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${CassandraMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -26,7 +26,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Wallpapers",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/gallery/cassandra-dimitrescu/portraits",
+      url: `${process.env.SITE_URL}/gallery/cassandra-dimitrescu/portraits`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -59,7 +59,7 @@ const CassandraDimitrescu = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Cassandra Dimitrescu - Wallpapers Categories",
-    url: "https://dimitrescuwallpapers.vercel.app/gallery/cassandra-dimitrescu/portraits",
+    url: `${process.env.SITE_URL}/gallery/cassandra-dimitrescu/portraits`,
     description:
       "Discover Thousands of Stunning Cassandra Dimitrescu Wallpapers from Resident Evil Village. Our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
     image: twittercardimg,

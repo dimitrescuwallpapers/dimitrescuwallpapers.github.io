@@ -12,7 +12,7 @@ import BelaWhite from "@/img/gallery/Bela-Dimitrescu/Crown/Portraits/Bela-White.
 import BelaPink from "@/img/gallery/Bela-Dimitrescu/Crown/Portraits/Bela-Pink.jpg";
 import BelaYellow from "@/img/gallery/Bela-Dimitrescu/Crown/Portraits/Bela-Yellow.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${BelaMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${BelaMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -31,7 +31,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Model Viewer SCPs",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/model-viewer/bela-dimitrescu/crown",
+      url: `${process.env.SITE_URL}/model-viewer/bela-dimitrescu/crown`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -64,7 +64,7 @@ const BelaDimitrescuModelViewerCrown = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Bela Dimitrescu - Crown Model Viewer",
-    url: "https://dimitrescuwallpapers.vercel.app/model-viewer/bela-dimitrescu/crown",
+    url: `${process.env.SITE_URL}/model-viewer/bela-dimitrescu/crown`,
     description:
       "Discover Thousands of Stunning Bela Dimitrescu Crown SCPs from Resident Evil Village. Discover thousands of stunning Bela Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
     image: twittercardimg,

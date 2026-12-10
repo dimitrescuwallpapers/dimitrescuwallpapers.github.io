@@ -23,7 +23,7 @@ import CassandraWhiteRed from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Por
 import CassandraPink from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Portraits/Cassandra-Pink.jpg";
 import CassandraYellow from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Portraits/Cassandra-Yellow.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${CassandraMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${CassandraMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -42,7 +42,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Wallpapers",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/gallery/cassandra-dimitrescu/portraits/long-hairs",
+      url: `${process.env.SITE_URL}/gallery/cassandra-dimitrescu/portraits/long-hairs`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -75,7 +75,7 @@ const CassandraDimitrescuPortraits = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Cassandra Dimitrescu - Long Hairs Portraits",
-    url: "https://dimitrescuwallpapers.vercel.app/gallery/cassandra-dimitrescu/portraits/long-hairs",
+    url: `${process.env.SITE_URL}/gallery/cassandra-dimitrescu/portraits/long-hairs`,
     description:
       "Discover Thousands of Stunning Cassandra Dimitrescu Long Hairs Portrait Wallpapers from Resident Evil Village. Our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
     image: twittercardimg,

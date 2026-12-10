@@ -7,7 +7,7 @@ import CassandraHoody from "@/img/gallery/Cassandra-Dimitrescu/Category/Hoody.jp
 import CassandraCrown from "@/img/gallery/Cassandra-Dimitrescu/Category/Crown.jpg";
 import CassandraLongHairs from "@/img/gallery/Cassandra-Dimitrescu/Category/Long-Hairs.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${CassandraMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${CassandraMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -26,7 +26,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Model Viewer SCPs",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/gallery/cassandra-dimitrescu/model-viewer",
+      url: `${process.env.SITE_URL}/gallery/cassandra-dimitrescu/model-viewer`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -59,7 +59,7 @@ const CassandraDimitrescu = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Cassandra Dimitrescu - Model Viewer SCPs Categories",
-    url: "https://dimitrescuwallpapers.vercel.app/gallery/cassandra-dimitrescu/model-viewer",
+    url: `${process.env.SITE_URL}/gallery/cassandra-dimitrescu/model-viewer`,
     description:
       "Discover Thousands of Stunning Cassandra Dimitrescu Model Viewer SCPs from Resident Evil Village. Discover thousands of stunning Cassandra Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
     image: twittercardimg,

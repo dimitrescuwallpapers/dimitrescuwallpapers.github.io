@@ -12,7 +12,7 @@ import CassandraWhite from "@/img/gallery/Cassandra-Dimitrescu/Crown/Portraits/C
 import CassandraPink from "@/img/gallery/Cassandra-Dimitrescu/Crown/Portraits/Cassandra-Pink.jpg";
 import CassandraYellow from "@/img/gallery/Cassandra-Dimitrescu/Crown/Portraits/Cassandra-Yellow.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${CassandraMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${CassandraMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -31,7 +31,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Model Viewer SCPs",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/model-viewer/cassandra-dimitrescu/crown",
+      url: `${process.env.SITE_URL}/model-viewer/cassandra-dimitrescu/crown`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -64,7 +64,7 @@ const CassandraDimitrescuModelViewerCrown = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Cassandra Dimitrescu - Crown Model Viewer",
-    url: "https://dimitrescuwallpapers.vercel.app/model-viewer/cassandra-dimitrescu/crown",
+    url: `${process.env.SITE_URL}/model-viewer/cassandra-dimitrescu/crown`,
     description:
       "Discover Thousands of Stunning Cassandra Dimitrescu Crown SCPs from Resident Evil Village. Discover thousands of stunning Cassandra Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
     image: twittercardimg,

@@ -1,6 +1,6 @@
 @font-face {
     font-family: MeaCulpa;
-    src: url(/fonts/MeaCulpa.ttf);
+    src: url(../../public/fonts/MeaCulpa.ttf);
 }
 
 .introduction {

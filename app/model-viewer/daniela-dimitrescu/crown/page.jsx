@@ -12,7 +12,7 @@ import DanielaWhite from "@/img/gallery/Daniela-Dimitrescu/Crown/Portraits/Danie
 import DanielaPink from "@/img/gallery/Daniela-Dimitrescu/Crown/Portraits/Daniela-Pink.jpg";
 import DanielaYellow from "@/img/gallery/Daniela-Dimitrescu/Crown/Portraits/Daniela-Yellow.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${DanielaMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${DanielaMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -31,7 +31,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Model Viewer SCPs",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/model-viewer/daniela-dimitrescu/crown",
+      url: `${process.env.SITE_URL}/model-viewer/daniela-dimitrescu/crown`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -64,7 +64,7 @@ const DanielaDimitrescuModelViewerCrown = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Daniela Dimitrescu - Crown Model Viewer",
-    url: "https://dimitrescuwallpapers.vercel.app/model-viewer/daniela-dimitrescu/crown",
+    url: `${process.env.SITE_URL}/model-viewer/daniela-dimitrescu/crown`,
     description:
       "Discover Thousands of Stunning Daniela Dimitrescu Crown SCPs from Resident Evil Village. Discover thousands of stunning Daniela Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
     image: twittercardimg,

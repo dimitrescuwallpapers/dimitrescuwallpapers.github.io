@@ -3,7 +3,7 @@ import VideoPreloader from "@/components/LegacyPreloader/video_preloader";
 import Video from "./video";
 import CassandraMain from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Portraits/Cassandra-Red-Bloody.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${CassandraMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${CassandraMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -23,7 +23,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Wallpapers",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/model-viewer/cassandra-dimitrescu/long-hairs/black-dress",
+      url: `${process.env.SITE_URL}/model-viewer/cassandra-dimitrescu/long-hairs/black-dress`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -57,7 +57,7 @@ const CassandraDimitrescuBlueModelViewer = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Cassandra Dimitrescu - Red Dress Bloody Long Hairs - Model Viewer",
-    url: "https://dimitrescuwallpapers.vercel.app/model-viewer/cassandra-dimitrescu/long-hairs/black-dress",
+    url: `${process.env.SITE_URL}/model-viewer/cassandra-dimitrescu/long-hairs/black-dress`,
     description:
       "Discover thousands of stunning Cassandra Dimitrescu Long Hairs Red Dress Bloody SCPs from Resident Evil Village. Our unique collection offers mesmerizing SCPs that will transform your edits experience to the next level. Explore and immerse yourself in the extraordinary world of Dimitrescu SCPs.",
     image: twittercardimg,

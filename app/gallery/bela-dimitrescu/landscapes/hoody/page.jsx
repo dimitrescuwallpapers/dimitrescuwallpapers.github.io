@@ -17,7 +17,7 @@ import BelaBridePurple from "@/img/gallery/Bela-Dimitrescu/Hoody/Landscapes/Bela
 import BelaBrideRed from "@/img/gallery/Bela-Dimitrescu/Hoody/Landscapes/Bela-Bride-Red.jpg";
 import BelaBrideWhite from "@/img/gallery/Bela-Dimitrescu/Hoody/Landscapes/Bela-Bride-White.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${BelaMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${BelaMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -36,7 +36,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Wallpapers",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/gallery/bela-dimitrescu/landscapes/hoody",
+      url: `${process.env.SITE_URL}/gallery/bela-dimitrescu/landscapes/hoody`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -69,7 +69,7 @@ const BelaDimitrescuLandscapes = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Bela Dimitrescu - Hoody Landscapes",
-    url: "https://dimitrescuwallpapers.vercel.app/gallery/bela-dimitrescu/landscapes/hoody",
+    url: `${process.env.SITE_URL}/gallery/bela-dimitrescu/landscapes/hoody`,
     description:
       "Discover Thousands of Stunning Bela Dimitrescu Landscape Wallpapers from Resident Evil Village. Our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
     image: twittercardimg,

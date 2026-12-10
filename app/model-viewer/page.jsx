@@ -7,7 +7,7 @@ import CassandraModel from "@/img/gallery/Cassandra-Dimitrescu/Cassandra-Model.j
 import DanielaModel from "@/img/gallery/Daniela-Dimitrescu/Daniela-Model.jpg";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Daniela-Main.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${DanielaMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${DanielaMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -26,7 +26,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Wallpapers",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/model-viewer",
+      url: `${process.env.SITE_URL}/model-viewer`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -55,13 +55,13 @@ export const generateMetadata = () => {
 };
 
 const ModelViewer = () => {
-  const twittercardimg = `https://dimitrescuwallpapers.vercel.app${DanielaMain.src}`;
+  const twittercardimg = `${process.env.SITE_ORIGIN}${DanielaMain.src}`;
 
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Dimitrescu Wallpapers - Model Viewer",
-    url: "https://dimitrescuwallpapers.vercel.app/model-viewer",
+    url: `${process.env.SITE_URL}/model-viewer`,
     description:
       "Discover thousands of stunning Bela Dimitrescu Scenepacks SCPs, Cassandra Dimitrescu Scenepacks SCPs, and Daniela Dimitrescu Scenepacks SCPs from Resident Evil Village. Our unique collection offers mesmerizing SCPs that will transform your edits experience to the next level. Explore and immerse yourself in the extraordinary world of Dimitrescu SCPs.",
     image: twittercardimg,

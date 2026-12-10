@@ -1,3 +1,4 @@
+import { getWallpaperImages } from "@/lib/gallery-images";
 import { JsonLd } from "react-schemaorg";
 import Preloader from "@/components/LegacyPreloader/preloader";
 import Video from "./video";
@@ -5,43 +6,8 @@ import Castledimitrescuimg from "@/img/Castle-Dimitrescu/Featured.jpg";
 import Lightboxandmasonary from "@/components/LightboxandmasonaryClient";
 
 const githubRepoUrl = `https://api.github.com/repos/dimitrescuwallpapers/Castle-Dimitrescu/contents`;
-const personalAccessToken = process.env.GITHUB_TOKEN;
 
-const fetchImages = async () => {
-  try {
-    const response = await fetch(githubRepoUrl, {
-      headers: {
-        Authorization: `token ${personalAccessToken}`,
-      },
-    });
-
-    if (!response.ok) {
-      throw new Error(`Error fetching images: ${response.statusText}`);
-    }
-
-    const data = await response.json();
-
-    const imageUrls = data
-      .filter((file) => file.name.match(/\.(jpg|jpeg|png|webp)$/))
-      .map((file) => file.download_url);
-
-    imageUrls.sort((a, b) => {
-      const aNum = parseInt(
-        a.match(/gallery-(\d+)\.jpg|\.jpeg|\.png|\.webp/)[1]
-      );
-      const bNum = parseInt(
-        b.match(/gallery-(\d+)\.jpg|\.jpeg|\.png|\.webp/)[1]
-      );
-      return aNum - bNum;
-    });
-
-    return imageUrls;
-  } catch (error) {
-    console.error(error);
-  }
-};
-
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${Castledimitrescuimg.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${Castledimitrescuimg.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -60,7 +26,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Wallpapers",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/castle-dimitrescu",
+      url: `${process.env.SITE_URL}/castle-dimitrescu`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -89,13 +55,13 @@ export const generateMetadata = () => {
 };
 
 const Castledimitrescu = async () => {
-  const images = await fetchImages();
+  const images = await getWallpaperImages(githubRepoUrl);
 
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Castle Dimitrescu",
-    url: "https://dimitrescuwallpapers.vercel.app/castle-dimitrescu",
+    url: `${process.env.SITE_URL}/castle-dimitrescu`,
     description:
       "Discover Thousands of Stunning Castle Dimitrescu Wallpapers from Resident Evil Village. our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
     image: twittercardimg,

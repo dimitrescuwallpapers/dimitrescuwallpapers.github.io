@@ -7,7 +7,7 @@ import DanielaHoody from "@/img/gallery/Daniela-Dimitrescu/Category/Hoody.jpg";
 import DanielaCrown from "@/img/gallery/Daniela-Dimitrescu/Category/Crown.jpg";
 import DanielaLongHairs from "@/img/gallery/Daniela-Dimitrescu/Category/Long-Hairs.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${DanielaMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${DanielaMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -26,7 +26,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Model Viewer SCPs",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/gallery/daniela-dimitrescu/model-viewer",
+      url: `${process.env.SITE_URL}/gallery/daniela-dimitrescu/model-viewer`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -59,7 +59,7 @@ const DanielaDimitrescu = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Daniela Dimitrescu - Model Viewer SCPs Categories",
-    url: "https://dimitrescuwallpapers.vercel.app/gallery/daniela-dimitrescu/model-viewer",
+    url: `${process.env.SITE_URL}/gallery/daniela-dimitrescu/model-viewer`,
     description:
       "Discover Thousands of Stunning Daniela Dimitrescu Model Viewer SCPs from Resident Evil Village. Discover thousands of stunning Daniela Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
     image: twittercardimg,

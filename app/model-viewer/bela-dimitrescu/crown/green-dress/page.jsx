@@ -3,7 +3,7 @@ import VideoPreloader from "@/components/LegacyPreloader/video_preloader";
 import Video from "./video";
 import BelaMain from "@/img/gallery/Bela-Dimitrescu/Crown/Portraits/Bela-Green.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${BelaMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${BelaMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -22,7 +22,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Wallpapers",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/model-viewer/bela-dimitrescu/crown/green-dress",
+      url: `${process.env.SITE_URL}/model-viewer/bela-dimitrescu/crown/green-dress`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -55,7 +55,7 @@ const BelaDimitrescuGreenModelViewer = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Bela Dimitrescu - Green Dress Crown - Model Viewer",
-    url: "https://dimitrescuwallpapers.vercel.app/model-viewer/bela-dimitrescu/crown/green-dress",
+    url: `${process.env.SITE_URL}/model-viewer/bela-dimitrescu/crown/green-dress`,
     description:
       "Discover thousands of stunning Bela Dimitrescu Crown Green Dress SCPs from Resident Evil Village. Our unique collection offers mesmerizing SCPs that will transform your edits experience to the next level. Explore and immerse yourself in the extraordinary world of Dimitrescu SCPs.",
     image: twittercardimg,

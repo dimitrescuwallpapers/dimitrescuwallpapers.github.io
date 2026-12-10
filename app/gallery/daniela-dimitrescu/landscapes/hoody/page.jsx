@@ -17,7 +17,7 @@ import DanielaBridePurple from "@/img/gallery/Daniela-Dimitrescu/Hoody/Landscape
 import DanielaBrideRed from "@/img/gallery/Daniela-Dimitrescu/Hoody/Landscapes/Daniela-Bride-Red.jpg";
 import DanielaBrideWhite from "@/img/gallery/Daniela-Dimitrescu/Hoody/Landscapes/Daniela-Bride-White.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${DanielaMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${DanielaMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -36,7 +36,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Wallpapers",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/gallery/daniela-dimitrescu/landscapes/hoody",
+      url: `${process.env.SITE_URL}/gallery/daniela-dimitrescu/landscapes/hoody`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -69,7 +69,7 @@ const DanielaDimitrescuLandscapes = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Daniela Dimitrescu - Hoody Landscapes",
-    url: "https://dimitrescuwallpapers.vercel.app/gallery/daniela-dimitrescu/landscapes/hoody",
+    url: `${process.env.SITE_URL}/gallery/daniela-dimitrescu/landscapes/hoody`,
     description:
       "Discover Thousands of Stunning Daniela Dimitrescu Landscape Wallpapers from Resident Evil Village. Our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
     image: twittercardimg,

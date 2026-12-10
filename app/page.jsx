@@ -10,7 +10,7 @@ import Previews from "@/components/main_page_components/previews";
 import Reviews from "@/components/main_page_components/reviews";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Daniela-Main.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${DanielaMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${DanielaMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -29,12 +29,12 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Wallpapers",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app",
+      url: process.env.SITE_URL,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
     alternates: {
-      canonical: "https://dimitrescuwallpapers.vercel.app",
+      canonical: process.env.SITE_URL,
     },
     twitter: {
       card: "summary_large_image",
@@ -65,7 +65,7 @@ const HomePage = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Dimitrescu Wallpapers",
-    url: "https://dimitrescuwallpapers.vercel.app",
+    url: process.env.SITE_URL,
     description:
       "Discover Thousands of Stunning Dimitrescu Wallpapers from Resident Evil Village. Featuring Bela Dimitrescu Wallpapers, Cassandra Dimitrescu Wallpapers, and Daniela Dimitrescu Wallpapers, our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
     image: twittercardimg,

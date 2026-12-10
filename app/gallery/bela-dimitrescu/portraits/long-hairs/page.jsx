@@ -24,7 +24,7 @@ import BelaPink from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Portraits/Bela-Pi
 import BelaYellow from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Portraits/Bela-Yellow.jpg";
 import BelaMix from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Portraits/Bela-Mix.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${BelaMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${BelaMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -43,7 +43,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Wallpapers",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/gallery/bela-dimitrescu/portraits/long-hairs",
+      url: `${process.env.SITE_URL}/gallery/bela-dimitrescu/portraits/long-hairs`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -76,7 +76,7 @@ const BelaDimitrescuPortraits = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Bela Dimitrescu - Long Hairs Portraits",
-    url: "https://dimitrescuwallpapers.vercel.app/gallery/bela-dimitrescu/portraits/long-hairs",
+    url: `${process.env.SITE_URL}/gallery/bela-dimitrescu/portraits/long-hairs`,
     description:
       "Discover Thousands of Stunning Bela Dimitrescu Long Hairs Portrait Wallpapers from Resident Evil Village. Our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
     image: twittercardimg,

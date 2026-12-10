@@ -10,7 +10,7 @@ import BelaGhost from "@/img/gallery/Bela-Dimitrescu/Hoody/Portraits/Bela-Ghost.
 import BelaBrideBlack from "@/img/gallery/Bela-Dimitrescu/Hoody/Portraits/Bela-Bride-Black.jpg";
 import BelaBrideWhite from "@/img/gallery/Bela-Dimitrescu/Hoody/Portraits/Bela-Bride-White.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${BelaMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${BelaMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -29,7 +29,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Model Viewer SCPs",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/model-viewer/bela-dimitrescu/hoody",
+      url: `${process.env.SITE_URL}/model-viewer/bela-dimitrescu/hoody`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -62,7 +62,7 @@ const BelaDimitrescuModelViewerHoody = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Bela Dimitrescu - Hoody Model Viewer",
-    url: "https://dimitrescuwallpapers.vercel.app/model-viewer/bela-dimitrescu/hoody",
+    url: `${process.env.SITE_URL}/model-viewer/bela-dimitrescu/hoody`,
     description:
       "Discover Thousands of Stunning Bela Dimitrescu SCPs from Resident Evil Village. Discover thousands of stunning Bela Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
     image: twittercardimg,

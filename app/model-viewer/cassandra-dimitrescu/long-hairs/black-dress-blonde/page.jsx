@@ -3,7 +3,7 @@ import VideoPreloader from "@/components/LegacyPreloader/video_preloader";
 import Video from "./video";
 import CassandraMain from "@/img/gallery/Cassandra-Dimitrescu/Long-Hairs/Portraits/Cassandra-Black-Blonde.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${CassandraMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${CassandraMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -24,7 +24,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Wallpapers",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/model-viewer/cassandra-dimitrescu/long-hairs/black-dress-blonde",
+      url: `${process.env.SITE_URL}/model-viewer/cassandra-dimitrescu/long-hairs/black-dress-blonde`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -58,7 +58,7 @@ const CassandraDimitrescuBlackModelViewer = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Cassandra Dimitrescu - Black Dress Blonde Long Hairs - Model Viewer",
-    url: "https://dimitrescuwallpapers.vercel.app/model-viewer/cassandra-dimitrescu/long-hairs/black-dress-blonde",
+    url: `${process.env.SITE_URL}/model-viewer/cassandra-dimitrescu/long-hairs/black-dress-blonde`,
     description:
       "Discover thousands of stunning Cassandra Dimitrescu Long Hairs Black Dress SCPs from Resident Evil Village. Our unique collection offers mesmerizing SCPs that will transform your edits experience to the next level. Explore and immerse yourself in the extraordinary world of Dimitrescu SCPs.",
     image: twittercardimg,

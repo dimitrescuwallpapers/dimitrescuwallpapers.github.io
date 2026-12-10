@@ -3,7 +3,7 @@ import { JsonLd } from "react-schemaorg";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Daniela-Main.jpg";
 import LoginForm from "./LoginForm";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${DanielaMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${DanielaMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -22,7 +22,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Wallpapers Login",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/login",
+      url: `${process.env.SITE_URL}/login`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -55,7 +55,7 @@ const LoginPage = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Dimitrescu Wallpapers - Login",
-    url: "https://dimitrescuwallpapers.vercel.app/login",
+    url: `${process.env.SITE_URL}/login`,
     description:
       "Sign in to Dimitrescu Wallpapers to write reviews and share your thoughts. Join our community of Resident Evil Village fans and discover stunning wallpapers of Bela, Cassandra, and Daniela Dimitrescu.",
     image: twittercardimg,

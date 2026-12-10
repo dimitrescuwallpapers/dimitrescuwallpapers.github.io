@@ -1,26 +1,26 @@
 @font-face {
   font-family: Krooner;
-  src: url(/fonts/krooner.ttf);
+  src: url(../public/fonts/krooner.ttf);
 }
 
 @font-face {
   font-family: Pacifico;
-  src: url(/fonts/Pacifico.ttf);
+  src: url(../public/fonts/Pacifico.ttf);
 }
 
 @font-face {
   font-family: Playball;
-  src: url(/fonts/Playball.ttf);
+  src: url(../public/fonts/Playball.ttf);
 }
 
 @font-face {
   font-family: Sacramento;
-  src: url(/fonts/Sacramento.ttf);
+  src: url(../public/fonts/Sacramento.ttf);
 }
 
 @font-face {
   font-family: UnifrakturMaguntia;
-  src: url(/fonts/UnifrakturMaguntia.ttf);
+  src: url(../public/fonts/UnifrakturMaguntia.ttf);
 }
 
 body {

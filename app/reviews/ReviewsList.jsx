@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useScrollTriggerAfterPreloader } from "@/hooks/useScrollTriggerAfterPreloader";
+import { fetchReviews as apiFetchReviews } from "@/lib/api";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -38,16 +39,10 @@ const ReviewsList = () => {
   const gsapCtxRef = useRef(null);
 
   useEffect(() => {
-    const fetchReviews = async () => {
+    const loadReviews = async () => {
       try {
-        const response = await fetch("/api/reviews");
-        if (response.ok) {
-          const data = await response.json();
-          setReviews(data);
-        } else {
-          console.log("Failed to fetch reviews");
-          setReviews([]);
-        }
+        const data = await apiFetchReviews();
+        setReviews(Array.isArray(data) ? data : []);
       } catch (error) {
         console.error("Error fetching reviews:", error);
         setReviews([]);
@@ -56,7 +51,7 @@ const ReviewsList = () => {
       }
     };
 
-    fetchReviews();
+    loadReviews();
   }, []);
 
   const initScrollTriggers = useCallback(() => {

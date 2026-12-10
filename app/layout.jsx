@@ -11,49 +11,42 @@ import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { ReactLenis } from "@/components/lenis";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { SpeedInsights } from "@vercel/speed-insights/next";
-import { auth } from "@/auth";
-import { SessionProvider } from "next-auth/react";
 import PreloaderProviderWrapper from "@/components/preloader/PreloaderProviderWrapper";
 import { LegacyPreloaderProvider } from "@/components/LegacyPreloader/LegacyPreloaderContext";
 import NavigationPreloader from "@/components/LegacyPreloader/NavigationPreloader";
 
 export const metadata = {
-  manifest: "/manifest.json",
+  manifest: `${process.env.NEXT_PUBLIC_BASE_PATH}/manifest.json`,
 };
 
-export default async function RootLayout({ children }) {
-  const session = await auth();
+export default function RootLayout({ children }) {
   return (
-    <SessionProvider session={session}>
-      <html lang="en">
-        <body>
-          <SpeedInsights />
-          <AOSInitializer />
-          <LegacyPreloaderProvider>
-            <NavigationPreloader />
-            <PreloaderProviderWrapper>
-              <Header />
-              <ReactLenis
-                root
-                options={{
-                  lerp: 0.05,
-                  smooth: true,
-                  duration: 1.2,
-                  mouseMultiplier: 1.2,
-                  touchMultiplier: 1.2,
-                  smoothTouch: true,
-                }}
-              >
-                {children}
-              </ReactLenis>
-              <Footer />
-              <ScrollToTopButton />
-            </PreloaderProviderWrapper>
-          </LegacyPreloaderProvider>
-          <GoogleAnalytics gaId="G-9MXVMCW59Z" />
-        </body>
-      </html>
-    </SessionProvider>
+    <html lang="en">
+      <body>
+        <AOSInitializer />
+        <LegacyPreloaderProvider>
+          <NavigationPreloader />
+          <PreloaderProviderWrapper>
+            <Header />
+            <ReactLenis
+              root
+              options={{
+                lerp: 0.05,
+                smooth: true,
+                duration: 1.2,
+                mouseMultiplier: 1.2,
+                touchMultiplier: 1.2,
+                smoothTouch: true,
+              }}
+            >
+              {children}
+            </ReactLenis>
+            <Footer />
+            <ScrollToTopButton />
+          </PreloaderProviderWrapper>
+        </LegacyPreloaderProvider>
+        <GoogleAnalytics gaId="G-9MXVMCW59Z" />
+      </body>
+    </html>
   );
 }

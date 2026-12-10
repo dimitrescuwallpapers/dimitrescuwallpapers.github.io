@@ -3,7 +3,7 @@ import VideoPreloader from "@/components/LegacyPreloader/video_preloader";
 import Video from "./video";
 import CassandraMain from "@/img/gallery/Cassandra-Dimitrescu/Hoody/Cassandra-Red.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${CassandraMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${CassandraMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -22,7 +22,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Wallpapers",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/model-viewer/cassandra-dimitrescu/hoody/red-dress",
+      url: `${process.env.SITE_URL}/model-viewer/cassandra-dimitrescu/hoody/red-dress`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -55,7 +55,7 @@ const CassandraDimitrescuRedModelViewer = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Cassandra Dimitrescu - Red Dress - Model Viewer",
-    url: "https://dimitrescuwallpapers.vercel.app/model-viewer/cassandra-dimitrescu/hoody/red-dress",
+    url: `${process.env.SITE_URL}/model-viewer/cassandra-dimitrescu/hoody/red-dress`,
     description:
       "Discover thousands of stunning Cassandra Dimitrescu Hoody Red Dress SCPs from Resident Evil Village. Our unique collection offers mesmerizing SCPs that will transform your edits experience to the next level. Explore and immerse yourself in the extraordinary world of Dimitrescu SCPs.",
     image: twittercardimg,

@@ -3,7 +3,7 @@ import VideoPreloader from "@/components/LegacyPreloader/video_preloader";
 import Video from "./video";
 import BelaMain from "@/img/gallery/Bela-Dimitrescu/Long-Hairs/Portraits/Bela-Human-Blonde.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${BelaMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${BelaMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -24,7 +24,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Wallpapers",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/model-viewer/bela-dimitrescu/long-hairs/human-blonde",
+      url: `${process.env.SITE_URL}/model-viewer/bela-dimitrescu/long-hairs/human-blonde`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -58,7 +58,7 @@ const BelaDimitrescuBlackModelViewer = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Bela Dimitrescu - Black Dress Human Blonde Long Hairs - Model Viewer",
-    url: "https://dimitrescuwallpapers.vercel.app/model-viewer/bela-dimitrescu/long-hairs/human-blonde",
+    url: `${process.env.SITE_URL}/model-viewer/bela-dimitrescu/long-hairs/human-blonde`,
     description:
       "Discover thousands of stunning Bela Dimitrescu Long Hairs Black Dress Human SCPs from Resident Evil Village. Our unique collection offers mesmerizing SCPs that will transform your edits experience to the next level. Explore and immerse yourself in the extraordinary world of Dimitrescu SCPs.",
     image: twittercardimg,

@@ -1,46 +1,12 @@
+import { getWallpaperImages } from "@/lib/gallery-images";
 import { JsonLd } from "react-schemaorg";
 import Preloader from "@/components/LegacyPreloader/preloader";
 import CassandraMain from "@/img/gallery/Cassandra-Dimitrescu/Crown/Portraits/Cassandra-Yellow.jpg";
 import Lightboxandmasonary from "@/components/LightboxandmasonaryClient";
 
 const githubRepoUrl = `https://api.github.com/repos/dimitrescuwallpapers/Cassandra-Portraits/contents/Portraits/Crown/Yellow-Dress`;
-const personalAccessToken = process.env.GITHUB_TOKEN;
 
-const fetchImages = async () => {
-  try {
-    const response = await fetch(githubRepoUrl, {
-      headers: {
-        Authorization: `token ${personalAccessToken}`,
-      },
-    });
-
-    if (!response.ok) {
-      throw new Error(`Error fetching images: ${response.statusText}`);
-    }
-
-    const data = await response.json();
-
-    const imageUrls = data
-      .filter((file) => file.name.match(/\.(jpg|jpeg|png|webp)$/))
-      .map((file) => file.download_url);
-
-    imageUrls.sort((a, b) => {
-      const aNum = parseInt(
-        a.match(/gallery-(\d+)\.jpg|\.jpeg|\.png|\.webp/)[1]
-      );
-      const bNum = parseInt(
-        b.match(/gallery-(\d+)\.jpg|\.jpeg|\.png|\.webp/)[1]
-      );
-      return aNum - bNum;
-    });
-
-    return imageUrls;
-  } catch (error) {
-    console.error(error);
-  }
-};
-
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${CassandraMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${CassandraMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -59,7 +25,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Wallpapers",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/gallery/cassandra-dimitrescu/portraits/crown/yellow-dress",
+      url: `${process.env.SITE_URL}/gallery/cassandra-dimitrescu/portraits/crown/yellow-dress`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -88,13 +54,13 @@ export const generateMetadata = () => {
 };
 
 const CassandraDimitrescuYellowPortraits = async () => {
-  const images = await fetchImages();
+  const images = await getWallpaperImages(githubRepoUrl);
 
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Cassandra Dimitrescu - Yellow Dress Crown - Portraits",
-    url: "https://dimitrescuwallpapers.vercel.app/gallery/cassandra-dimitrescu/portraits/crown/yellow-dress",
+    url: `${process.env.SITE_URL}/gallery/cassandra-dimitrescu/portraits/crown/yellow-dress`,
     description:
       "Discover Thousands of Stunning Cassandra Dimitrescu Yellow Dress Crown Portrait Wallpapers from Resident Evil Village. Our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
     image: twittercardimg,

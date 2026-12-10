@@ -3,7 +3,7 @@ import VideoPreloader from "@/components/LegacyPreloader/video_preloader";
 import Video from "./video";
 import DanielaMain from "@/img/gallery/Daniela-Dimitrescu/Crown/Portraits/Daniela-Green.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${DanielaMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${DanielaMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -22,7 +22,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Wallpapers",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/model-viewer/daniela-dimitrescu/crown/green-dress",
+      url: `${process.env.SITE_URL}/model-viewer/daniela-dimitrescu/crown/green-dress`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -55,7 +55,7 @@ const DanielaDimitrescuGreenModelViewer = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Daniela Dimitrescu - Green Dress Crown - Model Viewer",
-    url: "https://dimitrescuwallpapers.vercel.app/model-viewer/daniela-dimitrescu/crown/green-dress",
+    url: `${process.env.SITE_URL}/model-viewer/daniela-dimitrescu/crown/green-dress`,
     description:
       "Discover thousands of stunning Daniela Dimitrescu Crown Green Dress SCPs from Resident Evil Village. Our unique collection offers mesmerizing SCPs that will transform your edits experience to the next level. Explore and immerse yourself in the extraordinary world of Dimitrescu SCPs.",
     image: twittercardimg,

@@ -1,12 +1,20 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
+import {
+  getAuthToken,
+  setAuthToken,
+  getCurrentUser,
+  checkUserReview,
+  submitReview,
+} from "@/lib/api";
 
 const WriteReviewForm = () => {
-  const { data: session } = useSession();
   const router = useRouter();
+  const [currentUser, setCurrentUser] = useState(null);
+  const [signInError, setSignInError] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     role: "",
@@ -20,50 +28,57 @@ const WriteReviewForm = () => {
   const [isCheckingReview, setIsCheckingReview] = useState(true);
   const [retryAfter, setRetryAfter] = useState(null);
 
-  // Check if user already has a review
-  const checkExistingReview = async () => {
-    if (!session?.user) {
-      setIsCheckingReview(false);
-      return;
-    }
-
-    try {
-      const response = await fetch("/api/reviews/check");
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || "Failed to check review status");
+  // Handle token extraction and auth check on mount
+  useEffect(() => {
+    const initAuth = async () => {
+      // 1. Check for token in URL query parameter (from OAuth callback)
+      if (typeof window !== "undefined") {
+        const params = new URLSearchParams(window.location.hash.slice(1));
+        const urlToken = params.get("token");
+        const signInFailed = params.has("error");
+        if (urlToken || signInFailed) {
+          window.history.replaceState({}, document.title, window.location.pathname);
+          if (urlToken) setAuthToken(urlToken);
+          if (signInFailed) setSignInError(true);
+        }
       }
 
-      setHasExistingReview(data.hasReview);
-    } catch (error) {
-      console.error("Error checking existing review:", error);
-    } finally {
-      setIsCheckingReview(false);
-    }
-  };
+      // 2. Fetch authenticated user profile
+      const token = getAuthToken();
+      if (!token) {
+        setIsCheckingReview(false);
+        return;
+      }
 
-  useEffect(() => {
-    if (session?.user) {
-      setFormData((prev) => ({
-        ...prev,
-        name: session.user.name || "",
-      }));
-      checkExistingReview();
-    } else {
-      setIsCheckingReview(false);
-    }
-  }, [session]);
+      try {
+        const user = await getCurrentUser();
+        if (user) {
+          setCurrentUser(user);
+          setFormData((prev) => ({
+            ...prev,
+            name: user.name || "",
+          }));
+
+          // 3. Check if user already submitted a review
+          const status = await checkUserReview();
+          setHasExistingReview(status.hasReview);
+        }
+      } catch (err) {
+        console.error("Error checking user auth/review status:", err);
+      } finally {
+        setIsCheckingReview(false);
+      }
+    };
+
+    initAuth();
+  }, []);
 
   // Countdown timer for rate limiting
   useEffect(() => {
     if (retryAfter && retryAfter > 0) {
-      console.log("Starting countdown timer with:", retryAfter, "seconds");
       const timer = setInterval(() => {
         setRetryAfter((prev) => {
-          console.log("Countdown tick:", prev, "seconds remaining");
-          if (prev <= 1) {
-            console.log("Countdown finished, clearing message");
+          if (!prev || prev <= 1) {
             setSubmitMessage("");
             return null;
           }
@@ -77,10 +92,7 @@ const WriteReviewForm = () => {
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-
-    if (name === "review" && value.length > 1000) {
-      return;
-    }
+    if (name === "review" && value.length > 1000) return;
 
     setFormData((prev) => ({
       ...prev,
@@ -91,56 +103,12 @@ const WriteReviewForm = () => {
   const handleStarClick = (rating) => {
     setFormData((prev) => ({
       ...prev,
-      rating: rating,
+      rating,
     }));
   };
 
   const handleStarHover = (rating) => {
     setHoveredStar(rating);
-  };
-
-  const handleStarLeave = () => {
-    setHoveredStar(0);
-  };
-
-  const renderStars = (isInteractive = false) => {
-    return (
-      <div className="stars d-flex justify-content-center mb-3">
-        {[...Array(5)].map((_, index) => {
-          const starValue = index + 1;
-          const isFilled = isInteractive
-            ? hoveredStar >= starValue ||
-              (!hoveredStar && formData.rating >= starValue)
-            : formData.rating >= starValue;
-
-          return (
-            <i
-              key={index}
-              className={`bi bi-star${isFilled ? "-fill" : ""} ${
-                isInteractive ? "star-interactive" : ""
-              }`}
-              onClick={
-                isInteractive ? () => handleStarClick(starValue) : undefined
-              }
-              onMouseEnter={
-                isInteractive ? () => handleStarHover(starValue) : undefined
-              }
-              onMouseLeave={isInteractive ? handleStarLeave : undefined}
-              style={
-                isInteractive
-                  ? {
-                      cursor: "pointer",
-                      fontSize: "1.5rem",
-                      margin: "0 2px",
-                      transition: "color 0.2s ease",
-                    }
-                  : {}
-              }
-            ></i>
-          );
-        })}
-      </div>
-    );
   };
 
   const handleSubmit = async (e) => {
@@ -164,18 +132,15 @@ const WriteReviewForm = () => {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("/api/reviews", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
+      const res = await submitReview(formData);
 
-      const data = await response.json();
+      if (!res.ok) {
+        if (res.status === 401) {
+          router.push("/login");
+          return;
+        }
 
-      if (!response.ok) {
-        if (response.status === 409) {
+        if (res.status === 409) {
           setSubmitMessage(
             "You have already submitted a review. Each user can only submit one review."
           );
@@ -183,25 +148,20 @@ const WriteReviewForm = () => {
           return;
         }
 
-        // Handle rate limiting (429 status)
-        if (response.status === 429) {
-          const waitTime = data.retryAfter || 0;
-          console.log("Rate limit triggered, wait time:", waitTime, "seconds");
+        if (res.status === 429) {
+          const waitTime = res.retryAfter || 60;
           setRetryAfter(waitTime);
-          setSubmitMessage(
-            `Too many requests. Please wait before trying again.`
-          );
+          setSubmitMessage("Too many requests. Please wait before trying again.");
           return;
         }
 
-        // Handle security alerts specifically
-        if (data.securityAlert) {
-          setSubmitMessage(data.message || data.error);
+        if (res.securityAlert) {
+          setSubmitMessage(res.error || "Security alert: input rejected.");
           setRetryAfter(null);
           return;
         }
 
-        throw new Error(data.error || "Failed to submit review");
+        throw new Error(res.error || "Failed to submit review");
       }
 
       setSubmitMessage(
@@ -216,8 +176,8 @@ const WriteReviewForm = () => {
 
       setTimeout(() => {
         router.push("/reviews");
-      }, 1000);
-    } catch (error) {
+      }, 1200);
+    } catch {
       setSubmitMessage(
         "There was an error submitting your review. Please try again."
       );
@@ -250,6 +210,36 @@ const WriteReviewForm = () => {
     );
   }
 
+  // Not logged in state
+  if (!currentUser) {
+    return (
+      <div className="container">
+        <div className="row justify-content-center">
+          <div className="col-lg-8 col-md-10">
+            <div className="review-form-container text-center py-5">
+              <div className="submitted-icon mb-3">
+                <i className="bi bi-person-lock" style={{ fontSize: "3rem", color: "#e0a96d" }}></i>
+              </div>
+              <h3 className="submitted-title mb-3">Sign In Required</h3>
+              <p className="submitted-message mb-4">
+                You must sign in with Google, GitHub, or Discord before you can write a review.
+              </p>
+              {signInError && (
+                <p className="alert alert-warning" role="alert">
+                  Sign-in did not complete. Please try again.
+                </p>
+              )}
+              <Link href="/login" className="btn btn-primary btn-lg px-4">
+                <i className="bi bi-box-arrow-in-right me-2"></i>
+                Go to Sign In
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (hasExistingReview) {
     return (
       <div className="container">
@@ -266,10 +256,10 @@ const WriteReviewForm = () => {
                   one review. Thank you for your feedback!
                 </p>
                 <div className="submitted-divider"></div>
-                <a href="/reviews" className="btn btn-primary">
+                <Link href="/reviews" className="btn btn-primary">
                   <i className="bi bi-star-fill me-2"></i>
                   View All Reviews
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -302,7 +292,7 @@ const WriteReviewForm = () => {
                 </div>
                 <div className="col-md-6 mb-3">
                   <label htmlFor="role" className="form-label">
-                    Role/Title *
+                    Role / Title *
                   </label>
                   <input
                     type="text"
@@ -311,42 +301,53 @@ const WriteReviewForm = () => {
                     name="role"
                     value={formData.role}
                     onChange={handleInputChange}
-                    placeholder="e.g., Gaming Enthusiast, RE Fan, etc."
+                    placeholder="e.g., Resident Evil Fan, Gamer"
                     required
                   />
                 </div>
               </div>
 
-              <div className="mb-4">
-                <label className="form-label">Rating *</label>
-                {renderStars(true)}
+              <div className="mb-3">
+                <label className="form-label d-block">Rating *</label>
+                <div className="star-rating">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <button
+                      key={star}
+                      type="button"
+                      className={`star-btn ${
+                        star <= (hoveredStar || formData.rating) ? "active" : ""
+                      }`}
+                      onClick={() => handleStarClick(star)}
+                      onMouseEnter={() => handleStarHover(star)}
+                      onMouseLeave={() => setHoveredStar(0)}
+                    >
+                      <i className="bi bi-star-fill"></i>
+                    </button>
+                  ))}
+                  <span className="rating-text ms-2">
+                    {formData.rating > 0
+                      ? `${formData.rating} out of 5 stars`
+                      : "Select a rating"}
+                  </span>
+                </div>
               </div>
 
-              <div className="mb-4">
+              <div className="mb-3">
                 <label htmlFor="review" className="form-label">
-                  Your Review *
+                  Review * (Minimum 20 characters)
                 </label>
                 <textarea
-                  className="form-control review-textarea"
+                  className="form-control"
                   id="review"
                   name="review"
-                  rows="6"
+                  rows="4"
                   value={formData.review}
                   onChange={handleInputChange}
-                  placeholder="Tell us about your experience with our wallpapers. What did you like? How was the quality? Would you recommend them to others?"
+                  placeholder="Share your thoughts about our Dimitrescu wallpapers..."
                   required
-                  minLength="20"
-                />
-                <div className="text-secondary small mt-2 d-flex justify-content-between">
-                  <span>
-                    {
-                      formData.review
-                        .trim()
-                        .split(/\s+/)
-                        .filter((word) => word.length > 0).length
-                    }{" "}
-                    words
-                  </span>
+                ></textarea>
+                <div className="form-text d-flex justify-content-between">
+                  <span>Minimum 20 characters</span>
                   <span
                     className={
                       formData.review.length > 1000 ? "text-danger" : ""

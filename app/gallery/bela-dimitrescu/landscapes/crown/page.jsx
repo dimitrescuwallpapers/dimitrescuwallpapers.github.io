@@ -12,7 +12,7 @@ import BelaWhite from "@/img/gallery/Bela-Dimitrescu/Crown/Landscapes/Bela-White
 import BelaPink from "@/img/gallery/Bela-Dimitrescu/Crown/Landscapes/Bela-Pink.jpg";
 import BelaYellow from "@/img/gallery/Bela-Dimitrescu/Crown/Landscapes/Bela-Yellow.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${BelaMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${BelaMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -31,7 +31,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Wallpapers",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/gallery/bela-dimitrescu/landscapes/crown",
+      url: `${process.env.SITE_URL}/gallery/bela-dimitrescu/landscapes/crown`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -64,7 +64,7 @@ const BelaDimitrescuLandscapes = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Bela Dimitrescu - Crown Landscapes",
-    url: "https://dimitrescuwallpapers.vercel.app/gallery/bela-dimitrescu/landscapes/crown",
+    url: `${process.env.SITE_URL}/gallery/bela-dimitrescu/landscapes/crown`,
     description:
       "Discover Thousands of Stunning Bela Dimitrescu Crown Landscape Wallpapers from Resident Evil Village. Our unique collection offers stunning and mesmerizing wallpapers that will transform your devices. Download your favorite wallpapers for free and immerse yourself in the extraordinary world of Dimitrescu Wallpapers.",
     image: twittercardimg,

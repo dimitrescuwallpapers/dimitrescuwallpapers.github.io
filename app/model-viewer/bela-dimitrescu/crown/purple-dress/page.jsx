@@ -3,7 +3,7 @@ import VideoPreloader from "@/components/LegacyPreloader/video_preloader";
 import Video from "./video";
 import BelaMain from "@/img/gallery/Bela-Dimitrescu/Crown/Portraits/Bela-Purple.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${BelaMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${BelaMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -22,7 +22,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Wallpapers",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/model-viewer/bela-dimitrescu/crown/purple-dress",
+      url: `${process.env.SITE_URL}/model-viewer/bela-dimitrescu/crown/purple-dress`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -55,7 +55,7 @@ const BelaDimitrescuPurpleModelViewer = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Bela Dimitrescu - Purple Dress Crown - Model Viewer",
-    url: "https://dimitrescuwallpapers.vercel.app/model-viewer/bela-dimitrescu/crown/purple-dress",
+    url: `${process.env.SITE_URL}/model-viewer/bela-dimitrescu/crown/purple-dress`,
     description:
       "Discover thousands of stunning Bela Dimitrescu Crown Purple Dress SCPs from Resident Evil Village. Our unique collection offers mesmerizing SCPs that will transform your edits experience to the next level. Explore and immerse yourself in the extraordinary world of Dimitrescu SCPs.",
     image: twittercardimg,

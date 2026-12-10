@@ -10,7 +10,7 @@ import DanielaGhost from "@/img/gallery/Daniela-Dimitrescu/Hoody/Portraits/Danie
 import DanielaBrideBlack from "@/img/gallery/Daniela-Dimitrescu/Hoody/Portraits/Daniela-Bride-Black.jpg";
 import DanielaBrideWhite from "@/img/gallery/Daniela-Dimitrescu/Hoody/Portraits/Daniela-Bride-White.jpg";
 
-const twittercardimg = `https://dimitrescuwallpapers.vercel.app${DanielaMain.src}`;
+const twittercardimg = `${process.env.SITE_ORIGIN}${DanielaMain.src}`;
 
 export const generateMetadata = () => {
   return {
@@ -29,7 +29,7 @@ export const generateMetadata = () => {
           alt: "Dimitrescu Model Viewer SCPs",
         },
       ],
-      url: "https://dimitrescuwallpapers.vercel.app/model-viewer/daniela-dimitrescu/hoody",
+      url: `${process.env.SITE_URL}/model-viewer/daniela-dimitrescu/hoody`,
       siteName: "Dimitrescu Wallpapers",
       type: "website",
     },
@@ -62,7 +62,7 @@ const DanielaDimitrescuModelViewerHoody = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Daniela Dimitrescu - Hoody Model Viewer",
-    url: "https://dimitrescuwallpapers.vercel.app/model-viewer/daniela-dimitrescu/hoody",
+    url: `${process.env.SITE_URL}/model-viewer/daniela-dimitrescu/hoody`,
     description:
       "Discover Thousands of Stunning Daniela Dimitrescu SCPs from Resident Evil Village. Discover thousands of stunning Daniela Dimitrescu Model Viewer SCPs, offering stunning designs that will leave you in awe. Download for free and give your devices a remarkable makeover today.",
     image: twittercardimg,

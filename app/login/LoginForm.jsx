@@ -1,14 +1,17 @@
 "use client";
-import { login } from "@/actions/auth";
+import { getOAuthLoginUrl } from "@/lib/api";
 
 const LoginForm = () => {
+  const handleLogin = (provider) => {
+    window.location.href = getOAuthLoginUrl(provider);
+  };
 
   return (
     <div className="login-form">
       <div className="login-buttons">
         <button
           className="login-btn google-btn"
-          onClick={() => login("google")}
+          onClick={() => handleLogin("google")}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -39,7 +42,7 @@ const LoginForm = () => {
 
         <button
           className="login-btn github-btn"
-          onClick={() => login("github")}
+          onClick={() => handleLogin("github")}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -58,7 +61,7 @@ const LoginForm = () => {
 
         <button
           className="login-btn discord-btn"
-          onClick={() => login("discord")}
+          onClick={() => handleLogin("discord")}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
