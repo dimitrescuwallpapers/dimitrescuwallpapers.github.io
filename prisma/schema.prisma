@@ -82,7 +82,6 @@ model Authenticator {
 model Review {
   id        String   @id @default(cuid())
   name      String
-  role      String
   review    String
   rating    Int
   userId    String?

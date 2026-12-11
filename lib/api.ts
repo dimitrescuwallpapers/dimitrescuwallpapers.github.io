@@ -17,7 +17,6 @@ export const API_BASE_URL = getApiBaseUrl();
 export interface ReviewItem {
   id: string;
   name: string;
-  role: string;
   review: string;
   rating: number;
   createdAt: string;
@@ -97,7 +96,6 @@ export async function checkUserReview(): Promise<{
  */
 export async function submitReview(data: {
   name: string;
-  role: string;
   review: string;
   rating: number;
 }): Promise<{

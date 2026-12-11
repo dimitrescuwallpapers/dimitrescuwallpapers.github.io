@@ -240,7 +240,6 @@ const Reviews = () => {
                   <div className="skeleton-profile">
                     <div className="skeleton-avatar"></div>
                     <div className="skeleton-name"></div>
-                    <div className="skeleton-role"></div>
                   </div>
                 </div>
               </SwiperSlide>
@@ -265,7 +264,6 @@ const Reviews = () => {
                       </div>
                       <div className="profile-info">
                         <h3 className="reviewer-name">{review.name}</h3>
-                        <h4 className="reviewer-role">{review.role}</h4>
                       </div>
                     </div>
                   </div>

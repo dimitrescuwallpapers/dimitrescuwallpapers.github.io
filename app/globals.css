@@ -2026,13 +2026,6 @@ body.preloader-active #preloader:not(.navigating):after {
   color: var(--default-color) !important;
 }
 
-.reviews .reviewer-role {
-  font-size: 13px !important;
-  color: color-mix(in srgb, var(--default-color), transparent 40%) !important;
-  margin: 0 !important;
-  font-weight: 400 !important;
-}
-
 .reviews .swiper-wrapper {
   height: auto !important;
 }
@@ -2104,18 +2097,6 @@ body.preloader-active #preloader:not(.navigating):after {
   animation: skeleton-loading 1.5s infinite !important;
   border-radius: 8px !important;
   margin-bottom: 8px !important;
-}
-
-.reviews .skeleton-role {
-  width: 60px !important;
-  height: 12px !important;
-  background: linear-gradient(90deg,
-      rgba(255, 255, 255, 0.1) 25%,
-      rgba(255, 255, 255, 0.2) 50%,
-      rgba(255, 255, 255, 0.1) 75%) !important;
-  background-size: 200% 100% !important;
-  animation: skeleton-loading 1.5s infinite !important;
-  border-radius: 6px !important;
 }
 
 @keyframes skeleton-loading {

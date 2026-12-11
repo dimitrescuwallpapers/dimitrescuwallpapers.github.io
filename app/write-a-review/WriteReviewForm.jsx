@@ -17,7 +17,6 @@ const WriteReviewForm = () => {
   const [signInError, setSignInError] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
-    role: "",
     review: "",
     rating: 0,
   });
@@ -116,7 +115,6 @@ const WriteReviewForm = () => {
 
     if (
       !formData.name ||
-      !formData.role ||
       !formData.review ||
       formData.rating === 0
     ) {
@@ -169,7 +167,6 @@ const WriteReviewForm = () => {
       );
       setFormData({
         name: "",
-        role: "",
         review: "",
         rating: 0,
       });
@@ -275,7 +272,7 @@ const WriteReviewForm = () => {
           <div className="review-form-container">
             <form onSubmit={handleSubmit} className="review-form">
               <div className="row">
-                <div className="col-md-6 mb-3">
+                <div className="col-12 mb-3">
                   <label htmlFor="name" className="form-label">
                     Name *
                   </label>
@@ -287,21 +284,6 @@ const WriteReviewForm = () => {
                     value={formData.name}
                     onChange={handleInputChange}
                     placeholder="Your name"
-                    required
-                  />
-                </div>
-                <div className="col-md-6 mb-3">
-                  <label htmlFor="role" className="form-label">
-                    Role / Title *
-                  </label>
-                  <input
-                    type="text"
-                    className="form-control"
-                    id="role"
-                    name="role"
-                    value={formData.role}
-                    onChange={handleInputChange}
-                    placeholder="e.g., Resident Evil Fan, Gamer"
                     required
                   />
                 </div>
