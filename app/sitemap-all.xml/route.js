@@ -13,8 +13,11 @@ function getRoutes(directory, route = "") {
   ));
 }
 
-export default function sitemap() {
-  return getRoutes(join(process.cwd(), "app")).map((route) => ({
-    url: `${process.env.SITE_URL}${route}`,
-  }));
+export function GET() {
+  const baseUrl = process.env.SITE_URL;
+  const urls = getRoutes(join(process.cwd(), "app"))
+    .map((route) => `  <url>\n    <loc>${baseUrl}${route}</loc>\n  </url>`)
+    .join("\n");
+  const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+  return new Response(body, { headers: { "Content-Type": "application/xml" } });
 }
